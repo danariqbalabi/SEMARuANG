@@ -169,7 +169,12 @@ export function cekLereng(lereng: SlopeResult | null): CheckItem {
   const p = lereng.persen;
   const l = komponenLereng(p);
   const keras = p >= LERENG.lindung;
-  const sumber = lereng.sumber === "demnas" ? "grid DEMNAS (±8 m, metode Horn)" : "Open-Meteo (DEM ±90 m), indikasi kasar";
+  const sumber =
+    lereng.sumber === "demnas"
+      ? "grid DEMNAS (±8 m, metode Horn)"
+      : lereng.sumber === "simulasi"
+        ? "nilai simulasi pada data seed demo"
+        : "Open-Meteo (DEM ±90 m), indikasi kasar";
   return {
     jenis: "lereng",
     nilai: bulat(p),

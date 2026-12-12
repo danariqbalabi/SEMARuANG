@@ -16,3 +16,4 @@
 | Tim 2 orang: Danar backend, Kwien frontend | Total ±65 jam per orang; ada hari integrasi 16–17 Des dan waktu khusus video. |
 | Ketidaksesuaian Izin vs Lapangan menaikkan status "Patuh" menjadi "Perlu Verifikasi" (13 Des) | Label "Patuh" di samping flag ketidaksesuaian membingungkan juri dan warga. |
 | Zona resapan menambah skor (z = 1) tetapi bukan aturan keras; aturan keras zona hanya kawasan lindung (13 Des) | Mengikuti PRD apa adanya. |
+| Zona RDTR di demo adalah poligon SIMULASI (digambar tangan + buffer 150 m sungai), kdb_maks nilai contoh; lereng di seed bernilai tetap bersumber "simulasi" (13 Des) | GISTARU dan DEMNAS belum diproses. Semua dilabeli di UI dan README; ganti dengan data resmi bila sempat (task 2.4, 2.5). |

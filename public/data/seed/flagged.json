@@ -1,0 +1,101 @@
+[
+  {
+    "project": {
+      "id": "proyek-b",
+      "nama_fiktif": "Proyek B — Ruko lereng timur",
+      "kecamatan": "Banyumanik",
+      "titik": [
+        110.4365,
+        -7.0825
+      ],
+      "tapak": null,
+      "luas_lahan_m2": 400,
+      "pbg_id": "pbg-sim-0002",
+      "status_kepatuhan": "indikasi_maladministrasi",
+      "status_kasus": "terpantau",
+      "flags": [
+        "maladministrasi"
+      ],
+      "skor": 55,
+      "lereng_persen": 43,
+      "sla_deadline": null
+    },
+    "pbg": {
+      "id": "pbg-sim-0002",
+      "nomor_pbg": "PBG-SIM-0002",
+      "fungsi": "usaha",
+      "kdb_izin": 40,
+      "tanggal_terbit": "2025-02-11",
+      "status_aktif": true
+    },
+    "flags": [
+      "maladministrasi"
+    ],
+    "alasan": [
+      "PBG aktif, tetapi lokasi berada di zona lindung (PL-1). Indikasi yang perlu diverifikasi instansi.",
+      "PBG aktif, tetapi kemiringan lereng 43% (≥ 40%). Indikasi yang perlu diverifikasi instansi."
+    ]
+  },
+  {
+    "project": {
+      "id": "proyek-c",
+      "nama_fiktif": "Proyek C — Hunian kos 4 lantai",
+      "kecamatan": "Tembalang",
+      "titik": [
+        110.46,
+        -7.03
+      ],
+      "tapak": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              110.4599141331901,
+              -7.029914778719184
+            ],
+            [
+              110.46008586680989,
+              -7.029914778719184
+            ],
+            [
+              110.46008586680989,
+              -7.0300852212808165
+            ],
+            [
+              110.4599141331901,
+              -7.0300852212808165
+            ],
+            [
+              110.4599141331901,
+              -7.029914778719184
+            ]
+          ]
+        ]
+      },
+      "luas_lahan_m2": 500,
+      "pbg_id": "pbg-sim-0003",
+      "status_kepatuhan": "perlu_verifikasi",
+      "status_kasus": "klarifikasi",
+      "flags": [
+        "ketidaksesuaian_izin"
+      ],
+      "skor": 0,
+      "lereng_persen": 12,
+      "sla_deadline": null
+    },
+    "pbg": {
+      "id": "pbg-sim-0003",
+      "nomor_pbg": "PBG-SIM-0003",
+      "fungsi": "hunian",
+      "kdb_izin": 50,
+      "tanggal_terbit": "2024-09-03",
+      "status_aktif": true
+    },
+    "flags": [
+      "ketidaksesuaian_izin"
+    ],
+    "alasan": [
+      "KDB di dokumen PBG 50%, KDB terukur dari poligon tapak 71.8% (selisih 21.8 poin, toleransi 10). Indikasi yang perlu diverifikasi instansi."
+    ]
+  }
+]
