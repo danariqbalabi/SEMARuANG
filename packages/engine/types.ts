@@ -74,6 +74,61 @@ export interface Permit {
 }
 
 // ---------------------------------------------------------------------------
+// Data spasial yang dimuat engine (GeoJSON statis di public/data)
+// ---------------------------------------------------------------------------
+
+export interface LineString {
+  type: "LineString";
+  coordinates: LngLat[];
+}
+
+export interface Feature<G, P> {
+  type: "Feature";
+  geometry: G;
+  properties: P;
+}
+
+export interface FeatureCollection<G, P> {
+  type: "FeatureCollection";
+  features: Feature<G, P>[];
+}
+
+/** public/data/zona.geojson */
+export type ZoneCollection = FeatureCollection<Polygon, ZoningRule>;
+/** public/data/sungai.geojson; gs_m boleh kosong, engine menghitung dari atribut */
+export type RiverCollection = FeatureCollection<LineString, Omit<RiverSegment, "gs_m"> & { gs_m?: number }>;
+
+export interface EngineData {
+  zona: ZoneCollection;
+  sungai: RiverCollection;
+}
+
+/** Manifest grid lereng: public/data/slope/manifest.json */
+export interface SlopeManifest {
+  /** Ukuran satu tile dalam derajat */
+  tile_deg: number;
+  /** Id tile yang tersedia, format "x_y" (lihat tileIdFor) */
+  tiles: string[];
+  sumber: string;
+}
+
+/** Satu tile grid lereng: public/data/slope/{id}.json */
+export interface SlopeTile {
+  id: string;
+  /** Sudut barat laut tile */
+  origin_lng: number;
+  origin_lat: number;
+  cell_deg: number;
+  cols: number;
+  rows: number;
+  /** Nilai tersimpan = persen × scale (bilangan bulat) */
+  scale: number;
+  nodata: number;
+  /** Row-major dari utara ke selatan, barat ke timur */
+  data: number[];
+}
+
+// ---------------------------------------------------------------------------
 // Mesin cek kepatuhan (M2) dan deteksi izin janggal (M4)
 // ---------------------------------------------------------------------------
 
@@ -82,6 +137,8 @@ export interface CheckInput {
   /** Poligon tapak bangunan, opsional */
   tapak?: Polygon;
   luas_lahan_m2?: number;
+  /** KDB langsung (persen), dipakai bila tidak ada poligon tapak, mis. di pra-cek */
+  kdb_persen?: number;
   /** null = PBG tidak ditemukan */
   pbg: Permit | null;
 }
@@ -160,11 +217,18 @@ export interface ParameterRetribusi {
   nilai_contoh: boolean;
 }
 
+export type KelayakanAwal = "layak" | "perlu_kajian" | "berisiko_ditolak";
+
 export interface PreCheckResult {
-  kelayakan: CheckResult;
+  kelayakan_awal: KelayakanAwal;
+  /** Hasil mesin M2 pada rencana (PBG dianggap belum ada) */
+  pemeriksaan: CheckResult;
+  /** KDB rencana = luas lantai dasar / luas lahan × 100 */
+  kdb_rencana: number;
   potensi_penolakan: { masalah: string; cara_perbaikan: string; dasar_hukum: DasarHukum }[];
-  checklist: { dokumen: string; dasar_hukum: DasarHukum }[];
-  tahapan: { nama: string; estimasi_hari_kerja: number }[];
+  checklist: { dokumen: string; keterangan?: string; dasar_hukum: DasarHukum }[];
+  /** estimasi null = belum diverifikasi ke aturan, tampilkan [cek] */
+  tahapan: { nama: string; estimasi_hari_kerja: number | null; dasar_hukum: DasarHukum }[];
   retribusi: {
     total_rp: number;
     /** Rumus dalam teks, ditampilkan terbuka */
@@ -393,6 +457,12 @@ export const LABEL_STATUS_KEPATUHAN: Record<StatusKepatuhan, string> = {
 export const LABEL_FLAG: Record<PermitFlag, string> = {
   maladministrasi: "Indikasi Maladministrasi Perizinan",
   ketidaksesuaian_izin: "Ketidaksesuaian Izin vs Lapangan",
+};
+
+export const LABEL_KELAYAKAN: Record<KelayakanAwal, string> = {
+  layak: "Layak diajukan",
+  perlu_kajian: "Perlu kajian tambahan",
+  berisiko_ditolak: "Berisiko ditolak",
 };
 
 export const LABEL_STATUS_KASUS: Record<StatusKasus, string> = {
