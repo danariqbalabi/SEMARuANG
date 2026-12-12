@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Instrument_Sans, Instrument_Serif } from "next/font/google";
+import { NavBarDesktop, NavBarMobile, SimBanner, TabBarMobile } from "@/components/navigasi";
+import { PeranProvider } from "@/components/peran";
 import "./globals.css";
 
 const sans = Instrument_Sans({
@@ -48,7 +50,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <PeranProvider>
+          <NavBarDesktop />
+          <NavBarMobile />
+          <SimBanner />
+          <div className="pb-[72px] xl:pb-0">{children}</div>
+          <TabBarMobile />
+        </PeranProvider>
+      </body>
     </html>
   );
 }
