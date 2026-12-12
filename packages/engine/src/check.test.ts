@@ -66,10 +66,11 @@ describe("lima kasus seed (fixture sintetis)", () => {
     expect(alasan.every((a) => a.includes("perlu diverifikasi instansi"))).toBe(true);
   });
 
-  it("C: PBG mencatat KDB 50%, terukur 72% → flag Ketidaksesuaian Izin vs Lapangan", () => {
+  it("C: PBG mencatat KDB 50%, terukur 72% → flag Ketidaksesuaian, status naik ke Perlu Verifikasi", () => {
     const titik = geserTitik(ORIGIN, 1000, 300);
     const r = cekKepatuhan({ titik, tapak: persegi(titik, 360), luas_lahan_m2: 500, pbg: pbg("C", 50) }, DATA_UJI, lereng(12));
     expect(r.flags).toEqual(["ketidaksesuaian_izin"]);
+    expect(r.status).toBe("perlu_verifikasi");
     expect(r.selisih_kdb?.kdb_terukur).toBeCloseTo(72, 0);
     expect(alasanIzinJanggal(r)[0]).toContain("KDB di dokumen PBG 50%");
   });

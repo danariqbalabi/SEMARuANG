@@ -272,7 +272,8 @@ export function cekKepatuhan(input: CheckInput, data: EngineData, lereng: SlopeR
   const skor = hitungSkor(pemeriksaan);
   const adaKeras = pemeriksaan.some((p) => p.aturan_keras);
   const pbgAktif = !!input.pbg?.status_aktif;
-  const status = tentukanStatus(adaKeras, skor.total, pbgAktif);
+
+  let status = tentukanStatus(adaKeras, skor.total, pbgAktif);
 
   const flags: PermitFlag[] = [];
   if (status === "indikasi_maladministrasi") flags.push("maladministrasi");
@@ -284,6 +285,8 @@ export function cekKepatuhan(input: CheckInput, data: EngineData, lereng: SlopeR
     selisih_kdb = { kdb_izin: input.pbg.kdb_izin, kdb_terukur: bulat(kdbTerukur), selisih: bulat(selisih) };
     if (selisih > TOLERANSI_KDB) flags.push("ketidaksesuaian_izin");
   }
+  // Keputusan Danar 13 Des: ketidaksesuaian izin vs lapangan tidak boleh tampil "Patuh"
+  if (status === "patuh" && flags.includes("ketidaksesuaian_izin")) status = "perlu_verifikasi";
 
   return { status, skor, pemeriksaan, flags, ...(selisih_kdb ? { selisih_kdb } : {}) };
 }
