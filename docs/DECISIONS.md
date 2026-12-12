@@ -14,3 +14,5 @@
 | Web desktop-first, tetap responsif sampai 375 px | Lomba kategori web app; juri menilai di desktop. |
 | Nama produk: SEMARuANG (sebelumnya RuangJaga Semarang) | Keputusan tim. Ganti sisa nama lama di README, judul video, dan berkas pendaftaran. |
 | Tim 2 orang: Danar backend, Kwien frontend | Total ±65 jam per orang; ada hari integrasi 16–17 Des dan waktu khusus video. |
+| Ketidaksesuaian Izin vs Lapangan menaikkan status "Patuh" menjadi "Perlu Verifikasi" (13 Des) | Label "Patuh" di samping flag ketidaksesuaian membingungkan juri dan warga. |
+| Zona resapan menambah skor (z = 1) tetapi bukan aturan keras; aturan keras zona hanya kawasan lindung (13 Des) | Mengikuti PRD apa adanya. |

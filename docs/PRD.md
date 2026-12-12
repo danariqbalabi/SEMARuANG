@@ -210,8 +210,8 @@ R = 35z + 30s + 20l + 15k \qquad (z, s, l, k \in [0,1])
 | --- | --- |
 | ≥ 1 aturan keras dilanggar, PBG tidak ditemukan | Indikasi Pelanggaran |
 | ≥ 1 aturan keras dilanggar, PBG aktif ditemukan | Indikasi Maladministrasi Perizinan |
-| Tidak ada aturan keras dilanggar, tetapi R ≥ 40 atau PBG tidak ditemukan | Perlu Verifikasi |
-| Tidak ada pelanggaran, R < 40, PBG aktif | Patuh |
+| Tidak ada aturan keras dilanggar, tetapi R ≥ 40, PBG tidak ditemukan, atau ada Ketidaksesuaian Izin vs Lapangan | Perlu Verifikasi |
+| Tidak ada pelanggaran, R < 40, PBG aktif, tanpa ketidaksesuaian | Patuh |
 
 **Ketidaksesuaian izin vs lapangan:** |KDB di PBG − KDB terukur| > 10 poin persen. Toleransi 10 poin dipakai karena poligon tapak digambar manual di atas citra.
 
@@ -275,7 +275,7 @@ Lima kasus fiktif, satu per status, ditempatkan di koridor nyata Semarang Atas t
 | --- | --- | --- | --- | --- |
 | Proyek A — Klaster hunian hulu Babon | Tembalang | Ruas tidak bertanggul, kedalaman 4 m (GS 15 m), d_eff 6 m; KDB 78% (batas contoh 40%); tanpa PBG | Indikasi Pelanggaran | Mesin cek kepatuhan dan simulator |
 | Proyek B — Ruko lereng timur | Banyumanik | PBG aktif di registri, tetapi lereng 43% dan berada di zona lindung | Indikasi Maladministrasi Perizinan | Deteksi izin janggal (fitur antikorupsi) |
-| Proyek C — Hunian kos 4 lantai | Tembalang | PBG mencatat KDB 50%, KDB terukur dari poligon 72% | Ketidaksesuaian Izin vs Lapangan, dalam Klarifikasi | Hak jawab pengembang |
+| Proyek C — Hunian kos 4 lantai | Tembalang | PBG mencatat KDB 50%, KDB terukur dari poligon 72% | Perlu Verifikasi + flag Ketidaksesuaian Izin vs Lapangan, dalam Klarifikasi | Hak jawab pengembang |
 | Proyek D — Kawasan komersial | Banyumanik | PBG aktif, KDB 55% (batas contoh 60%), sumur resapan, lereng 9% | Patuh | Bukti sistem objektif, tidak asal merah |
 | Proyek E — Normalisasi saluran dan RTH | Pedurungan | Proyek publik dengan riwayat status lengkap | Selesai | Verifikasi integritas log |
 
