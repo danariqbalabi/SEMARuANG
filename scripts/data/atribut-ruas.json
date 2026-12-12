@@ -1,0 +1,22 @@
+{
+  "_catatan": "ASUMSI TIM untuk demo (task 2.3). OSM hanya memberi garis tengah; bertanggul, kedalaman, dan offset diisi manual dari pengamatan citra satelit, bukan data resmi BBWS/Dinas PU. Wajib disebut di README sebagai asumsi.",
+  "babon": {
+    "nama_sungai": "Kali Babon",
+    "ruas": [
+      { "id": "hulu", "lat_min": -7.2, "lat_max": -7.06, "bertanggul": false, "kedalaman_m": 4, "offset_m": 4 },
+      { "id": "tengah", "lat_min": -7.06, "lat_max": -6.9, "bertanggul": true, "kedalaman_m": 4, "offset_m": 8 }
+    ]
+  },
+  "garang": {
+    "nama_sungai": "Kali Garang",
+    "ruas": [{ "id": "utama", "lat_min": -7.2, "lat_max": -6.9, "bertanggul": false, "kedalaman_m": 8, "offset_m": 10 }]
+  },
+  "lain": {
+    "nama_sungai": "Sungai (tanpa nama di OSM)",
+    "ruas": [{ "id": "default", "lat_min": -7.2, "lat_max": -6.9, "bertanggul": false, "kedalaman_m": 3, "offset_m": 2 }]
+  },
+  "kripik": {
+    "nama_sungai": "Kali Kripik",
+    "ruas": [{ "id": "utama", "lat_min": -7.2, "lat_max": -6.9, "bertanggul": false, "kedalaman_m": 3, "offset_m": 3 }]
+  }
+}
