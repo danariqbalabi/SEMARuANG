@@ -53,6 +53,7 @@ create table projects (
   status_kepatuhan text not null check (status_kepatuhan in ('patuh','perlu_verifikasi','indikasi_pelanggaran','indikasi_maladministrasi')),
   status_kasus text not null default 'terpantau' check (status_kasus in ('terpantau','sinyal_anomali','verifikasi_dinas','klarifikasi','selesai','ditindaklanjuti')),
   flags text[] not null default '{}',
+  alasan text[] not null default '{}',  -- kalimat izin janggal dari engine (alasanIzinJanggal)
   skor numeric not null default 0,
   sla_deadline timestamptz,
   instansi text not null default 'Dinas Penataan Ruang'
