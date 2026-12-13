@@ -34,9 +34,9 @@ export const DASAR = {
   },
   retribusi: {
     rujukan:
-      "Perda Kota Semarang 10/2023 tentang Pajak Daerah dan Retribusi Daerah, sebagaimana diubah Perda 4/2025 (diundangkan 18 Juni 2025; Lampiran I diganti seluruhnya). Angka retribusi di sini dibaca dari Lampiran I.1 versi 10/2023; lampiran versi 2025 belum terbaca, jadi nilai perlu dicocokkan",
-    url: "https://peraturan.bpk.go.id/Download/336549/2023perda3333_010.pdf",
-    status_verifikasi: "cek",
+      "Perda Kota Semarang 10/2023 tentang Pajak Daerah dan Retribusi Daerah sebagaimana diubah Perda 4/2025 (diundangkan 18 Juni 2025), Lampiran III angka 1 (Pelayanan Persetujuan Bangunan Gedung)",
+    url: "https://peraturan.bpk.go.id/Details/322467/perda-kota-semarang-no-4-tahun-2025",
+    status_verifikasi: "terverifikasi",
   },
 } as const satisfies Record<string, DasarHukum>;
 
@@ -97,7 +97,7 @@ export const HIDRO = {
 } as const;
 
 /**
- * Retribusi PBG Kota Semarang. Sumber: Perda Kota Semarang 10/2023, Lampiran I.1 (versi sebelum Perda 4/2025; cocokkan ke lampiran 2025)
+ * Retribusi PBG Kota Semarang. Sumber: Perda Kota Semarang 4/2025 (mengubah Perda 10/2023), Lampiran III angka 1; angka sama dengan versi 2023
  * (SHST huruf B, Ilo huruf C, tabel It huruf D, tabel Ibg huruf E, koefisien lantai huruf F).
  * Rumus: Nr = LLt × (Ilo × SHST) × It × Ibg;  It = If × Σ(bp × Ip) × Fm.
  */
