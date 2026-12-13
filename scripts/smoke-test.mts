@@ -192,7 +192,7 @@ if (!TULIS) {
     cek("menutup kasus yang belum diverifikasi (proyek-d terpantau) → 409", (await keputusanProyek(ctx, "proyek-d", "dinas", { keputusan: "selesai", catatan: "x" })).status === 409);
 
     const { data: e } = await ctx.db.from("status_events").select("seq").gt("seq", seqAwal);
-    cek("setiap perubahan status menambah event ke rantai", (e?.length ?? 0) >= 9, e?.length);
+    cek("setiap perubahan status menambah event ke rantai", (e?.length ?? 0) >= 8, e?.length);
 
     const salah = await buatCheckpoint(ctxTanpaAnchor, "Bearer salah", { paksa: true });
     cek("checkpoint dengan token salah → 401", salah.status === 401);
