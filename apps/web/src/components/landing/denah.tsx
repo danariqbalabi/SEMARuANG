@@ -57,13 +57,13 @@ export function Denah({ kelasKartu }: { kelasKartu?: string } = {}) {
           {/* palung sungai + garis tengah */}
           <path d={SUNGAI} fill="none" stroke="var(--color-map-water)" strokeWidth="26" strokeLinecap="round" />
           <path d={SUNGAI} fill="none" stroke="var(--color-status-patuh-fg)" strokeWidth="1.5" strokeDasharray="2 7" strokeLinecap="round" opacity=".7" />
-          <text x="132" y="90" transform="rotate(-80 132 90)" className="fill-[var(--color-status-patuh-fg)] font-serif text-[17px] italic">
+          <text x="132" y="90" transform="rotate(-80 132 90)" className="fill-[var(--color-status-patuh-fg)] text-[15px] italic">
             sungai
           </text>
 
           {/* batas lahan (putus-putus) */}
           <path d="M208 164 L380 156 L388 334 L214 342 Z" fill="none" stroke="var(--color-text-muted)" strokeWidth="1.2" strokeDasharray="5 5" />
-          <text x="300" y="358" className="fill-[var(--color-text-muted)] font-serif text-[15px] italic">
+          <text x="300" y="358" className="fill-[var(--color-text-muted)] text-[13px] italic">
             batas lahan
           </text>
 
@@ -79,7 +79,7 @@ export function Denah({ kelasKartu }: { kelasKartu?: string } = {}) {
           </g>
           <g style={anim("muncul-pudar", 300, 1100)}>
             <rect x={TEPI - 12} y="170" width="58" height="24" rx="12" fill="var(--color-bg-surface)" />
-            <text x={(TEPI + TAPAK_X) / 2} y="186.5" textAnchor="middle" className="fill-[var(--color-status-pelanggaran-fg)] font-mono text-[13px] font-medium">
+            <text x={(TEPI + TAPAK_X) / 2} y="186.5" textAnchor="middle" className="fill-[var(--color-status-pelanggaran-fg)] tabular-nums text-[13px] font-medium">
               6,0 m
             </text>
           </g>
@@ -91,12 +91,12 @@ export function Denah({ kelasKartu }: { kelasKartu?: string } = {}) {
             <line x1={SEMPADAN} y1="114" x2={SEMPADAN} y2="130" />
             <line x1={SEMPADAN} y1="130" x2={SEMPADAN} y2="440" strokeDasharray="3 5" strokeOpacity=".7" />
           </g>
-          <text x={(TEPI + SEMPADAN) / 2} y="106" textAnchor="middle" className="fill-[var(--color-status-patuh-fg)] font-mono text-[13px]" style={anim("muncul-pudar", 500, 450)}>
+          <text x={(TEPI + SEMPADAN) / 2} y="106" textAnchor="middle" className="fill-[var(--color-status-patuh-fg)] tabular-nums text-[13px]" style={anim("muncul-pudar", 500, 450)}>
             wajib 15 m
           </text>
 
           {/* skala + arah utara */}
-          <g className="fill-[var(--color-text-secondary)] font-mono text-[11px]">
+          <g className="fill-[var(--color-text-secondary)] tabular-nums text-[11px]">
             <rect x={W - 104} y="92" width={5 * PX} height="5" fill="var(--color-text-primary)" />
             <rect x={W - 104 + 5 * PX} y="92" width={5 * PX} height="5" fill="none" stroke="var(--color-text-primary)" strokeWidth="1" />
             <text x={W - 104} y="112">0</text>
@@ -104,7 +104,7 @@ export function Denah({ kelasKartu }: { kelasKartu?: string } = {}) {
           </g>
           <g transform={`translate(${W - 44} 44)`} className="fill-[var(--color-text-primary)]">
             <path d="M0 -18 L7 6 L0 1 L-7 6 Z" />
-            <text y="24" textAnchor="middle" className="font-serif text-[14px]">U</text>
+            <text y="24" textAnchor="middle" className="text-[13px] font-medium">U</text>
           </g>
         </svg>
 
@@ -124,9 +124,9 @@ export function Denah({ kelasKartu }: { kelasKartu?: string } = {}) {
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="text-label-s text-ink-3">Proyek A, Tembalang</p>
-            <p className="font-serif text-[26px] leading-[30px]">Klaster hunian hulu Babon</p>
+            <p className="text-[22px] leading-[26px] font-medium tracking-[-0.02em]">Klaster hunian hulu Babon</p>
           </div>
-          <p className="font-mono text-data-l text-ink">
+          <p className="tabular-nums text-data-l text-ink">
             67,5<span className="text-data-s text-ink-3">/100</span>
           </p>
         </div>
@@ -136,12 +136,12 @@ export function Denah({ kelasKartu }: { kelasKartu?: string } = {}) {
         </div>
         <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1.5 border-t border-[var(--kaca-garis)] pt-3 text-body-s">
           <dt className="text-ink-2">Jarak ke tepi sungai</dt>
-          <dd className="font-mono text-data-m">
+          <dd className="tabular-nums text-data-m">
             <span className="text-[var(--color-status-pelanggaran-fg)]">6,0 m</span>
             <span className="text-ink-3"> / 15 m</span>
           </dd>
           <dt className="text-ink-2">KDB terukur</dt>
-          <dd className="font-mono text-data-m">
+          <dd className="tabular-nums text-data-m">
             <span className="text-[var(--color-status-pelanggaran-fg)]">77,8%</span>
             <span className="text-ink-3"> / 40%</span>
           </dd>

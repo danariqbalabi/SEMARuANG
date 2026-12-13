@@ -113,7 +113,8 @@
   /* font dari next/font (lihat layout.tsx) */
   --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  /* satu keluarga huruf di semua halaman; angka pakai tabular-nums */
+  --font-mono: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
 @theme {
@@ -131,14 +132,14 @@
   --text-display-l--letter-spacing: -1.5px;
   --text-h1: 44px;
   --text-h1--line-height: 48px;
-  --text-h1--letter-spacing: -1px;
+  --text-h1--letter-spacing: -1.3px;
   --text-h2: 32px;
   --text-h2--line-height: 36px;
-  --text-h2--letter-spacing: -0.5px;
+  --text-h2--letter-spacing: -0.9px;
   --text-h3: 20px;
   --text-h3--line-height: 26px;
-  --text-h3--letter-spacing: -0.2px;
-  --text-h3--font-weight: 600;
+  --text-h3--letter-spacing: -0.4px;
+  --text-h3--font-weight: 500;
   --text-body-l: 18px;
   --text-body-l--line-height: 28px;
   --text-body-m: 16px;

@@ -7,7 +7,7 @@ export function LayarHp() {
   return (
     <div className="relative flex h-[633px] w-[300px] flex-col overflow-hidden rounded-[34px] bg-canvas text-ink">
       {/* bar status */}
-      <div className="flex items-center justify-between px-6 pt-4 pb-2 font-mono text-[11px] text-ink-2">
+      <div className="flex items-center justify-between px-6 pt-4 pb-2 tabular-nums text-[11px] text-ink-2">
         <span>09.41</span>
         <span className="h-[22px] w-[84px] rounded-full bg-black" aria-hidden />
         <span className="flex items-center gap-1">
@@ -67,7 +67,7 @@ export function LayarHp() {
         </span>
         <p className="text-[18px] font-medium">Laporan tercatat</p>
         <p className="text-label-s text-ink-3">Kode lacak</p>
-        <p className="rounded-[10px] bg-white/[0.06] px-4 py-2 font-mono text-[20px] tracking-[0.06em] text-ink">SR-TEMB-2A7K</p>
+        <p className="rounded-[10px] bg-white/[0.06] px-4 py-2 tabular-nums text-[20px] tracking-[0.06em] text-ink">SR-TEMB-2A7K</p>
         <p className="text-label-s text-ink-3">Simpan kode ini untuk memantau tenggat instansi.</p>
       </div>
     </div>

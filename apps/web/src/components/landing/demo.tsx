@@ -64,7 +64,7 @@ export function DemoLacak() {
                     style={{ animation: `centang 320ms var(--ease-out) ${200 + i * 380}ms both` }}
                   />
                 ) : (
-                  <span className="font-mono text-[11px]">{i + 1}</span>
+                  <span className="tabular-nums text-[11px]">{i + 1}</span>
                 )}
               </span>
               <span className="flex min-w-0 flex-col">
@@ -107,7 +107,7 @@ export function DemoLog() {
           Rantai utuh
         </span>
       </div>
-      <ol className="relative flex flex-col divide-y divide-line font-mono text-data-s">
+      <ol className="relative flex flex-col divide-y divide-line tabular-nums text-data-s">
         {/* sapuan verifikasi: turun sekali melewati tiap entri */}
         <span
           aria-hidden

@@ -29,8 +29,8 @@ function Angka({ nilai, satuan, label }: { nilai: number; satuan?: string; label
   return (
     <div className="flex flex-col gap-1">
       <p className="flex items-baseline gap-1">
-        <AngkaNaik nilai={nilai} className="font-mono text-data-xl tracking-[-0.03em] text-ink" />
-        {satuan && <span className="font-mono text-data-s text-ink-3">{satuan}</span>}
+        <AngkaNaik nilai={nilai} className="tabular-nums text-data-xl tracking-[-0.03em] text-ink" />
+        {satuan && <span className="tabular-nums text-data-s text-ink-3">{satuan}</span>}
       </p>
       <p className="text-label-s text-ink-3">{label}</p>
     </div>
@@ -71,7 +71,7 @@ function KartuInstansi({ s }: { s: AgencyStats }) {
             <BarChart data={data} barGap={2} barCategoryGap="28%" margin={{ top: 8, right: 4, bottom: 0, left: -20 }}>
               <CartesianGrid stroke="var(--grafik-grid)" vertical={false} />
               <XAxis dataKey="label" tickLine={false} axisLine={{ stroke: "var(--grafik-grid)" }} stroke="var(--color-text-muted)" tick={{ fontSize: 11 }} />
-              <YAxis allowDecimals={false} tickLine={false} axisLine={false} stroke="var(--color-text-muted)" tick={{ fontSize: 11, fontFamily: "var(--font-mono)" }} />
+              <YAxis allowDecimals={false} tickLine={false} axisLine={false} stroke="var(--color-text-muted)" tick={{ fontSize: 11, fontFamily: "var(--tabular-nums)" }} />
               <Tooltip
                 cursor={{ fill: "var(--grafik-grid)" }}
                 content={({ active, payload, label }) =>
@@ -79,8 +79,8 @@ function KartuInstansi({ s }: { s: AgencyStats }) {
                     <div className="kaca-pekat flex flex-col gap-1 rounded-[12px] px-3 py-2 text-label-s text-ink">
                       <span className="text-ink-3">Minggu {label}</span>
                       <span>
-                        Masuk <span className="font-mono">{payload[0]?.payload.laporan}</span> · Selesai{" "}
-                        <span className="font-mono">{payload[0]?.payload.selesai}</span>
+                        Masuk <span className="tabular-nums">{payload[0]?.payload.laporan}</span> · Selesai{" "}
+                        <span className="tabular-nums">{payload[0]?.payload.selesai}</span>
                       </span>
                     </div>
                   ) : null
@@ -111,7 +111,7 @@ function TabelRingkas({ data }: { data: AgencyStats[] }) {
               <th className="py-2 font-medium">Hak jawab</th>
             </tr>
           </thead>
-          <tbody className="font-mono text-data-s text-ink">
+          <tbody className="tabular-nums text-data-s text-ink">
             {data.map((s) => (
               <tr key={s.instansi} className="border-t border-line">
                 <td className="py-2 pr-4 font-sans">{s.instansi}</td>

@@ -31,7 +31,7 @@ export function Field({ label, satuan, catatan, galat, className = "", ...rest }
           className="min-w-0 flex-1 bg-transparent text-body-m text-ink outline-none placeholder:text-ink-3"
           {...rest}
         />
-        {satuan && <span className="font-mono text-data-m text-ink-3">{satuan}</span>}
+        {satuan && <span className="tabular-nums text-data-m text-ink-3">{satuan}</span>}
       </div>
       {catatan && (
         <p

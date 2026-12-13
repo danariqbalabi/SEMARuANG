@@ -178,14 +178,14 @@ export function Integritas() {
                         {e.from_status && <span className="text-ink-3">{label(e.from_status)} → </span>}
                         {label(e.to_status)}
                       </p>
-                      <p className="flex flex-wrap gap-x-3 font-mono text-data-s text-ink-3">
+                      <p className="flex flex-wrap gap-x-3 tabular-nums text-data-s text-ink-3">
                         <span>{waktu(e.ts)}</span>
                         <span className="truncate">
                           {e.entity_type}:{e.entity_id.length > 14 ? `${e.entity_id.slice(0, 8)}…` : e.entity_id}
                         </span>
                       </p>
                     </div>
-                    <div className="flex flex-col items-end gap-0.5 font-mono text-data-s">
+                    <div className="flex flex-col items-end gap-0.5 tabular-nums text-data-s">
                       <span className="text-ink-2">#{e.seq}</span>
                       <span className="text-ink-3" title={e.hash}>
                         {pendekHash(e.hash, 6)}
@@ -220,7 +220,7 @@ export function Integritas() {
                   <span className="text-label-m text-ink">Sampai entri #{c.seq}</span>
                   <span className="text-label-s text-ink-3">{waktu(c.ts)}</span>
                 </p>
-                <p className="font-mono text-data-s break-all text-ink-3" title={c.head_hash}>
+                <p className="tabular-nums text-data-s break-all text-ink-3" title={c.head_hash}>
                   head {pendekHash(c.head_hash, 10)}
                 </p>
                 {c.anchor_commit_url ? (
@@ -238,7 +238,7 @@ export function Integritas() {
           {cp.data?.pubkey && (
             <div className="flex flex-col gap-1.5">
               <p className="text-label-s text-ink-3">Kunci publik Ed25519</p>
-              <p className="rounded-[12px] bg-inset/60 px-3 py-2 font-mono text-data-s break-all text-ink-2">{cp.data.pubkey}</p>
+              <p className="rounded-[12px] bg-inset/60 px-3 py-2 tabular-nums text-data-s break-all text-ink-2">{cp.data.pubkey}</p>
             </div>
           )}
           {terakhir && (
@@ -252,7 +252,7 @@ export function Integritas() {
               <Ikon nama="chevron-down" ukuran={16} className="text-ink-3 transition-transform group-open:rotate-180" />
             </summary>
             <div className="flex flex-col gap-2 px-4 pb-4 text-body-s text-ink-2">
-              <p className="font-mono text-data-s text-ink">hᵢ = SHA256(hᵢ₋₁ ‖ JCS(isiᵢ) ‖ tsᵢ)</p>
+              <p className="tabular-nums text-data-s text-ink">hᵢ = SHA256(hᵢ₋₁ ‖ JCS(isiᵢ) ‖ tsᵢ)</p>
               <p>Mengubah satu entri mengubah hash-nya, sehingga sambungan ke entri berikutnya putus.</p>
               <p>Head hash ditandatangani dan di-commit ke repo publik, jadi riwayat git jadi saksi di luar basis data.</p>
             </div>

@@ -136,7 +136,7 @@ export function CariTempat({
           }}
           className="min-w-0 flex-1 bg-transparent text-body-m text-ink outline-none placeholder:text-ink-3 [&::-webkit-search-cancel-button]:hidden"
         />
-        <kbd className="hidden rounded-md border border-line px-1.5 font-mono text-data-s text-ink-3 sm:block">/</kbd>
+        <kbd className="hidden rounded-md border border-line px-1.5 tabular-nums text-data-s text-ink-3 sm:block">/</kbd>
       </div>
       {tampil && (
         <ul

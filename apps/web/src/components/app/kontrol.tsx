@@ -80,7 +80,7 @@ export function Stepper({
             const n = Number(e.target.value.replace(/\D/g, ""));
             if (Number.isFinite(n)) onGanti(Math.min(maks, Math.max(min, n || min)));
           }}
-          className="h-11 w-16 rounded-md border border-line-strong bg-surface text-center font-mono text-data-m text-ink outline-none focus:border-focus"
+          className="h-11 w-16 rounded-md border border-line-strong bg-surface text-center tabular-nums text-data-m text-ink outline-none focus:border-focus"
         />
         <button type="button" aria-label={`Tambah ${label.toLowerCase()}`} className={tombol} disabled={nilai >= maks} onClick={() => onGanti(Math.min(maks, nilai + 1))}>
           <Ikon nama="plus" ukuran={16} />
@@ -110,7 +110,7 @@ export function LangkahWizard({ langkah, aktif, onPilih }: { langkah: string[]; 
             >
               <span
                 className={cn(
-                  "flex size-7 items-center justify-center rounded-full font-mono text-data-s",
+                  "flex size-7 items-center justify-center rounded-full tabular-nums text-data-s",
                   kini ? "bg-inverse text-ink-inverse" : lewat ? "bg-accent-subtle text-accent-ink" : "border border-line-strong text-ink-3",
                 )}
               >

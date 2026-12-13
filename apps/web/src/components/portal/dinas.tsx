@@ -91,7 +91,7 @@ function Ringkasan({ laporan }: { laporan: LaporanDinas[] | undefined }) {
             <Ikon nama={a.ikon} ukuran={20} />
           </span>
           <span className="flex flex-col">
-            <span className="font-mono text-data-xl leading-none text-ink">{a.nilai === undefined ? "–" : <AngkaNaik nilai={a.nilai} />}</span>
+            <span className="tabular-nums text-data-xl leading-none text-ink">{a.nilai === undefined ? "–" : <AngkaNaik nilai={a.nilai} />}</span>
             <span className="mt-1.5 text-label-s text-ink-3">{a.label}</span>
           </span>
         </li>
@@ -184,7 +184,7 @@ function AntreanLaporan({
                 )}
               >
                 <span className="flex items-center justify-between gap-3">
-                  <span className="font-mono text-data-m text-ink">{r.kode_lacak}</span>
+                  <span className="tabular-nums text-data-m text-ink">{r.kode_lacak}</span>
                   <ChipKasus status={r.status} />
                 </span>
                 <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-label-s text-ink-3">
@@ -245,7 +245,7 @@ function DetailLaporan({ laporan, onBerubah }: { laporan: LaporanDinas; onBeruba
   return (
     <section aria-label={`Laporan ${laporan.kode_lacak}`} className={cn(kotak, "animate-[naik_400ms_var(--ease-out)_both]")}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <span className="font-mono text-data-l text-ink">{laporan.kode_lacak}</span>
+        <span className="tabular-nums text-data-l text-ink">{laporan.kode_lacak}</span>
         <ChipKasus status={laporan.status} />
       </div>
       <AlurKasus status={laporan.status} />
@@ -256,7 +256,7 @@ function DetailLaporan({ laporan, onBerubah }: { laporan: LaporanDinas; onBeruba
         <dt className="text-ink-3">Masuk</dt>
         <dd className="text-ink">{waktu(laporan.created_at)}</dd>
         <dt className="text-ink-3">Titik</dt>
-        <dd className="font-mono text-data-s text-ink">{koordinat(laporan.titik)}</dd>
+        <dd className="tabular-nums text-data-s text-ink">{koordinat(laporan.titik)}</dd>
         {laporan.project_id && (
           <>
             <dt className="text-ink-3">Proyek</dt>

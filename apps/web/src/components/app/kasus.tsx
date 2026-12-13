@@ -51,7 +51,7 @@ export function HitungMundurSLA({ tenggat, className }: { tenggat: string; class
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 font-mono text-data-s",
+        "inline-flex items-center gap-1.5 tabular-nums text-data-s",
         lewat ? "text-[var(--color-status-pelanggaran-fg)]" : "text-[var(--color-status-ketidaksesuaian-fg)]",
         className,
       )}
@@ -143,7 +143,7 @@ export function RiwayatStatus({ entri, className }: { entri: EntriRiwayat[]; cla
               </p>
               {aksi && <p className="text-body-s text-ink-2">{aksi}</p>}
               {catatan && <p className="text-body-s text-ink-2">“{catatan}”</p>}
-              <p className="flex flex-wrap gap-x-3 font-mono text-data-s text-ink-3">
+              <p className="flex flex-wrap gap-x-3 tabular-nums text-data-s text-ink-3">
                 <span>{waktu(e.ts)}</span>
                 {e.seq !== undefined && <span>#{e.seq}</span>}
                 {e.hash && <span title={e.hash}>{pendekHash(e.hash)}</span>}

@@ -104,7 +104,7 @@ export function PratinjauPeta() {
         {[...ZONA.map((z) => ({ kode: z.kode, pos: z.label })), { kode: "RB-1", pos: [36, 12] as [number, number] }].map((z) => (
           <span
             key={z.kode}
-            className="absolute -translate-x-1/2 -translate-y-1/2 rounded-[6px] bg-black/25 px-1.5 py-0.5 font-mono text-[11px] text-ink-3"
+            className="absolute -translate-x-1/2 -translate-y-1/2 rounded-[6px] bg-black/25 px-1.5 py-0.5 tabular-nums text-[11px] text-ink-3"
             style={{ left: `${z.pos[0]}%`, top: `${z.pos[1]}%` }}
           >
             {z.kode}
@@ -170,19 +170,19 @@ export function PratinjauPeta() {
               <p className="text-label-s text-ink-3">Proyek A, Tembalang</p>
               <p className="mt-0.5 text-label-m text-ink">Klaster hunian hulu Babon</p>
             </div>
-            <p className="font-mono text-data-m text-ink">
+            <p className="tabular-nums text-data-m text-ink">
               67,5<span className="text-data-s text-ink-3">/100</span>
             </p>
           </div>
           <StatusBadge status="indikasi_pelanggaran" className="self-start" />
           <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 border-t border-[var(--kaca-garis)] pt-2.5 text-body-s max-md:hidden">
             <dt className="text-ink-2">Jarak ke tepi sungai</dt>
-            <dd className="font-mono text-data-s">
+            <dd className="tabular-nums text-data-s">
               <span className="text-[var(--color-status-pelanggaran-fg)]">6,0 m</span>
               <span className="text-ink-3"> / 15 m</span>
             </dd>
             <dt className="text-ink-2">Zona</dt>
-            <dd className="font-mono text-data-s text-ink-2">RB-1</dd>
+            <dd className="tabular-nums text-data-s text-ink-2">RB-1</dd>
           </dl>
         </div>
 

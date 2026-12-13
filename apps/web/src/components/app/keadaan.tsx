@@ -85,7 +85,7 @@ export function ChipCek({ className }: { className?: string }) {
     <span
       title="Belum diverifikasi ke dokumen resmi"
       className={cn(
-        "inline-flex items-center rounded-full bg-[var(--color-status-verifikasi-bg)] px-1.5 py-px font-mono text-[10.5px] leading-4 text-[var(--color-status-verifikasi-fg)]",
+        "inline-flex items-center rounded-full bg-[var(--color-status-verifikasi-bg)] px-1.5 py-px tabular-nums text-[10.5px] leading-4 text-[var(--color-status-verifikasi-fg)]",
         className,
       )}
     >

@@ -132,7 +132,7 @@ export function FormLapor() {
             {titik && (
               <p className="flex flex-col gap-1 text-body-s text-ink-2">
                 Titik terpilih
-                <span className="font-mono text-data-m text-ink">{koordinat(titik)}</span>
+                <span className="tabular-nums text-data-m text-ink">{koordinat(titik)}</span>
               </p>
             )}
             <PilButton type="button" disabled={!titik} onClick={() => setLangkah(1)} className="h-12 w-fit px-6">
@@ -181,7 +181,7 @@ export function FormLapor() {
                 placeholder="mis. Pondasi baru dicor tepat di bibir sungai sejak minggu lalu."
                 className="resize-none rounded-md border border-line-strong bg-surface px-3.5 py-3 text-body-m text-ink outline-none placeholder:text-ink-3 focus:border-focus focus:ring-1 focus:ring-focus"
               />
-              <p className="text-right font-mono text-data-s text-ink-3">
+              <p className="text-right tabular-nums text-data-s text-ink-3">
                 {deskripsi.length}/{BATAS_DESKRIPSI}
               </p>
               <p className="text-label-s text-ink-3">Jangan tulis nama orang atau data pribadi.</p>
@@ -286,7 +286,7 @@ function KodeLacak({ hasil }: { hasil: CreateReportResponse }) {
       </div>
       <div className="bingkai-aurora rounded-[24px] p-[1.5px]">
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-[23px] bg-surface px-6 py-5">
-          <span className="font-mono text-[32px] leading-none font-medium tracking-[0.04em] text-ink sm:text-[40px]">{hasil.kode_lacak}</span>
+          <span className="tabular-nums text-[32px] leading-none font-medium tracking-[0.04em] text-ink sm:text-[40px]">{hasil.kode_lacak}</span>
           <button
             type="button"
             onClick={() => {

@@ -124,7 +124,7 @@ export function WizardPraCek() {
             {titik ? (
               <p className="flex flex-col gap-1 text-body-s text-ink-2">
                 Titik terpilih
-                <span className="font-mono text-data-m text-ink">{koordinat(titik)}</span>
+                <span className="tabular-nums text-data-m text-ink">{koordinat(titik)}</span>
               </p>
             ) : (
               <p className="text-body-s text-ink-2">Cari alamat atau klik langsung di peta. Zona dan koridor sungai ikut tampil.</p>
@@ -191,7 +191,7 @@ export function WizardPraCek() {
 
           <aside className="kaca flex h-fit flex-col gap-5 rounded-[20px] p-6 lg:sticky lg:top-32">
             <p className="text-label-s text-ink-3">KDB rencana</p>
-            <p className="font-mono text-data-xl tracking-[-0.03em] text-ink">{kdbRencana === null ? "–" : `${angka(kdbRencana)}%`}</p>
+            <p className="tabular-nums text-data-xl tracking-[-0.03em] text-ink">{kdbRencana === null ? "–" : `${angka(kdbRencana)}%`}</p>
             <p className="text-body-s text-ink-2">Luas lantai dasar dibagi luas lahan. Batas zonanya dicek di langkah berikut.</p>
             <div className="flex flex-wrap gap-2">
               <button type="button" onClick={() => setLangkah(0)} className={kelasSekunder}>
@@ -250,8 +250,8 @@ function HasilPraCek({
             {LABEL_KELAYAKAN[hasil.kelayakan_awal]}
           </p>
           <p className="text-body-s text-ink-2">
-            <span className="capitalize">{fungsi}</span>, {lantai} lantai, KDB rencana <span className="font-mono text-ink">{angka(hasil.kdb_rencana)}%</span> di{" "}
-            <span className="font-mono">{koordinat(titik)}</span>
+            <span className="capitalize">{fungsi}</span>, {lantai} lantai, KDB rencana <span className="tabular-nums text-ink">{angka(hasil.kdb_rencana)}%</span> di{" "}
+            <span className="tabular-nums">{koordinat(titik)}</span>
           </p>
         </div>
         <div className="flex flex-wrap gap-2 print:hidden">
@@ -321,13 +321,13 @@ function HasilPraCek({
             <h2 id="judul-retribusi" className="text-h3 text-ink">
               Estimasi retribusi resmi
             </h2>
-            <p className="font-mono text-data-xl tracking-[-0.03em] text-ink">{rupiah(hasil.retribusi.total_rp)}</p>
-            <p className="rounded-[12px] bg-inset/60 px-3.5 py-2.5 font-mono text-data-s text-ink-2">{hasil.retribusi.rumus}</p>
+            <p className="tabular-nums text-data-xl tracking-[-0.03em] text-ink">{rupiah(hasil.retribusi.total_rp)}</p>
+            <p className="rounded-[12px] bg-inset/60 px-3.5 py-2.5 tabular-nums text-data-s text-ink-2">{hasil.retribusi.rumus}</p>
             <dl className="flex flex-col">
               {hasil.retribusi.parameter.map((p) => (
                 <div key={p.nama} className="flex items-baseline justify-between gap-4 border-t border-line py-2 first:border-t-0">
                   <dt className="text-body-s text-ink-2">{p.nama}</dt>
-                  <dd className="shrink-0 font-mono text-data-s text-ink">{angka(p.nilai, 6)}</dd>
+                  <dd className="shrink-0 tabular-nums text-data-s text-ink">{angka(p.nilai, 6)}</dd>
                 </div>
               ))}
             </dl>
@@ -367,12 +367,12 @@ function HasilPraCek({
             <ol className="flex flex-col">
               {hasil.tahapan.map((t, i) => (
                 <li key={t.nama} className="flex gap-4 border-t border-line py-3 first:border-t-0">
-                  <span className="font-mono text-data-s text-ink-3">{i + 1}</span>
+                  <span className="tabular-nums text-data-s text-ink-3">{i + 1}</span>
                   <span className="flex flex-1 flex-col gap-1">
                     <span className="text-body-s text-ink">{t.nama}</span>
                     <Dasar dasar={t.dasar_hukum} />
                   </span>
-                  <span className={cn("shrink-0 font-mono text-data-s", t.estimasi_hari_kerja === null ? "text-ink-3" : "text-ink")}>
+                  <span className={cn("shrink-0 tabular-nums text-data-s", t.estimasi_hari_kerja === null ? "text-ink-3" : "text-ink")}>
                     {t.estimasi_hari_kerja === null ? <ChipCek /> : `${t.estimasi_hari_kerja} hari kerja`}
                   </span>
                 </li>

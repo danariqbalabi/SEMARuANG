@@ -66,7 +66,7 @@ export function CariKode() {
             autoCapitalize="characters"
             spellCheck={false}
             aria-invalid={!!galat || undefined}
-            className="h-12 min-w-0 flex-1 rounded-full border border-line-strong bg-surface px-5 font-mono text-data-m tracking-[0.06em] text-ink uppercase outline-none placeholder:text-ink-3 placeholder:normal-case focus:border-focus"
+            className="h-12 min-w-0 flex-1 rounded-full border border-line-strong bg-surface px-5 tabular-nums text-data-m tracking-[0.06em] text-ink uppercase outline-none placeholder:text-ink-3 placeholder:normal-case focus:border-focus"
           />
           <PilButton type="submit" className="h-12 px-6">
             Lacak
@@ -87,7 +87,7 @@ export function CariKode() {
           <ul className="flex flex-col">
             {saya.map((k) => (
               <li key={k} className="muncul-gulir-kecil border-t border-line first:border-t-0">
-                <Link href={`/lacak/${k}`} className="flex items-center justify-between py-3 font-mono text-data-m text-ink hover:text-accent-ink">
+                <Link href={`/lacak/${k}`} className="flex items-center justify-between py-3 tabular-nums text-data-m text-ink hover:text-accent-ink">
                   {k}
                   <Ikon nama="chevron-right" ukuran={16} className="text-ink-3" />
                 </Link>
@@ -120,7 +120,7 @@ export function DetailLacak({ kode }: { kode: string }) {
           <Ikon nama="arrow-left" ukuran={16} />
           Kode lain
         </Link>
-        <h1 className="font-mono text-[34px] leading-none font-medium tracking-[0.03em] text-ink md:text-[46px]">{kode}</h1>
+        <h1 className="tabular-nums text-[34px] leading-none font-medium tracking-[0.03em] text-ink md:text-[46px]">{kode}</h1>
       </div>
 
       {q.memuat && <Memuat />}
@@ -170,7 +170,7 @@ export function DetailLacak({ kode }: { kode: string }) {
               <dt className="text-ink-3">Dikirim</dt>
               <dd className="text-ink">{waktu(r.created_at)}</dd>
               <dt className="text-ink-3">Titik</dt>
-              <dd className="font-mono text-data-s text-ink">{koordinat(r.titik)}</dd>
+              <dd className="tabular-nums text-data-s text-ink">{koordinat(r.titik)}</dd>
               {r.deskripsi && (
                 <>
                   <dt className="text-ink-3">Keterangan</dt>

@@ -80,14 +80,14 @@ export function KepalaAplikasi() {
 /** Banner "Dataset simulasi" — wajib selalu tampil */
 export function SimBanner() {
   return (
-    <div role="note" className="border-b border-[var(--kaca-garis)] bg-inset/70 font-mono text-data-s text-ink-2 backdrop-blur-xl">
+    <div role="note" className="border-b border-[var(--kaca-garis)] bg-inset/70 text-label-s text-ink-2 backdrop-blur-xl">
       <p className="hidden items-center justify-center gap-2 px-4 py-2 xl:flex">
         <Ikon nama="info" ukuran={14} />
-        DATASET SIMULASI — nama dan lokasi proyek adalah rekaan. Status adalah indikasi, bukan putusan hukum.
+        <span className="text-ink">Dataset simulasi.</span> Nama dan lokasi proyek adalah rekaan. Status adalah indikasi, bukan putusan hukum.
       </p>
       <p className="flex items-center gap-1.5 px-4 py-1.5 xl:hidden">
         <Ikon nama="info" ukuran={12} />
-        DATASET SIMULASI · status = indikasi
+        <span className="text-ink">Dataset simulasi.</span> Status adalah indikasi.
       </p>
     </div>
   );

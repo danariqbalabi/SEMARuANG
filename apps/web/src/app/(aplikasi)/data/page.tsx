@@ -99,7 +99,7 @@ export default function DataTerbuka() {
               <li key={s.href} className="muncul-gulir-kecil border-t border-line first:border-t-0">
                 <a href={s.href} download className="flex items-center justify-between gap-4 py-3.5 text-ink hover:text-accent-ink">
                   <span className="text-body-m">{s.judul}</span>
-                  <span className="flex items-center gap-3 font-mono text-data-s text-ink-3">
+                  <span className="flex items-center gap-3 tabular-nums text-data-s text-ink-3">
                     {s.format}
                     <Ikon nama="download" ukuran={16} />
                   </span>
@@ -139,7 +139,7 @@ export default function DataTerbuka() {
                     <th scope="row" className="px-5 py-4 text-label-m font-medium text-ink">
                       {a.aturan}
                     </th>
-                    <td className="px-5 py-4 font-mono text-data-s text-ink">{a.nilai}</td>
+                    <td className="px-5 py-4 tabular-nums text-data-s text-ink">{a.nilai}</td>
                     <td className="max-w-[420px] px-5 py-4 text-ink-2">
                       {a.dasar.url ? (
                         <a href={a.dasar.url} target="_blank" rel="noreferrer" className="underline decoration-line-strong underline-offset-2 hover:text-ink">
@@ -159,7 +159,7 @@ export default function DataTerbuka() {
             {KEBIJAKAN.map(([k, v]) => (
               <div key={k} className="flex items-baseline justify-between gap-4 border-b border-line pb-3">
                 <dt className="text-body-s text-ink-2">{k}</dt>
-                <dd className="font-mono text-data-s text-ink">{v}</dd>
+                <dd className="tabular-nums text-data-s text-ink">{v}</dd>
               </div>
             ))}
           </dl>

@@ -67,9 +67,9 @@ export function SkorRisiko({ hasil, ringkas = false }: { hasil: CheckResult; rin
         <AngkaNaik
           nilai={skor.total}
           desimal={1}
-          className={cn("font-mono tracking-[-0.03em] text-ink", ringkas ? "text-data-l" : "text-data-xl")}
+          className={cn("tabular-nums tracking-[-0.03em] text-ink", ringkas ? "text-data-l" : "text-data-xl")}
         />
-        <span className="font-mono text-data-s text-ink-3">/100 skor risiko</span>
+        <span className="tabular-nums text-data-s text-ink-3">/100 skor risiko</span>
       </div>
       {/* lebar segmen = bobot; isi = nilai komponen */}
       <div className="flex gap-1" role="img" aria-label={`Skor ${angka(skor.total)} dari 100`}>
@@ -85,7 +85,7 @@ export function SkorRisiko({ hasil, ringkas = false }: { hasil: CheckResult; rin
               />
             </div>
             {!ringkas && (
-              <span className="font-mono text-[10.5px] leading-4 text-ink-3">
+              <span className="tabular-nums text-[10.5px] leading-4 text-ink-3">
                 {label} {BOBOT[h]}
               </span>
             )}
@@ -99,7 +99,7 @@ export function SkorRisiko({ hasil, ringkas = false }: { hasil: CheckResult; rin
 export function RumusSkor({ hasil }: { hasil: CheckResult }) {
   const { skor } = hasil;
   return (
-    <div className="flex flex-col gap-1.5 rounded-[14px] bg-inset/60 px-4 py-3 font-mono text-data-s text-ink-2">
+    <div className="flex flex-col gap-1.5 rounded-[14px] bg-inset/60 px-4 py-3 tabular-nums text-data-s text-ink-2">
       <span>R = 35z + 30s + 20l + 15k</span>
       <span className="text-ink">
         = 35·{angka(skor.z, 2)} + 30·{angka(skor.s, 2)} + 20·{angka(skor.l, 2)} + 15·{angka(skor.k, 2)} = {angka(skor.total)}
@@ -154,7 +154,7 @@ export function BarisPemeriksaan({ p }: { p: CheckItem }) {
           {batas && <span className="text-label-s text-ink-3">{batas}</span>}
         </span>
         <span className="flex flex-col items-end">
-          <span className="font-mono text-data-m" style={{ color: nada === "netral" ? undefined : warnaNada[nada] }}>
+          <span className="tabular-nums text-data-m" style={{ color: nada === "netral" ? undefined : warnaNada[nada] }}>
             {nilaiItem(p)}
           </span>
           {p.aturan_keras && <span className="text-label-s text-[var(--color-status-pelanggaran-fg)]">aturan keras</span>}
@@ -165,7 +165,7 @@ export function BarisPemeriksaan({ p }: { p: CheckItem }) {
       </summary>
       <div className="flex flex-col gap-2.5 pb-4 pl-5">
         <p className="text-body-s text-ink-2">{p.penjelasan}</p>
-        <p className="font-mono text-data-s text-ink-3">
+        <p className="tabular-nums text-data-s text-ink-3">
           {HURUF[p.jenis]} = {angka(p.komponen, 3)} · bobot {BOBOT[HURUF[p.jenis]]}
         </p>
         <Dasar dasar={p.dasar_hukum} lengkap />
@@ -199,8 +199,8 @@ export function HasilCek({ hasil, className }: { hasil: CheckResult; className?:
       <SkorRisiko hasil={hasil} />
       {hasil.selisih_kdb && (
         <p className="text-body-s text-ink-2">
-          KDB di PBG <span className="font-mono text-ink">{angka(hasil.selisih_kdb.kdb_izin)}%</span>, terukur{" "}
-          <span className="font-mono text-ink">{angka(hasil.selisih_kdb.kdb_terukur)}%</span> (selisih{" "}
+          KDB di PBG <span className="tabular-nums text-ink">{angka(hasil.selisih_kdb.kdb_izin)}%</span>, terukur{" "}
+          <span className="tabular-nums text-ink">{angka(hasil.selisih_kdb.kdb_terukur)}%</span> (selisih{" "}
           {angka(hasil.selisih_kdb.selisih)} poin).
           {hasil.flags.includes("ketidaksesuaian_izin") && ` ${LABEL_FLAG.ketidaksesuaian_izin}.`}
         </p>

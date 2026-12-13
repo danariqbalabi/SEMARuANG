@@ -74,7 +74,7 @@ export function PanelAwal({
           <h3 id="judul-proyek" className="text-label-m text-ink">
             Proyek terpantau
           </h3>
-          {daftar.data && <span className="font-mono text-data-s text-ink-3">{daftar.data.length}</span>}
+          {daftar.data && <span className="tabular-nums text-data-s text-ink-3">{daftar.data.length}</span>}
         </div>
         {daftar.memuat && <Kerangka baris={4} className="py-2" />}
         {daftar.galat && <KotakGalat galat={daftar.galat} ulangi={daftar.ulangi} />}
@@ -97,7 +97,7 @@ export function PanelAwal({
                         {p.kecamatan} · {LABEL_STATUS_KEPATUHAN[p.status_kepatuhan]}
                       </span>
                     </span>
-                    <span className="font-mono text-data-s text-ink-2">{angka(p.skor)}</span>
+                    <span className="tabular-nums text-data-s text-ink-2">{angka(p.skor)}</span>
                   </button>
                 </li>
               ))}
@@ -149,7 +149,7 @@ export function PanelTitik({
       <Tutup onTutup={onTutup} label="Tutup" />
       <div className="flex flex-col gap-1">
         <h2 className="text-[22px] leading-[1.2] font-medium tracking-[-0.02em] text-ink">Titik yang kamu pilih</h2>
-        <p className="font-mono text-data-s text-ink-3">{koordinat(titik)}</p>
+        <p className="tabular-nums text-data-s text-ink-3">{koordinat(titik)}</p>
       </div>
 
       {galatData && <KotakGalat galat={galatData} />}
@@ -174,7 +174,7 @@ export function PanelTitik({
           <>
             <p className="text-body-s text-ink-2" aria-live="polite">
               Klik sudut bangunan di peta satu per satu.{" "}
-              <span className="font-mono text-ink">{gambar.simpul.length}</span> titik
+              <span className="tabular-nums text-ink">{gambar.simpul.length}</span> titik
               {gambar.simpul.length < 3 ? `, perlu ${3 - gambar.simpul.length} lagi.` : "."}
             </p>
             <div className="flex flex-wrap gap-2">
@@ -193,7 +193,7 @@ export function PanelTitik({
         {tapak && (
           <>
             <p className="flex items-baseline justify-between text-body-s text-ink-2">
-              Luas tapak <span className="font-mono text-data-m text-ink">{angka(luasTapak, 0)} m²</span>
+              Luas tapak <span className="tabular-nums text-data-m text-ink">{angka(luasTapak, 0)} m²</span>
             </p>
             <Field
               label="Luas lahan"
@@ -261,7 +261,7 @@ export function PanelProyek({
           <div className="flex flex-col gap-2">
             <h2 className="text-[22px] leading-[1.2] font-medium tracking-[-0.02em] text-ink">{p.nama_fiktif}</h2>
             <p className="text-label-s text-ink-3">
-              Kec. {p.kecamatan} · <span className="font-mono">{koordinat(p.titik)}</span>
+              Kec. {p.kecamatan} · <span className="tabular-nums">{koordinat(p.titik)}</span>
             </p>
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <ChipKasus status={p.status_kasus} />
@@ -290,11 +290,11 @@ export function PanelProyek({
               {d.pbg ? (
                 <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 text-body-s">
                   <dt className="text-ink-3">Nomor</dt>
-                  <dd className="font-mono text-data-s text-ink">{d.pbg.nomor_pbg}</dd>
+                  <dd className="tabular-nums text-data-s text-ink">{d.pbg.nomor_pbg}</dd>
                   <dt className="text-ink-3">Fungsi</dt>
                   <dd className="text-ink capitalize">{d.pbg.fungsi}</dd>
                   <dt className="text-ink-3">KDB di izin</dt>
-                  <dd className="font-mono text-data-s text-ink">{angka(d.pbg.kdb_izin)}%</dd>
+                  <dd className="tabular-nums text-data-s text-ink">{angka(d.pbg.kdb_izin)}%</dd>
                   <dt className="text-ink-3">Terbit</dt>
                   <dd className="text-ink">
                     {tanggal(d.pbg.tanggal_terbit)} · {d.pbg.status_aktif ? "aktif" : "tidak aktif"}

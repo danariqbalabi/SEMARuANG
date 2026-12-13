@@ -167,7 +167,7 @@ export function Simulator() {
             ))}
           </div>
           <p className="flex flex-wrap items-center gap-2 text-body-s text-ink-2">
-            R24 = <span className="font-mono text-ink">{r24} mm</span>
+            R24 = <span className="tabular-nums text-ink">{r24} mm</span>
             <span className="text-ink-3">· {HUJAN_RENCANA.label}</span>
             <ChipCek />
           </p>
@@ -195,10 +195,10 @@ export function Simulator() {
                 <span className="sr-only" aria-live="polite">
                   {persen === null ? "" : `${angka(persen, 0)} persen`}
                 </span>
-                <span aria-hidden className="font-mono text-[56px] leading-none font-medium tracking-[-0.04em] text-ink md:text-[64px]">
+                <span aria-hidden className="tabular-nums text-[56px] leading-none font-medium tracking-[-0.04em] text-ink md:text-[64px]">
                   {persen === null ? "–" : <AngkaNaik nilai={Math.round(persen)} durasi={0.9} />}
                 </span>
-                <span className="font-mono text-data-l text-ink-3">%</span>
+                <span className="tabular-nums text-data-l text-ink-3">%</span>
               </p>
               {hasil && (
                 <p
@@ -216,7 +216,7 @@ export function Simulator() {
           </div>
 
           {hasil && (
-            <p className="font-mono text-data-s text-ink-2">
+            <p className="tabular-nums text-data-s text-ink-2">
               ΣQ {angka(hasil.total_debit_m3_s, 2)} m³/s ÷ Q<sub>kap</sub> {angka(hasil.kapasitas_m3_s, 2)} m³/s
             </p>
           )}
@@ -243,7 +243,7 @@ export function Simulator() {
               <Ikon nama="chevron-down" ukuran={16} className="text-ink-3 transition-transform group-open:rotate-180" />
             </summary>
             <div className="flex flex-col gap-4 px-5 pb-5">
-              <ul className="flex flex-col gap-1.5 font-mono text-data-s text-ink-2">
+              <ul className="flex flex-col gap-1.5 tabular-nums text-data-s text-ink-2">
                 <li>t_c = 0,0195 · L^0,77 · S^−0,385 (Kirpich, menit)</li>
                 <li>I = R24/24 · (24/t_c)^(2/3) (Mononobe, mm/jam)</li>
                 <li>
@@ -264,7 +264,7 @@ export function Simulator() {
                       <th className="py-2 font-medium">Q (m³/s)</th>
                     </tr>
                   </thead>
-                  <tbody className="font-mono text-data-s text-ink">
+                  <tbody className="tabular-nums text-data-s text-ink">
                     {hasil.proyek.map((p, i) => (
                       <tr key={i} className="border-t border-line">
                         <td className="py-2 pr-4 font-sans">
@@ -339,7 +339,7 @@ function KartuProyek({
           <label htmlFor={`${id}-kdb`} className="text-label-s text-ink-2">
             Tutupan lahan kedap (KDB)
           </label>
-          <span className="font-mono text-data-l text-ink">{p.kdb}%</span>
+          <span className="tabular-nums text-data-l text-ink">{p.kdb}%</span>
         </div>
         <input
           id={`${id}-kdb`}
@@ -390,9 +390,9 @@ function AngkaKecil({
           step={langkah}
           value={Number.isFinite(nilai) ? nilai : ""}
           onChange={(e) => onGanti(e.target.value === "" ? 0 : Number(e.target.value))}
-          className="w-full min-w-0 bg-transparent font-mono text-data-m text-ink outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
+          className="w-full min-w-0 bg-transparent tabular-nums text-data-m text-ink outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
         />
-        <span className="font-mono text-data-s text-ink-3">{satuan}</span>
+        <span className="tabular-nums text-data-s text-ink-3">{satuan}</span>
       </div>
     </div>
   );
@@ -426,7 +426,7 @@ function GrafikRasio({
               ticks={[0, 25, 50, 75, 100]}
               tickFormatter={(v) => `${v}%`}
               stroke="var(--color-text-muted)"
-              tick={{ fontSize: 11, fontFamily: "var(--font-mono)" }}
+              tick={{ fontSize: 11, fontFamily: "var(--tabular-nums)" }}
               tickLine={false}
               axisLine={{ stroke: "var(--grafik-grid)" }}
             />
@@ -434,7 +434,7 @@ function GrafikRasio({
               domain={[0, maks]}
               tickFormatter={(v) => `${v}%`}
               stroke="var(--color-text-muted)"
-              tick={{ fontSize: 11, fontFamily: "var(--font-mono)" }}
+              tick={{ fontSize: 11, fontFamily: "var(--tabular-nums)" }}
               tickLine={false}
               axisLine={false}
               width={48}
@@ -450,8 +450,8 @@ function GrafikRasio({
               content={({ active, payload }) =>
                 active && payload?.[0] ? (
                   <div className="kaca-pekat rounded-[12px] px-3 py-2 text-label-s text-ink">
-                    KDB <span className="font-mono">{payload[0].payload.kdb}%</span> → rasio{" "}
-                    <span className="font-mono">{angka(payload[0].payload.rasio, 0)}%</span>
+                    KDB <span className="tabular-nums">{payload[0].payload.kdb}%</span> → rasio{" "}
+                    <span className="tabular-nums">{angka(payload[0].payload.rasio, 0)}%</span>
                   </div>
                 ) : null
               }
@@ -489,7 +489,7 @@ function BatangKumulatif({ hasil }: { hasil: NonNullable<ReturnType<typeof simul
         {hasil.proyek.map((p, i) => (
           <li key={i} className="flex items-center gap-2 text-label-s text-ink-2">
             <span className="size-2.5 rounded-full" style={{ background: SERI[i] }} />
-            {p.label} <span className="font-mono text-ink">{angka((p.debit_m3_s / hasil.kapasitas_m3_s) * 100, 0)}%</span>
+            {p.label} <span className="tabular-nums text-ink">{angka((p.debit_m3_s / hasil.kapasitas_m3_s) * 100, 0)}%</span>
           </li>
         ))}
       </ul>

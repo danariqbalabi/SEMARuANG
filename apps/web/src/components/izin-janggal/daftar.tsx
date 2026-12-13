@@ -85,13 +85,13 @@ export function DaftarIzinJanggal() {
               <div className="flex flex-col justify-between gap-5 border-t border-line pt-5 md:border-t-0 md:border-l md:pt-0 md:pl-6">
                 <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-body-s">
                   <dt className="text-ink-3">PBG</dt>
-                  <dd className="truncate font-mono text-data-s text-ink">{f.pbg.nomor_pbg}</dd>
+                  <dd className="truncate tabular-nums text-data-s text-ink">{f.pbg.nomor_pbg}</dd>
                   <dt className="text-ink-3">Terbit</dt>
                   <dd className="text-ink">{tanggal(f.pbg.tanggal_terbit)}</dd>
                   <dt className="text-ink-3">KDB izin</dt>
-                  <dd className="font-mono text-data-s text-ink">{angka(f.pbg.kdb_izin)}%</dd>
+                  <dd className="tabular-nums text-data-s text-ink">{angka(f.pbg.kdb_izin)}%</dd>
                   <dt className="text-ink-3">Skor</dt>
-                  <dd className="font-mono text-data-s text-ink">{angka(f.project.skor)}</dd>
+                  <dd className="tabular-nums text-data-s text-ink">{angka(f.project.skor)}</dd>
                 </dl>
                 <Link
                   href={`/peta?proyek=${f.project.id.replace(/^proyek-/, "")}`}
