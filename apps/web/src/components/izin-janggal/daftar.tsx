@@ -61,8 +61,7 @@ export function DaftarIzinJanggal() {
           {q.data.map((f, i) => (
             <li
               key={f.project.id}
-              className="kaca grid animate-[naik_500ms_var(--ease-out)_both] gap-6 rounded-[22px] p-6 md:grid-cols-[minmax(0,1fr)_260px] md:p-7"
-              style={{ animationDelay: `${i * 60}ms` }}
+              className="kaca muncul-gulir grid gap-6 rounded-[22px] p-6 md:grid-cols-[minmax(0,1fr)_260px] md:p-7"
             >
               <div className="flex flex-col gap-4">
                 <div className="flex flex-wrap gap-2">

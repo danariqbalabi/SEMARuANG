@@ -2,6 +2,7 @@
 
 import type { AgencyStats } from "@semaruang/engine/types";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { AngkaNaik, SaatTampak } from "../app/gerak";
 import { angka, tanggal } from "@/lib/format";
 import { usePermintaan } from "@/lib/klien";
 import { Kosong, KotakGalat, Memuat } from "../app/keadaan";
@@ -24,11 +25,11 @@ export function DasborInstansi() {
   );
 }
 
-function Angka({ nilai, satuan, label }: { nilai: string; satuan?: string; label: string }) {
+function Angka({ nilai, satuan, label }: { nilai: number; satuan?: string; label: string }) {
   return (
     <div className="flex flex-col gap-1">
       <p className="flex items-baseline gap-1">
-        <span className="font-mono text-data-xl tracking-[-0.03em] text-ink">{nilai}</span>
+        <AngkaNaik nilai={nilai} className="font-mono text-data-xl tracking-[-0.03em] text-ink" />
         {satuan && <span className="font-mono text-data-s text-ink-3">{satuan}</span>}
       </p>
       <p className="text-label-s text-ink-3">{label}</p>
@@ -39,16 +40,16 @@ function Angka({ nilai, satuan, label }: { nilai: string; satuan?: string; label
 function KartuInstansi({ s }: { s: AgencyStats }) {
   const data = s.tren_mingguan.map((t) => ({ ...t, label: tanggal(t.minggu).replace(/ \d{4}$/, "") }));
   return (
-    <section aria-labelledby={`ins-${s.instansi}`} className="kaca grid gap-8 rounded-[24px] p-6 sm:p-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <section aria-labelledby={`ins-${s.instansi}`} className="kaca muncul-gulir grid gap-8 rounded-[24px] p-6 sm:p-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
       <div className="flex flex-col gap-7">
         <h2 id={`ins-${s.instansi}`} className="text-[24px] leading-[1.2] font-medium tracking-[-0.02em] text-ink">
           {s.instansi}
         </h2>
         <div className="grid grid-cols-2 gap-x-6 gap-y-6">
-          <Angka nilai={angka(s.persen_tepat_sla, 0)} satuan="%" label="diverifikasi tepat SLA" />
-          <Angka nilai={angka(s.rata_waktu_tanggap_jam, 0)} satuan="jam" label="rata-rata waktu tanggap" />
-          <Angka nilai={angka(s.jumlah_laporan, 0)} label="laporan ditangani" />
-          <Angka nilai={angka(s.jumlah_hak_jawab, 0)} label="hak jawab diunggah" />
+          <Angka nilai={Math.round(s.persen_tepat_sla)} satuan="%" label="diverifikasi tepat SLA" />
+          <Angka nilai={Math.round(s.rata_waktu_tanggap_jam)} satuan="jam" label="rata-rata waktu tanggap" />
+          <Angka nilai={s.jumlah_laporan} label="laporan ditangani" />
+          <Angka nilai={s.jumlah_hak_jawab} label="hak jawab diunggah" />
         </div>
       </div>
       <figure className="flex min-w-0 flex-col gap-3">
@@ -65,7 +66,7 @@ function KartuInstansi({ s }: { s: AgencyStats }) {
             </span>
           </span>
         </figcaption>
-        <div className="h-[220px]">
+        <SaatTampak className="h-[220px]">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={data} barGap={2} barCategoryGap="28%" margin={{ top: 8, right: 4, bottom: 0, left: -20 }}>
               <CartesianGrid stroke="var(--grafik-grid)" vertical={false} />
@@ -89,7 +90,7 @@ function KartuInstansi({ s }: { s: AgencyStats }) {
               <Bar dataKey="selesai" name="Selesai" fill={SERI.selesai} radius={[4, 4, 0, 0]} isAnimationActive={false} />
             </BarChart>
           </ResponsiveContainer>
-        </div>
+        </SaatTampak>
       </figure>
     </section>
   );

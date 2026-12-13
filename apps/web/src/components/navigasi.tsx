@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { ProgresBaca } from "./app/gerak";
 import { Ikon } from "./ikon";
 import { Logo } from "./logo";
 import { DAFTAR_PERAN, labelPeran, usePeran } from "./peran";
@@ -45,11 +46,14 @@ const kelasPil =
 export function KepalaAplikasi() {
   return (
     <header className="sticky top-0 z-40 print:hidden">
-      <SimBanner />
+      <div className="relative">
+        <SimBanner />
+        <ProgresBaca />
+      </div>
       <div className="px-3 pt-3">
-        <div className={cn("mx-auto flex h-14 max-w-[1360px] items-center justify-between gap-4 rounded-full pr-2 pl-5", kelasPil)}>
+        <div className={cn("mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-3 rounded-full pr-3 pl-4 sm:pl-6", kelasPil)}>
           <Link href="/" aria-label="SEMARuANG, ke beranda" className="shrink-0 rounded">
-            <Logo ukuran={24} />
+            <Logo tinggi={54} prioritas className="max-sm:!h-[42px]" />
           </Link>
           <div className="flex items-center gap-1.5">
             <div className="hidden sm:block">
@@ -58,10 +62,10 @@ export function KepalaAplikasi() {
             <div className="sm:hidden">
               <PilihPeran ringkas />
             </div>
-            <PilButton asChild className="h-10 px-4 sm:px-5">
-              <Link href="/lapor">
+            <PilButton asChild className="h-10 w-10 px-0 sm:w-auto sm:px-5">
+              <Link href="/lapor" aria-label="Lapor">
                 <Ikon nama="camera" ukuran={16} />
-                Lapor
+                <span className="hidden sm:inline">Lapor</span>
               </Link>
             </PilButton>
           </div>

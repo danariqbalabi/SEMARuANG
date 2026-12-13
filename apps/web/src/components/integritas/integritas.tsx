@@ -18,6 +18,7 @@ import { cn } from "@/lib/utils";
 import { Kerangka, Kosong, KotakGalat } from "../app/keadaan";
 import { Ikon } from "../ikon";
 import { PilButton } from "../ui/liquid-glass-button";
+import { AngkaNaik } from "../app/gerak";
 
 // Verifikasi log audit di browser (M6). Hash tiap entri dihitung ulang di sini;
 // putusan akhir (termasuk tanda tangan checkpoint) dari verifikasiRantai di engine.
@@ -101,7 +102,7 @@ export function Integritas() {
           {!hasil && !jalan && (
             <>
               <p className="text-[24px] leading-[1.2] font-medium tracking-[-0.02em] text-ink">
-                {log.data ? `${events.length} entri status` : "Memuat log"}
+                {log.data ? (<><AngkaNaik nilai={events.length} /> entri status</>) : "Memuat log"}
                 {cp.data && <span className="text-ink-3">, {checkpoints.length} checkpoint bertanda tangan</span>}
               </p>
               <p className="text-body-s text-ink-2">Hash tiap entri dihitung ulang di browser kamu, bukan di server.</p>
@@ -167,7 +168,7 @@ export function Integritas() {
                   <li
                     key={e.seq}
                     className={cn(
-                      "grid grid-cols-[28px_minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1 border-t border-line px-2 py-3 transition-colors duration-300 first:border-t-0",
+                      "muncul-gulir-kecil grid grid-cols-[28px_minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1 border-t border-line px-2 py-3 transition-colors duration-300 first:border-t-0",
                       s === "rusak" && "rounded-[12px] border-transparent bg-[var(--color-status-pelanggaran-bg)]",
                     )}
                   >
@@ -214,7 +215,7 @@ export function Integritas() {
           )}
           <ul className="flex flex-col gap-3">
             {[...checkpoints].reverse().map((c) => (
-              <li key={c.seq} className="flex flex-col gap-2 rounded-[16px] border border-line p-4">
+              <li key={c.seq} className="muncul-gulir flex flex-col gap-2 rounded-[16px] border border-line p-4">
                 <p className="flex items-baseline justify-between">
                   <span className="text-label-m text-ink">Sampai entri #{c.seq}</span>
                   <span className="text-label-s text-ink-3">{waktu(c.ts)}</span>

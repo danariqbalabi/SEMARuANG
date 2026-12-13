@@ -86,7 +86,7 @@ export function CariKode() {
           </h2>
           <ul className="flex flex-col">
             {saya.map((k) => (
-              <li key={k} className="border-t border-line first:border-t-0">
+              <li key={k} className="muncul-gulir-kecil border-t border-line first:border-t-0">
                 <Link href={`/lacak/${k}`} className="flex items-center justify-between py-3 font-mono text-data-m text-ink hover:text-accent-ink">
                   {k}
                   <Ikon nama="chevron-right" ukuran={16} className="text-ink-3" />

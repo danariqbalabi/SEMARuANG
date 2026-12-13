@@ -72,7 +72,7 @@ export default function DataTerbuka() {
           </h2>
           <ul className="grid gap-4 md:grid-cols-3">
             {UNDUHAN.map((u) => (
-              <li key={u.jenis} className="kaca flex flex-col justify-between gap-5 rounded-[20px] p-5">
+              <li key={u.jenis} className="kaca muncul-gulir flex flex-col justify-between gap-5 rounded-[20px] p-5">
                 <div className="flex flex-col gap-1.5">
                   <p className="text-label-m text-ink">{u.judul}</p>
                   <p className="text-body-s text-ink-2">{u.isi}</p>
@@ -96,7 +96,7 @@ export default function DataTerbuka() {
           </h2>
           <ul className="flex flex-col">
             {SPASIAL.map((s) => (
-              <li key={s.href} className="border-t border-line first:border-t-0">
+              <li key={s.href} className="muncul-gulir-kecil border-t border-line first:border-t-0">
                 <a href={s.href} download className="flex items-center justify-between gap-4 py-3.5 text-ink hover:text-accent-ink">
                   <span className="text-body-m">{s.judul}</span>
                   <span className="flex items-center gap-3 font-mono text-data-s text-ink-3">

@@ -54,11 +54,12 @@ function usePapanKetik() {
   return useSyncExternalStore(PAPAN_KETIK.langganan, PAPAN_KETIK.baca, () => true);
 }
 
+/** null di server: label pintasan baru ditulis setelah tahu Mac atau bukan (tanpa kedip ⌘K → Ctrl K) */
 function useMac() {
-  return useSyncExternalStore(
+  return useSyncExternalStore<boolean | null>(
     () => () => {},
     () => /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent),
-    () => true,
+    () => null,
   );
 }
 
@@ -116,7 +117,7 @@ export function Dock() {
         <span aria-hidden className="mx-0.5 mb-1.5 w-px self-stretch bg-[var(--kaca-garis)] sm:mx-1" />
         <TileDock
           item={{ href: "#", label: "Cari", ikon: "search", warna: "" }}
-          kbd={papanKetik ? (mac ? "⌘K" : "Ctrl K") : undefined}
+          kbd={papanKetik ? (mac === null ? "\u2002" : mac ? "⌘K" : "Ctrl K") : undefined}
           onKlik={bukaPalet}
           mouseX={mouseX}
           dasar={dasar}

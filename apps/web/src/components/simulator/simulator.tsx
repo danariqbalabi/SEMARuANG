@@ -12,6 +12,7 @@ import {
 import { useSearchParams } from "next/navigation";
 import { useId, useMemo, useState } from "react";
 import { CartesianGrid, Line, LineChart, ReferenceDot, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { AngkaNaik, SaatTampak } from "../app/gerak";
 import { angka } from "@/lib/format";
 import { usePermintaan } from "@/lib/klien";
 import { cn } from "@/lib/utils";
@@ -190,9 +191,12 @@ export function Simulator() {
               <h2 id="judul-rasio" className="text-label-s text-ink-3">
                 Debit puncak terhadap kapasitas saluran
               </h2>
-              <p className="flex items-baseline gap-2" aria-live="polite">
-                <span className="font-mono text-[56px] leading-none font-medium tracking-[-0.04em] text-ink md:text-[64px]">
-                  {persen === null ? "–" : angka(persen, 0)}
+              <p className="flex items-baseline gap-2">
+                <span className="sr-only" aria-live="polite">
+                  {persen === null ? "" : `${angka(persen, 0)} persen`}
+                </span>
+                <span aria-hidden className="font-mono text-[56px] leading-none font-medium tracking-[-0.04em] text-ink md:text-[64px]">
+                  {persen === null ? "–" : <AngkaNaik nilai={Math.round(persen)} durasi={0.9} />}
                 </span>
                 <span className="font-mono text-data-l text-ink-3">%</span>
               </p>
@@ -411,7 +415,7 @@ function GrafikRasio({
   return (
     <figure className="flex flex-col gap-2">
       <figcaption className="text-label-s text-ink-3">Rasio debit/kapasitas bila KDB {label} diubah (proyek lain tetap)</figcaption>
-      <div className="h-[240px] w-full">
+      <SaatTampak className="h-[240px] w-full">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={data} margin={{ top: 12, right: 12, bottom: 4, left: -8 }}>
             <CartesianGrid stroke="var(--grafik-grid)" vertical={false} />
@@ -456,7 +460,7 @@ function GrafikRasio({
             <ReferenceDot x={kdbKini} y={Math.round(rasioKini * 10) / 10} r={6} fill={warna} stroke="var(--color-bg-surface)" strokeWidth={2} />
           </LineChart>
         </ResponsiveContainer>
-      </div>
+      </SaatTampak>
     </figure>
   );
 }

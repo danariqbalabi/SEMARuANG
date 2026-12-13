@@ -38,14 +38,40 @@ export function KepalaHalaman({
 }) {
   return (
     <div className="mb-10 flex flex-col gap-6 lg:mb-12 lg:flex-row lg:items-end lg:justify-between">
-      <div className="max-w-[720px] animate-[naik_600ms_var(--ease-out)_both]">
-        <h1 className="text-[34px] leading-[1.08] font-medium tracking-[-0.03em] text-balance text-ink md:text-[46px]">
-          {judul} {lanjutan && <span className="text-ink-3">{lanjutan}</span>}
+      <div className="max-w-[720px]">
+        <h1
+          aria-label={lanjutan ? `${judul} ${lanjutan}` : judul}
+          className="text-[34px] leading-[1.08] font-medium tracking-[-0.03em] text-balance text-ink md:text-[46px]"
+        >
+          <KataBerurut teks={judul} />
+          {lanjutan && (
+            <>
+              {" "}
+              <KataBerurut teks={lanjutan} mulai={judul.split(" ").length} className="text-ink-3" />
+            </>
+          )}
         </h1>
-        {children}
+        {children && <div className="animate-[naik_600ms_300ms_var(--ease-out)_both]">{children}</div>}
       </div>
-      {aksi && <div className="flex shrink-0 flex-wrap items-center gap-2">{aksi}</div>}
+      {aksi && <div className="flex shrink-0 animate-[naik_600ms_250ms_var(--ease-out)_both] flex-wrap items-center gap-2">{aksi}</div>}
     </div>
+  );
+}
+
+/** Judul dipecah per kata; tiap kata muncul berurutan (CSS .kata-judul) */
+function KataBerurut({ teks, mulai = 0, className }: { teks: string; mulai?: number; className?: string }) {
+  const kata = teks.split(" ");
+  return (
+    <span aria-hidden className={className}>
+      {kata.map((k, i) => (
+        <span key={i}>
+          <span className="kata-judul" style={{ "--i": mulai + i } as React.CSSProperties}>
+            {k}
+          </span>
+          {i < kata.length - 1 ? " " : null}
+        </span>
+      ))}
+    </span>
   );
 }
 
@@ -62,7 +88,7 @@ export function KakiAplikasi() {
       <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-4 pt-8 pb-32 sm:px-6">
         <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
           {BATASAN.map((b) => (
-            <li key={b} className="flex gap-2 text-body-s text-ink-3">
+            <li key={b} className="muncul-gulir-kecil flex gap-2 text-body-s text-ink-3">
               <Ikon nama="info" ukuran={14} className="mt-[3px] shrink-0" />
               {b}
             </li>
@@ -93,7 +119,7 @@ export function Panel({
   ...rest
 }: { children: React.ReactNode; className?: string; as?: "section" | "div" | "article" | "aside" } & React.HTMLAttributes<HTMLElement>) {
   return (
-    <Tag className={cn("kaca rounded-[20px]", className)} {...rest}>
+    <Tag className={cn("kaca muncul-gulir rounded-[20px]", className)} {...rest}>
       {children}
     </Tag>
   );
@@ -102,7 +128,7 @@ export function Panel({
 /** Label kecil di atas kelompok isi (bukan eyebrow dekoratif: menamai isi) */
 export function JudulBagian({ children, className, id }: { children: React.ReactNode; className?: string; id?: string }) {
   return (
-    <h2 id={id} className={cn("text-h3 text-ink", className)}>
+    <h2 id={id} className={cn("geser-gulir text-h3 text-ink", className)}>
       {children}
     </h2>
   );

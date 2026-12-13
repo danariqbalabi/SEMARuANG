@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { Ikon } from "../ikon";
-import { UGlyph } from "../logo";
+import { LogoTanda } from "../logo";
 import { StatusBadge, StatusPin } from "../status";
 
 // Potongan UI SEMARuANG yang "melayang" di sekitar judul hero, makin jauh makin pudar.
@@ -78,7 +78,7 @@ export function FragmenHero() {
     <div aria-hidden className="pointer-events-none absolute inset-0 hidden select-none lg:block">
       {/* rel alat peta, kiri atas */}
       <Panel className="top-[96px] left-[6%] flex w-12 flex-col items-center gap-3 py-3 text-ink-2 opacity-80" tunda={100} dalam={0.5} gerak={gerak}>
-        <UGlyph className="size-6 text-ink" />
+        <LogoTanda tinggi={26} />
         <span className="flex size-8 items-center justify-center rounded-full bg-white/10 text-ink">
           <Ikon nama="plus" ukuran={16} />
         </span>

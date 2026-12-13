@@ -1,44 +1,32 @@
-// Wordmark "Opsi A": huruf u jadi penampang saluran sungai + garis air.
-// Ukuran dasar Figma: teks 28 px, glyph u 14 px. Navbar mobile pakai skala 0.86.
+import Image from "next/image";
+import { cn } from "@/lib/utils";
+import tanda from "../../public/logo/tanda.png";
+import wordmark from "../../public/logo/semaruang.png";
+
+// Logo SEMARuANG: wordmark dengan siluet gedung tua, atap rumah di "A", "u" toska, dan gelombang
+// sungai di bawahnya. Latar gambar sudah transparan, jadi aman di atas kaca gelap.
 
 type LogoProps = {
-  /** tinggi huruf dalam px, default 28 (desktop). Mobile di Figma: 24 */
-  ukuran?: number;
+  /** tinggi gambar dalam px (termasuk menara dan gelombang), default 44; "auto" = ikut lebar dari className */
+  tinggi?: number | "auto";
   className?: string;
+  prioritas?: boolean;
 };
 
-export function Logo({ ukuran = 28, className = "" }: LogoProps) {
-  const s = ukuran / 28;
+export function Logo({ tinggi = 44, className = "", prioritas = false }: LogoProps) {
   return (
-    <span
-      className={`inline-flex items-baseline font-serif leading-none text-ink ${className}`}
-      style={{ fontSize: ukuran, letterSpacing: 0.4 * s }}
-      aria-label="SEMARuANG"
-      role="img"
-    >
-      <span aria-hidden>SEMAR</span>
-      <span aria-hidden className="relative inline-block overflow-hidden" style={{ width: 16 * s, height: 14 * s }}>
-        <UGlyph className="absolute top-0" style={{ left: 1 * s, width: 14 * s, height: 14 * s }} />
-      </span>
-      <span aria-hidden>ANG</span>
-    </span>
+    <Image
+      src={wordmark}
+      alt="SEMARuANG"
+      priority={prioritas}
+      className={cn("w-auto select-none", tinggi === "auto" && "h-auto", className)}
+      style={tinggi === "auto" ? undefined : { height: tinggi }}
+      draggable={false}
+    />
   );
 }
 
-export function UGlyph(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 14 14" fill="none" aria-hidden focusable="false" {...props}>
-      <path
-        d="M1.64706 0.411765V7.82353C1.64706 9.24322 2.21103 10.6048 3.2149 11.6086C4.21877 12.6125 5.58031 13.1765 7 13.1765C8.41969 13.1765 9.78123 12.6125 10.7851 11.6086C11.789 10.6048 12.3529 9.24322 12.3529 7.82353V0.411765"
-        strokeWidth={1.48235}
-        stroke="currentColor"
-      />
-      <path
-        d="M3.5 8.64706C4.36471 7.90588 5.22941 7.90588 6.09412 8.64706C6.95882 9.38823 7.82353 9.38823 8.68824 8.64706C9.55294 7.90588 10.4176 7.90588 11.2824 8.64706"
-        strokeWidth={1.07059}
-        strokeLinecap="round"
-        stroke="var(--color-accent-default)"
-      />
-    </svg>
-  );
+/** Tanda ringkas (S + menara + gelombang) untuk ruang sempit */
+export function LogoTanda({ tinggi = 24, className = "" }: { tinggi?: number; className?: string }) {
+  return <Image src={tanda} alt="" aria-hidden className={`w-auto select-none ${className}`} style={{ height: tinggi }} draggable={false} />;
 }

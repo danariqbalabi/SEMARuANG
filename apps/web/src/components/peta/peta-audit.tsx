@@ -266,7 +266,7 @@ export function PetaAudit() {
       </div>
 
       {/* kontrol kanan atas */}
-      <div className="absolute top-[104px] right-3 z-[500] flex flex-col items-end gap-2 xl:top-[120px] xl:right-4">
+      <div className="absolute top-[112px] right-3 z-[500] flex flex-col items-end gap-2 xl:top-[128px] xl:right-4">
         <div className="kaca-pekat flex rounded-full p-1 text-label-s">
           {(["jalan", "satelit"] as const).map((b) => (
             <button
@@ -358,7 +358,7 @@ export function PetaAudit() {
         aria-label="Hasil audit"
         className={cn(
           "kaca-peta absolute z-[600] flex flex-col overflow-hidden rounded-[24px]",
-          "inset-x-2 bottom-[88px] xl:inset-x-auto xl:top-[120px] xl:bottom-[104px] xl:left-4 xl:w-[412px] 2xl:bottom-4",
+          "inset-x-2 bottom-[88px] xl:inset-x-auto xl:top-[128px] xl:bottom-[104px] xl:left-4 xl:w-[412px] 2xl:bottom-4",
           ringkas ? "max-h-[64px]" : "max-h-[52dvh] xl:max-h-none",
         )}
       >

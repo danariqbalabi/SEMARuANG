@@ -32,7 +32,7 @@ export function HeaderLanding() {
         )}
       >
         <Link href="/" aria-label="SEMARuANG, ke beranda" className="flex items-center gap-3 rounded">
-          <Logo ukuran={24} />
+          <Logo tinggi={42} prioritas />
           <span
             className={cn(
               "hidden rounded-full bg-[var(--color-status-verifikasi-bg)] px-2 py-0.5 text-[11px] text-[var(--color-status-verifikasi-fg)] transition-opacity duration-300 sm:inline",

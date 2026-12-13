@@ -190,7 +190,7 @@ export default function Beranda() {
       <footer className="relative overflow-hidden border-t border-white/[0.06] px-5 pt-16">
         <div className="mx-auto grid max-w-[1180px] grid-cols-[minmax(0,1fr)] gap-12 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
           <div className="max-w-[360px]">
-            <Logo ukuran={26} />
+            <Logo tinggi={56} />
             <p className="mt-4 text-body-s text-white/55">
               Audit publik perizinan bangunan dan tata ruang Kota Semarang. Karya untuk Techcomfest 2027.
             </p>
@@ -227,12 +227,12 @@ export default function Beranda() {
         </ul>
 
         {/* wordmark raksasa, terpotong di bawah */}
-        <p
+        <div
           aria-hidden
-          className="pointer-events-none mt-8 -mb-[3.4vw] bg-gradient-to-b from-white/[0.14] to-white/0 bg-clip-text text-center font-serif text-[17vw] leading-none tracking-[0.01em] text-transparent select-none"
+          className="pointer-events-none mt-10 -mb-[4vw] flex justify-center opacity-[0.13] [mask-image:linear-gradient(to_bottom,black_20%,transparent_85%)] select-none"
         >
-          SEMARuANG
-        </p>
+          <Logo tinggi="auto" className="w-[88vw] max-w-[1400px] grayscale" />
+        </div>
       </footer>
     </main>
   );

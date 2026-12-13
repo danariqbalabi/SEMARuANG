@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { Ikon } from "../ikon";
 import { StatusBadge } from "../status";
 import { ChipCek } from "./keadaan";
+import { AngkaNaik } from "./gerak";
 
 // Tampilan hasil mesin M2. Semua angka dari engine; komponen ini hanya menyusun.
 // Tiap baris bisa dibuka ("Cara menghitung") supaya setiap angka bisa ditelusuri ke rumusnya.
@@ -63,9 +64,11 @@ export function SkorRisiko({ hasil, ringkas = false }: { hasil: CheckResult; rin
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-baseline gap-2">
-        <span className={cn("font-mono tracking-[-0.03em] text-ink", ringkas ? "text-data-l" : "text-data-xl")}>
-          {angka(skor.total)}
-        </span>
+        <AngkaNaik
+          nilai={skor.total}
+          desimal={1}
+          className={cn("font-mono tracking-[-0.03em] text-ink", ringkas ? "text-data-l" : "text-data-xl")}
+        />
         <span className="font-mono text-data-s text-ink-3">/100 skor risiko</span>
       </div>
       {/* lebar segmen = bobot; isi = nilai komponen */}
@@ -74,7 +77,7 @@ export function SkorRisiko({ hasil, ringkas = false }: { hasil: CheckResult; rin
           <div key={h} className="flex flex-col gap-1.5" style={{ flex: BOBOT[h] }}>
             <div className="h-1.5 overflow-hidden rounded-full bg-[color-mix(in_oklab,var(--color-text-primary)_10%,transparent)]">
               <div
-                className="h-full origin-left animate-[tumbuh-x_700ms_var(--ease-out)_both] rounded-full"
+                className="h-full origin-left animate-[tumbuh-x_700ms_var(--ease-out)_both] rounded-full transition-[width,background-color] duration-700 ease-out"
                 style={{
                   width: `${skor[h] * 100}%`,
                   background: skor[h] >= 1 ? warnaNada.keras : warnaNada.waspada,

@@ -145,7 +145,7 @@ function Laptop({ kemajuan, kurangiGerak }: { kemajuan: MotionValue<number>; kur
               style={{ width: LAPTOP.px, height: (LAPTOP.px * LAPTOP.tinggi) / LAPTOP.lebar, opacity: 0 }}
             >
               <div className="flex h-12 shrink-0 items-center gap-6 border-b border-line bg-surface/80 px-5 text-label-m text-ink-2">
-                <Logo ukuran={20} />
+                <Logo tinggi={32} />
                 <span className="text-ink">Peta audit</span>
                 <span>Pra-cek PBG</span>
                 <span>Lapor</span>

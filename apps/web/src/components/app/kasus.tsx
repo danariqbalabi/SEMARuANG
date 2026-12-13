@@ -122,7 +122,7 @@ export function RiwayatStatus({ entri, className }: { entri: EntriRiwayat[]; cla
         const catatan = typeof e.payload?.catatan === "string" ? e.payload.catatan : undefined;
         const terakhir = i === urut.length - 1;
         return (
-          <li key={`${e.seq}-${e.ts}`} className="relative flex gap-3 pb-5 last:pb-0">
+          <li key={`${e.seq}-${e.ts}`} className="muncul-gulir-kecil relative flex gap-3 pb-5 last:pb-0">
             {!terakhir && <span aria-hidden className="absolute top-4 bottom-0 left-[5px] w-px bg-line-strong" />}
             <span
               aria-hidden

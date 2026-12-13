@@ -529,3 +529,92 @@
     animation: none;
   }
 }
+
+/* ------------------------------------------------------------------
+   Gerak saat scroll di layar kerja (scroll-driven, tanpa JS).
+   Elemen naik + menajam saat masuk layar dan mengikuti arah scroll.
+   Browser tanpa dukungan cukup menampilkan elemen apa adanya.
+------------------------------------------------------------------ */
+@keyframes muncul-gulir {
+  from {
+    opacity: 0;
+    transform: translateY(32px) scale(0.985);
+    filter: blur(6px);
+  }
+}
+@keyframes muncul-gulir-kecil {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes geser-masuk {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+}
+@supports (animation-timeline: view()) {
+  .muncul-gulir {
+    animation: muncul-gulir linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+  .muncul-gulir-kecil {
+    animation: muncul-gulir-kecil linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 80%;
+  }
+  .geser-gulir {
+    animation: geser-masuk linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
+}
+
+/* perpindahan halaman: cukup pudar (tanpa transform, supaya elemen fixed di peta aman) */
+.ganti-halaman {
+  animation: muncul-pudar 320ms var(--ease-out) both;
+}
+
+/* dock masuk dari bawah sekali saat app dibuka */
+@keyframes dock-masuk {
+  from {
+    opacity: 0;
+    translate: -50% 40px;
+  }
+  to {
+    translate: -50% 0;
+  }
+}
+.dock {
+  animation: dock-masuk 700ms 200ms cubic-bezier(0.2, 1.2, 0.3, 1) both;
+}
+
+/* kata judul halaman muncul berurutan */
+@keyframes kata-masuk {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+    filter: blur(8px);
+  }
+}
+.kata-judul {
+  display: inline-block;
+  animation: kata-masuk 700ms var(--ease-out) both;
+  animation-delay: calc(var(--i) * 45ms + 60ms);
+}
+
+/* cetak: semua elemen tampil penuh, tanpa sisa animasi scroll */
+@media print {
+  .muncul-gulir,
+  .muncul-gulir-kecil,
+  .geser-gulir,
+  .kata-judul,
+  .ganti-halaman {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
