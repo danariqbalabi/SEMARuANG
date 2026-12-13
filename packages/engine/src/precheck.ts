@@ -1,5 +1,5 @@
 // Pra-cek PBG (M3): kelayakan awal, potensi penolakan, checklist, tahapan, estimasi retribusi.
-// Retribusi mengikuti Perda Kota Semarang 10/2023 Lampiran I.1 (terverifikasi); checklist dokumen masih [cek].
+// Retribusi mengikuti Perda Kota Semarang 10/2023 jo. 4/2025 Lampiran III angka 1 (terverifikasi); checklist dokumen masih [cek].
 import type {
   CheckItem,
   DasarHukum,
@@ -46,7 +46,7 @@ const TAHAPAN: PreCheckResult["tahapan"] = [
   { nama: "Penerbitan PBG", estimasi_hari_kerja: null, dasar_hukum: PBG },
 ];
 
-/** Retribusi PBG per Perda Kota Semarang 10/2023 Lampiran I.1 (angka di RETRIBUSI_PBG, rules.ts). */
+/** Retribusi PBG per Perda Kota Semarang 10/2023 jo. 4/2025 Lampiran III angka 1 (angka di RETRIBUSI_PBG, rules.ts). */
 export function estimasiRetribusi(input: PreCheckInput): PreCheckResult["retribusi"] {
   const R = RETRIBUSI_PBG;
   const llt = input.luas_lantai_dasar_m2 * input.jumlah_lantai;
