@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Ikon, type NamaIkon } from "@/components/ikon";
+import { Ikon } from "@/components/ikon";
 import { Logo } from "@/components/logo";
 import { LatarAurora } from "@/components/landing/aurora";
 import { CariLokasi } from "@/components/landing/cari-lokasi";
@@ -9,17 +9,11 @@ import { DemoLacak, DemoLog } from "@/components/landing/demo";
 import { SaatTerlihat } from "@/components/landing/saat-terlihat";
 import { BagianPerangkat } from "@/components/landing/bagian-perangkat";
 import { Sorot } from "@/components/landing/sorot";
+import { ChipAturan } from "@/components/landing/chip-aturan";
 import { LiquidButton, PilButton } from "@/components/ui/liquid-glass-button";
 
 // Halaman depan. Referensi gaya: section fitur Plasmic + komponen 21st.dev (lihat README);
 // isi, ilustrasi, dan adegan 3D-nya buatan sendiri. Teks dipangkas; detail muncul saat hover/fokus.
-
-const ATURAN: { nama: string; ikon: NamaIkon; isi: string; dasar: string }[] = [
-  { nama: "Zona", ikon: "layers", isi: "Peruntukan lahan di titik itu.", dasar: "RDTR Kota Semarang" },
-  { nama: "Sempadan", ikon: "waves", isi: "Jarak bangunan ke tepi sungai, per ruas.", dasar: "Permen PUPR 28/PRT/M/2015" },
-  { nama: "Lereng", ikon: "satellite", isi: "Kemiringan tapak dari grid DEMNAS.", dasar: "Keppres 32/1990 (masih diverifikasi)" },
-  { nama: "KDB", ikon: "calc", isi: "Luas tapak dibanding luas lahan.", dasar: "RDTR Kota Semarang (nilai contoh)" },
-];
 
 const SUMBER = ["RDTR Kota Semarang", "Permen PUPR 28/PRT/M/2015", "DEMNAS", "Registri PBG"];
 
@@ -262,32 +256,5 @@ function BarisFitur({
         </div>
       </Sorot>
     </SaatTerlihat>
-  );
-}
-
-function ChipAturan() {
-  return (
-    <ul className="flex flex-wrap gap-2" aria-label="Aturan yang dihitung">
-      {ATURAN.map((a) => (
-        <li key={a.nama} className="group relative">
-          <button
-            type="button"
-            aria-describedby={`aturan-${a.nama}`}
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[13px] text-white/75 transition-colors duration-fast hover:border-white/25 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6ccbcf]"
-          >
-            <Ikon nama={a.ikon} ukuran={15} />
-            {a.nama}
-          </button>
-          <span
-            id={`aturan-${a.nama}`}
-            role="tooltip"
-            className="kaca-pekat pointer-events-none absolute bottom-full left-0 z-20 mb-2 w-[230px] translate-y-1 rounded-xl p-3 text-left text-[13px] leading-snug opacity-0 transition-[opacity,translate] duration-fast ease-out group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:translate-y-0 group-hover:opacity-100"
-          >
-            <span className="block text-ink">{a.isi}</span>
-            <span className="mt-1 block text-ink-3">{a.dasar}</span>
-          </span>
-        </li>
-      ))}
-    </ul>
   );
 }

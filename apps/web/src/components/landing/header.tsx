@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useMotionValueEvent, useScroll } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { Ikon } from "../ikon";
 import { Logo } from "../logo";
 import { PilButton } from "../ui/liquid-glass-button";
 
@@ -31,11 +32,11 @@ export function HeaderLanding() {
             : "max-w-[1280px] border-transparent bg-transparent",
         )}
       >
-        <Link href="/" aria-label="SEMARuANG, ke beranda" className="flex items-center gap-3 rounded">
+        <Link href="/" aria-label="SEMARuANG, ke beranda" className="flex items-center gap-2 rounded sm:gap-3">
           <Logo tinggi={42} prioritas />
           <span
             className={cn(
-              "hidden rounded-full bg-[var(--color-status-verifikasi-bg)] px-2 py-0.5 text-[11px] text-[var(--color-status-verifikasi-fg)] transition-opacity duration-300 sm:inline",
+              "rounded-full bg-[var(--color-status-verifikasi-bg)] px-2 py-0.5 text-[11px] text-[var(--color-status-verifikasi-fg)] transition-opacity duration-300",
               menyusut ? "opacity-100" : "opacity-0",
             )}
           >
@@ -53,8 +54,12 @@ export function HeaderLanding() {
             </Link>
           ))}
         </nav>
-        <PilButton asChild className="h-10 px-5">
-          <Link href="/peta">Buka peta</Link>
+        {/* layar sempit: cukup ikon, sama seperti tombol Lapor di header aplikasi */}
+        <PilButton asChild className="h-10 w-10 shrink-0 px-0 sm:w-auto sm:px-5">
+          <Link href="/peta" aria-label="Buka peta">
+            <Ikon nama="map-pin" ukuran={18} className="sm:hidden" />
+            <span className="hidden sm:inline">Buka peta</span>
+          </Link>
         </PilButton>
       </div>
     </header>

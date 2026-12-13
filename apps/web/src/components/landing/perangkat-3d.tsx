@@ -174,13 +174,16 @@ function Hp({ kemajuan, kurangiGerak }: { kemajuan: MotionValue<number>; kurangi
   const grup = useRef<THREE.Group>(null);
   const [layarHidup, setLayarHidup] = useState(kurangiGerak);
 
-  useFrame(({ clock }) => {
+  useFrame(({ clock, size }) => {
     const p = kurangiGerak ? 1 : kemajuan.get();
     const masuk = halus(0.45, 0.8, p);
     const g = grup.current;
     if (!g) return;
     const apung = kurangiGerak ? 0 : Math.sin(clock.elapsedTime * 1.1) * 0.05;
-    g.position.set(lerp(5.2, 2.35, masuk), lerp(0.2, 1.05, masuk) + apung, lerp(0.4, 0.95, masuk));
+    // layar potret (HP): HP berdiri di depan pojok kanan laptop, bukan di sampingnya, supaya adegan muat tanpa mengecil
+    if (size.width / size.height < 1)
+      g.position.set(lerp(3.6, 1.2, masuk), lerp(0.1, 0.55, masuk) + apung, lerp(1.4, 1.55, masuk));
+    else g.position.set(lerp(5.2, 2.35, masuk), lerp(0.2, 1.05, masuk) + apung, lerp(0.4, 0.95, masuk));
     g.rotation.set(lerp(0.3, -0.06, masuk), lerp(-1.4, -0.42, masuk), lerp(-0.4, 0.06, masuk));
     g.visible = masuk > 0.001;
     if (!layarHidup && masuk > 0.6) setLayarHidup(true);
@@ -229,11 +232,11 @@ function Rig({ kemajuan, kurangiGerak }: { kemajuan: MotionValue<number>; kurang
     g.rotation.x = THREE.MathUtils.damp(g.rotation.x, lerp(0.5, 0.08, t) - py * 0.05, 4, delta);
     g.position.y = lerp(-0.6, -0.15, t);
 
-    // layar sempit (HP): mundurkan kamera biar laptop + HP tetap muat
+    // layar potret (HP): kamera mundur sedikit dan membidik tengah laptop (HP berdiri di depannya)
     const { camera, size } = state;
     const potret = size.width / size.height < 1;
-    camera.position.z = THREE.MathUtils.damp(camera.position.z, (potret ? 14 : 7.4) * SKALA, 3, delta);
-    camera.lookAt((potret ? 0.22 : 0.35) * SKALA, 0.75 * SKALA, 0);
+    camera.position.z = THREE.MathUtils.damp(camera.position.z, (potret ? 10.6 : 7.4) * SKALA, 3, delta);
+    camera.lookAt((potret ? -0.3 : 0.35) * SKALA, (potret ? 0.6 : 0.75) * SKALA, 0);
   });
 
   return (

@@ -567,6 +567,61 @@
   }
 }
 
+/* Browser tanpa scroll-driven animation (Safari iPhone): keyframe yang sama diputar sekali
+   saat elemen masuk layar. Penanda data-tampak dipasang komponen GerakGulir. */
+@supports not (animation-timeline: view()) {
+  html[data-gulir] :is(.muncul-gulir, .muncul-gulir-kecil, .geser-gulir):not([data-tampak]) {
+    opacity: 0;
+  }
+  html[data-gulir] .muncul-gulir[data-tampak] {
+    animation: muncul-gulir 800ms var(--ease-out) both;
+  }
+  html[data-gulir] .muncul-gulir-kecil[data-tampak] {
+    animation: muncul-gulir-kecil 600ms var(--ease-out) both;
+  }
+  html[data-gulir] .geser-gulir[data-tampak] {
+    animation: geser-masuk 650ms var(--ease-out) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-gulir] :is(.muncul-gulir, .muncul-gulir-kecil, .geser-gulir) {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+}
+
+/* sorot di layar sentuh: tanpa kursor, cahayanya hanyut pelan di atas bingkai demo */
+@property --sx {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+@property --sy {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+@keyframes sorot-hanyut {
+  0% {
+    --sx: 18%;
+    --sy: 22%;
+  }
+  50% {
+    --sx: 82%;
+    --sy: 48%;
+  }
+  100% {
+    --sx: 34%;
+    --sy: 86%;
+  }
+}
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .sorot-cahaya {
+    opacity: 1;
+    animation: sorot-hanyut 9s ease-in-out infinite alternate;
+  }
+}
+
 /* perpindahan halaman: cukup pudar (tanpa transform, supaya elemen fixed di peta aman) */
 .ganti-halaman {
   animation: muncul-pudar 320ms var(--ease-out) both;

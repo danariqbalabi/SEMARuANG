@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Instrument_Sans, Instrument_Serif } from "next/font/google";
+import { GerakGulir, SKRIP_GULIR } from "@/components/app/gerak-gulir";
 import { PeranProvider } from "@/components/peran";
 import "./globals.css";
 
@@ -40,8 +41,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${sans.variable} ${serif.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        {/* sebelum tergambar: tandai browser yang butuh animasi scroll versi JS (Safari iPhone) */}
+        <script dangerouslySetInnerHTML={{ __html: SKRIP_GULIR }} />
+      </head>
       <body>
         <PeranProvider>{children}</PeranProvider>
+        <GerakGulir />
       </body>
     </html>
   );

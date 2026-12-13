@@ -10,7 +10,8 @@ import { PaletPerintah } from "./palet";
 import { usePeran } from "./peran";
 
 // Dock navigasi utama di bawah layar. Ikon kaca gelap; gradien warnanya muncul saat
-// di-hover atau halaman aktif. Dengan mouse, ikon membesar mengikuti jarak kursor.
+// di-hover atau halaman aktif. Ikon membesar mengikuti kursor; di layar sentuh mengikuti jari
+// (sentuh atau geser di dock, lepas di ikon mana pun untuk pindah halaman).
 
 type ItemDock = {
   href: string;
@@ -72,9 +73,35 @@ export function Dock() {
   const diam = useReducedMotion();
   const mouseX = useMotionValue(Infinity);
   const [palet, setPalet] = useState(false);
+  /** href tile di bawah jari (layar sentuh), untuk memunculkan labelnya */
+  const [disentuh, setDisentuh] = useState<string | null>(null);
+  const awalSentuh = useRef<{ x: number; geser: boolean } | null>(null);
+  const lepasTimer = useRef<number>(0);
 
   const dasar = lebar ? 50 : 42;
-  const puncak = diam || !lebar ? dasar : 74;
+  const puncak = diam ? dasar : lebar ? 74 : 60;
+  const jangkau = lebar ? 140 : 90;
+
+  const tileDi = (x: number, y: number) =>
+    (document.elementFromPoint(x, y)?.closest("[data-tile]") as HTMLElement | null) ?? null;
+
+  const ikutJari = (e: React.PointerEvent) => {
+    window.clearTimeout(lepasTimer.current);
+    mouseX.set(e.clientX);
+    setDisentuh(tileDi(e.clientX, e.clientY)?.dataset.tile ?? null);
+  };
+
+  const lepasJari = (e: React.PointerEvent, batal = false) => {
+    const awal = awalSentuh.current;
+    awalSentuh.current = null;
+    // jari digeser lalu dilepas di atas ikon: buka ikon itu (tap biasa ditangani klik bawaan)
+    if (!batal && awal?.geser) tileDi(e.clientX, e.clientY)?.click();
+    // biarkan ikon sempat "ngepop" sebelum kembali kecil
+    lepasTimer.current = window.setTimeout(() => {
+      mouseX.set(Infinity);
+      setDisentuh(null);
+    }, 260);
+  };
 
   const items: ItemDock[] = [...HALAMAN];
   if (peran === "dinas" || peran === "pengembang")
@@ -98,20 +125,36 @@ export function Dock() {
     <>
       <nav
         aria-label="Utama"
-        onPointerMove={(e) => e.pointerType === "mouse" && mouseX.set(e.clientX)}
-        onPointerLeave={() => mouseX.set(Infinity)}
-        className="dock fixed backdrop-blur-2xl backdrop-saturate-150 bottom-[max(12px,env(safe-area-inset-bottom))] left-1/2 z-[700] flex -translate-x-1/2 items-end gap-1.5 rounded-[22px] px-2 pt-2 pb-2.5 sm:bottom-4 sm:gap-2.5 sm:rounded-[26px] sm:px-3 sm:pt-2.5 sm:pb-3 print:hidden"
+        onPointerDown={(e) => {
+          if (e.pointerType === "mouse") return;
+          awalSentuh.current = { x: e.clientX, geser: false };
+          ikutJari(e);
+        }}
+        onPointerMove={(e) => {
+          if (e.pointerType === "mouse") return mouseX.set(e.clientX);
+          const awal = awalSentuh.current;
+          if (!awal) return;
+          if (Math.abs(e.clientX - awal.x) > 12) awal.geser = true;
+          ikutJari(e);
+        }}
+        onPointerUp={(e) => e.pointerType !== "mouse" && lepasJari(e)}
+        onPointerCancel={(e) => e.pointerType !== "mouse" && lepasJari(e, true)}
+        onPointerLeave={(e) => e.pointerType === "mouse" && mouseX.set(Infinity)}
+        className="dock fixed touch-none select-none [-webkit-touch-callout:none] backdrop-blur-2xl backdrop-saturate-150 bottom-[max(12px,env(safe-area-inset-bottom))] left-1/2 z-[700] flex -translate-x-1/2 items-end gap-1.5 rounded-[22px] px-2 pt-2 pb-2.5 sm:bottom-4 sm:gap-2.5 sm:rounded-[26px] sm:px-3 sm:pt-2.5 sm:pb-3 print:hidden"
       >
         {items
           .filter((i) => lebar || !i.lebarSaja)
-          .map((i) => (
+          .map((i, n) => (
             <TileDock
               key={i.href}
               item={i}
               aktif={path === i.href || path.startsWith(`${i.href}/`)}
+              disentuh={disentuh === i.href}
+              tepiKiri={n === 0}
               mouseX={mouseX}
               dasar={dasar}
               puncak={puncak}
+              jangkau={jangkau}
             />
           ))}
         <span aria-hidden className="mx-0.5 mb-1.5 w-px self-stretch bg-[var(--kaca-garis)] sm:mx-1" />
@@ -119,9 +162,12 @@ export function Dock() {
           item={{ href: "#", label: "Cari", ikon: "search", warna: "" }}
           kbd={papanKetik ? (mac === null ? "\u2002" : mac ? "⌘K" : "Ctrl K") : undefined}
           onKlik={bukaPalet}
+          disentuh={disentuh === "#"}
+          tepiKanan
           mouseX={mouseX}
           dasar={dasar}
           puncak={puncak}
+          jangkau={jangkau}
         />
       </nav>
       <PaletPerintah buka={palet} onTutup={() => setPalet(false)} halaman={items} />
@@ -132,19 +178,29 @@ export function Dock() {
 function TileDock({
   item,
   aktif = false,
+  disentuh = false,
+  tepiKiri = false,
+  tepiKanan = false,
   kbd,
   onKlik,
   mouseX,
   dasar,
   puncak,
+  jangkau,
 }: {
   item: ItemDock;
   aktif?: boolean;
+  /** jari sedang di atas tile ini (layar sentuh): tampilkan label + warna */
+  disentuh?: boolean;
+  /** tile paling pinggir: label diratakan ke dalam supaya nggak kepotong layar sempit */
+  tepiKiri?: boolean;
+  tepiKanan?: boolean;
   kbd?: string;
   onKlik?: () => void;
   mouseX: MotionValue<number>;
   dasar: number;
   puncak: number;
+  jangkau: number;
 }) {
   const ref = useRef<HTMLElement>(null);
 
@@ -152,7 +208,7 @@ function TileDock({
     const r = ref.current?.getBoundingClientRect();
     return r ? x - r.left - r.width / 2 : Infinity;
   });
-  const target = useTransform(jarak, [-140, 0, 140], [dasar, puncak, dasar]);
+  const target = useTransform(jarak, [-jangkau, 0, jangkau], [dasar, puncak, dasar]);
   const ukuran = useSpring(target, { mass: 0.1, stiffness: 180, damping: 13 });
   const ikon = useTransform(ukuran, (u) => Math.round(u * 0.42));
   const huruf = useTransform(ukuran, (u) => u * 0.27);
@@ -162,7 +218,11 @@ function TileDock({
       {/* label melayang di atas tile */}
       <span
         role="presentation"
-        className="pointer-events-none absolute bottom-[calc(100%+12px)] left-1/2 hidden -translate-x-1/2 translate-y-1 rounded-full border border-[var(--kaca-garis)] bg-[var(--kaca-isi-pekat)] px-3 py-1 text-label-s whitespace-nowrap text-ink opacity-0 shadow-[var(--kaca-bayang)] backdrop-blur-xl transition-[opacity,translate] duration-fast ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 sm:block"
+        className={cn(
+          "pointer-events-none absolute bottom-[calc(100%+12px)] rounded-full border border-[var(--kaca-garis)] bg-[var(--kaca-isi-pekat)] px-3 py-1 text-label-s whitespace-nowrap text-ink shadow-[var(--kaca-bayang)] backdrop-blur-xl transition-[opacity,translate] duration-fast ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100",
+          tepiKiri ? "left-0 sm:left-1/2 sm:-translate-x-1/2" : tepiKanan ? "right-0 sm:right-auto sm:left-1/2 sm:-translate-x-1/2" : "left-1/2 -translate-x-1/2",
+          disentuh ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0",
+        )}
       >
         {item.label}
         {kbd && <span className="ml-1.5 text-ink-3">{kbd}</span>}
@@ -176,7 +236,9 @@ function TileDock({
             ? "border-[var(--kaca-garis)] bg-[color-mix(in_oklab,var(--color-text-primary)_9%,transparent)] text-ink"
             : aktif
               ? "border-white/25 text-white shadow-[0_10px_24px_-10px_rgb(0_0_0/0.7)]"
-              : "border-[var(--kaca-garis)] bg-[color-mix(in_oklab,var(--color-text-primary)_5%,transparent)] text-ink-2 group-hover:border-white/25 group-hover:text-white",
+              : disentuh
+                ? "border-white/25 text-white"
+                : "border-[var(--kaca-garis)] bg-[color-mix(in_oklab,var(--color-text-primary)_5%,transparent)] text-ink-2 group-hover:border-white/25 group-hover:text-white",
         )}
       >
         {!kbd && (
@@ -185,7 +247,7 @@ function TileDock({
             className={cn(
               "absolute inset-0 bg-gradient-to-b transition-opacity duration-base ease-out",
               item.warna,
-              aktif ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100",
+              aktif || disentuh ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100",
             )}
           />
         )}
@@ -206,7 +268,7 @@ function TileDock({
     </>
   );
 
-  const kelas = "group relative flex flex-col items-center rounded-[14px] outline-offset-4";
+  const kelas = "group relative flex flex-col items-center rounded-[14px] outline-offset-4 [-webkit-tap-highlight-color:transparent]";
 
   if (onKlik)
     return (
@@ -216,6 +278,7 @@ function TileDock({
         onClick={onKlik}
         aria-label={kbd ? `Cari halaman, alamat, atau kode lacak (${kbd})` : "Cari halaman, alamat, atau kode lacak"}
         aria-haspopup="dialog"
+        data-tile="#"
         className={kelas}
       >
         {isi}
@@ -228,6 +291,7 @@ function TileDock({
       href={item.href}
       aria-label={item.label}
       aria-current={aktif ? "page" : undefined}
+      data-tile={item.href}
       className={kelas}
     >
       {isi}

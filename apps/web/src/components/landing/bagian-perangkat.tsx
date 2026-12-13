@@ -47,14 +47,14 @@ export function BagianPerangkat({ judul }: { judul: React.ReactNode }) {
           {/* keterangan: teks pendek, isi lengkapnya ada di layar perangkat */}
           <motion.p
             style={{ opacity: kurangiGerak ? 1 : ketLaptop }}
-            className="absolute bottom-[9%] left-[8%] hidden max-w-[220px] border-l border-white/20 pl-4 text-body-s text-white/60 lg:block"
+            className="absolute bottom-[14%] left-5 max-w-[150px] border-l border-white/20 pl-3 text-[13px] leading-snug text-white/60 sm:max-w-[220px] sm:pl-4 sm:text-body-s lg:bottom-[9%] lg:left-[8%]"
           >
             <span className="block text-label-m text-white">Di laptop</span>
             Peta, zona, dan koridor sempadan per proyek.
           </motion.p>
           <motion.p
             style={{ opacity: kurangiGerak ? 1 : ketHp }}
-            className="absolute right-[6%] bottom-[9%] hidden max-w-[220px] border-l border-white/20 pl-4 text-body-s text-white/60 lg:block"
+            className="absolute right-5 bottom-[14%] max-w-[150px] border-l border-white/20 pl-3 text-[13px] leading-snug text-white/60 sm:max-w-[220px] sm:pl-4 sm:text-body-s lg:right-[6%] lg:bottom-[9%]"
           >
             <span className="block text-label-m text-white">Di HP</span>
             Foto, kirim, dapat kode lacak. Tanpa akun.
