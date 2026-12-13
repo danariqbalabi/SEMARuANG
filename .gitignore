@@ -13,3 +13,4 @@ scripts/.cache/
 next-env.d.ts
 apps/web/AGENTS.md
 *.tsbuildinfo
+apps/web/public/data/
