@@ -132,3 +132,17 @@ export function koefisienLantai(n: number): number {
   if (lantai <= 60) return RETRIBUSI_PBG.koefisien_lantai[lantai - 1]!;
   return 1.862 + 0.003 * (lantai - 60);
 }
+
+/**
+ * Hujan harian maksimum rencana R24 (mm) Semarang, per periode ulang (tahun).
+ * INDIKASI KASAR, bukan data stasiun harian: Gumbel dari maksimum tahunan ERA5 (Open-Meteo) 2010-2025,
+ * dikali rasio total bulanan BMKG/ERA5 (1,37; stasiun WMO 96835 dan 96839, Jan 2025 - Nov 2026).
+ * Reproduksi: python -I scripts/hitung-r24.py. Status [cek]; ganti dengan data harian BMKG bila ada.
+ */
+export const HUJAN_RENCANA = {
+  r24_mm: { 2: 100, 5: 143, 10: 171, 25: 207 },
+  default_periode_ulang: 10,
+  rasio_koreksi_bmkg: 1.37,
+  label: "Estimasi ERA5 dikoreksi total bulanan BMKG, indikasi kasar",
+  status_verifikasi: "cek",
+} as const;

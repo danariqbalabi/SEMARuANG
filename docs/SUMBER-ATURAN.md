@@ -16,7 +16,7 @@ Dibaca langsung dari dokumen resmi pada 13 Des 2026. Nilai yang belum bersumber 
 | Koefisien limpasan C (0,90 / 0,25) | 0,90 kedap, 0,25 lolos air | SNI 2415:2016 (berbayar di BSN) | **[cek]** |
 | Batas luas metode rasional | 2,5 km² | SNI 2415:2016 | **[cek]** (literatur sekunder menyebut < 300 ha) |
 | KDB maksimum per zona | nilai contoh | RDTR Kota Semarang | **[cek]**, zona sengaja SIMULASI |
-| Hujan rencana R24 | tabel aturan | BMKG | **[cek]** |
+| Hujan rencana R24 | periode ulang 2/5/10/25 th = 100/143/171/207 mm (default 10 th); `HUJAN_RENCANA` di rules.ts | Estimasi: Gumbel dari maksimum tahunan ERA5 (Open-Meteo) 2010–2025 × rasio 1,37 (total bulanan BMKG stasiun 96835 dan 96839, Jan 2025–Nov 2026, `docs/data-sumber/`). Reproduksi: `scripts/hitung-r24.py` | **[cek]**, indikasi kasar. ERA5 meremehkan hujan Semarang 32–42%; ganti dengan data harian BMKG bila ada |
 
 ## Catatan
 - Perda 4/2025 (diundangkan 18 Juni 2025) mengganti Lampiran I, II, dan III Perda 10/2023. Tarif PBG ada di Lampiran III angka 1 dan **dicek langsung ke teks Perda 4/2025**: SHST, Ilo, tabel It, Ibg, dan koefisien lantai identik dengan versi 2023.
