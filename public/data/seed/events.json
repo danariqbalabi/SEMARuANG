@@ -1,0 +1,335 @@
+[
+  {
+    "ts": "2026-10-20T01:00:00.000Z",
+    "entity_type": "project",
+    "entity_id": "proyek-e",
+    "from_status": null,
+    "to_status": "terpantau",
+    "payload": {
+      "aksi": "audit_otomatis",
+      "status_kepatuhan": "patuh",
+      "skor": 0
+    },
+    "seq": 1,
+    "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "hash": "13d3a20afbc959361918ad23b46e55ac89a30c389cab45dc5dac4c6fd4e4f79f"
+  },
+  {
+    "ts": "2026-11-01T02:00:00.000Z",
+    "entity_type": "report",
+    "entity_id": "bb037c8d-31cf-a472-3335-bd629c313002",
+    "from_status": null,
+    "to_status": "terpantau",
+    "payload": {
+      "aksi": "laporan_masuk",
+      "jenis": "alih_fungsi_lahan"
+    },
+    "seq": 2,
+    "prev_hash": "13d3a20afbc959361918ad23b46e55ac89a30c389cab45dc5dac4c6fd4e4f79f",
+    "hash": "c9d5240f279bf9818919502ee31679a38d62ea68f05ce5f044f519837316bd2f"
+  },
+  {
+    "ts": "2026-11-01T02:01:00.000Z",
+    "entity_type": "project",
+    "entity_id": "proyek-e",
+    "from_status": "terpantau",
+    "to_status": "sinyal_anomali",
+    "payload": {
+      "aksi": "sinyal_anomali",
+      "laporan": 2,
+      "radius_m": 250
+    },
+    "seq": 3,
+    "prev_hash": "c9d5240f279bf9818919502ee31679a38d62ea68f05ce5f044f519837316bd2f",
+    "hash": "52b3df8111a6eb7f63f7612c67bd47b57b9d5b9bedd9188c51b90a6c24937501"
+  },
+  {
+    "ts": "2026-11-03T02:00:00.000Z",
+    "entity_type": "report",
+    "entity_id": "bb037c8d-31cf-a472-3335-bd629c313002",
+    "from_status": "terpantau",
+    "to_status": "verifikasi_dinas",
+    "payload": {
+      "aksi": "mulai_verifikasi",
+      "sla_deadline": "2026-11-10T02:00:00.000Z"
+    },
+    "seq": 4,
+    "prev_hash": "52b3df8111a6eb7f63f7612c67bd47b57b9d5b9bedd9188c51b90a6c24937501",
+    "hash": "2b5ef92111975969b766003d24d93276282df0762e028842294fdff8390e6bc6"
+  },
+  {
+    "ts": "2026-11-03T02:00:00.000Z",
+    "entity_type": "project",
+    "entity_id": "proyek-e",
+    "from_status": "sinyal_anomali",
+    "to_status": "verifikasi_dinas",
+    "payload": {
+      "aksi": "mulai_verifikasi",
+      "sla_deadline": "2026-11-10T02:00:00.000Z"
+    },
+    "seq": 5,
+    "prev_hash": "2b5ef92111975969b766003d24d93276282df0762e028842294fdff8390e6bc6",
+    "hash": "ed20f17f915452a81fc9e8c9955ba6524a1f965c52ffac536ee3121fbfa6943e"
+  },
+  {
+    "ts": "2026-11-06T06:00:00.000Z",
+    "entity_type": "report",
+    "entity_id": "bb037c8d-31cf-a472-3335-bd629c313002",
+    "from_status": "verifikasi_dinas",
+    "to_status": "klarifikasi",
+    "payload": {
+      "aksi": "verifikasi_dinas",
+      "catatan": "Perlu revisi desain saluran. (data simulasi)"
+    },
+    "seq": 6,
+    "prev_hash": "ed20f17f915452a81fc9e8c9955ba6524a1f965c52ffac536ee3121fbfa6943e",
+    "hash": "ccc3dd06e99329371b62fc88fb1f59f33c0d9dc58f4f53c8df439e9150ba9a3b"
+  },
+  {
+    "ts": "2026-11-06T06:00:00.000Z",
+    "entity_type": "project",
+    "entity_id": "proyek-e",
+    "from_status": "verifikasi_dinas",
+    "to_status": "klarifikasi",
+    "payload": {
+      "aksi": "hak_jawab",
+      "peran": "dinas",
+      "jenis_dokumen": "revisi",
+      "reply_id": "08dfb16b-e3fa-b4b2-82d7-31dae3015d7e"
+    },
+    "seq": 7,
+    "prev_hash": "ccc3dd06e99329371b62fc88fb1f59f33c0d9dc58f4f53c8df439e9150ba9a3b",
+    "hash": "debc33701dd775a06dd9975b8cb33af4fd8f3a81294ffe44d1b03c5ea86df734"
+  },
+  {
+    "ts": "2026-11-09T03:00:00.000Z",
+    "entity_type": "report",
+    "entity_id": "bb037c8d-31cf-a472-3335-bd629c313002",
+    "from_status": "klarifikasi",
+    "to_status": "selesai",
+    "payload": {
+      "aksi": "verifikasi_dinas",
+      "catatan": "Sudah ditangani. (data simulasi)"
+    },
+    "seq": 8,
+    "prev_hash": "debc33701dd775a06dd9975b8cb33af4fd8f3a81294ffe44d1b03c5ea86df734",
+    "hash": "29bfeb250a0c5ca265ae36482c1fcaac98e78ee9a2804eaddbd40fb2b390fe08"
+  },
+  {
+    "ts": "2026-11-09T03:00:00.000Z",
+    "entity_type": "project",
+    "entity_id": "proyek-e",
+    "from_status": "klarifikasi",
+    "to_status": "selesai",
+    "payload": {
+      "aksi": "verifikasi_dinas",
+      "catatan": "Saluran sudah dinormalisasi dan RTH selesai. Kasus ditutup. (data simulasi)"
+    },
+    "seq": 9,
+    "prev_hash": "29bfeb250a0c5ca265ae36482c1fcaac98e78ee9a2804eaddbd40fb2b390fe08",
+    "hash": "22b60e8f7e50b8e8a5425e20b5a055c32679be5b2899979fdda15ec79a28a413"
+  },
+  {
+    "ts": "2026-11-18T01:00:00.000Z",
+    "entity_type": "project",
+    "entity_id": "proyek-c",
+    "from_status": null,
+    "to_status": "terpantau",
+    "payload": {
+      "aksi": "audit_otomatis",
+      "status_kepatuhan": "perlu_verifikasi",
+      "skor": 0
+    },
+    "seq": 10,
+    "prev_hash": "22b60e8f7e50b8e8a5425e20b5a055c32679be5b2899979fdda15ec79a28a413",
+    "hash": "202e51cc0856c2be33b36e957b32f6b9555275b834904e85f7532fb53c39ff96"
+  },
+  {
+    "ts": "2026-11-20T04:00:00.000Z",
+    "entity_type": "report",
+    "entity_id": "9be85508-5f36-5132-f59a-f02aa264503c",
+    "from_status": null,
+    "to_status": "terpantau",
+    "payload": {
+      "aksi": "laporan_masuk",
+      "jenis": "lainnya"
+    },
+    "seq": 11,
+    "prev_hash": "202e51cc0856c2be33b36e957b32f6b9555275b834904e85f7532fb53c39ff96",
+    "hash": "d669b8e4d02393fe11134f943135cdbe0032065ebe411f2c1e53603a93b268e9"
+  },
+  {
+    "ts": "2026-11-23T02:00:00.000Z",
+    "entity_type": "report",
+    "entity_id": "9be85508-5f36-5132-f59a-f02aa264503c",
+    "from_status": "terpantau",
+    "to_status": "verifikasi_dinas",
+    "payload": {
+      "aksi": "mulai_verifikasi",
+      "sla_deadline": "2026-11-30T02:00:00.000Z"
+    },
+    "seq": 12,
+    "prev_hash": "d669b8e4d02393fe11134f943135cdbe0032065ebe411f2c1e53603a93b268e9",
+    "hash": "a6a009ebaf05b2b04fb0f8db566659c7047d4fa370dc2dfb380a43385388364f"
+  },
+  {
+    "ts": "2026-11-23T02:00:00.000Z",
+    "entity_type": "project",
+    "entity_id": "proyek-c",
+    "from_status": "terpantau",
+    "to_status": "verifikasi_dinas",
+    "payload": {
+      "aksi": "mulai_verifikasi",
+      "sla_deadline": "2026-11-30T02:00:00.000Z"
+    },
+    "seq": 13,
+    "prev_hash": "a6a009ebaf05b2b04fb0f8db566659c7047d4fa370dc2dfb380a43385388364f",
+    "hash": "94af8528d903405fe6f853a575084834aac98109c382797d5cdfb5138fdadcf5"
+  },
+  {
+    "ts": "2026-11-26T07:00:00.000Z",
+    "entity_type": "report",
+    "entity_id": "9be85508-5f36-5132-f59a-f02aa264503c",
+    "from_status": "verifikasi_dinas",
+    "to_status": "klarifikasi",
+    "payload": {
+      "aksi": "verifikasi_dinas",
+      "catatan": "Meminta klarifikasi pengembang atas selisih KDB. (data simulasi)"
+    },
+    "seq": 14,
+    "prev_hash": "94af8528d903405fe6f853a575084834aac98109c382797d5cdfb5138fdadcf5",
+    "hash": "982fbc0dbf859a30296b960bca16f12bcfef7bbb4788f68aff6ed8b5e122eb74"
+  },
+  {
+    "ts": "2026-11-26T07:00:00.000Z",
+    "entity_type": "project",
+    "entity_id": "proyek-c",
+    "from_status": "verifikasi_dinas",
+    "to_status": "klarifikasi",
+    "payload": {
+      "aksi": "hak_jawab",
+      "peran": "dinas",
+      "jenis_dokumen": "surat_teguran",
+      "reply_id": "24413a92-e0db-25c0-9aa4-922dd6c1f199"
+    },
+    "seq": 15,
+    "prev_hash": "982fbc0dbf859a30296b960bca16f12bcfef7bbb4788f68aff6ed8b5e122eb74",
+    "hash": "5f94d6e5bcc650d8e54fa97c1b1becb1222a9ee8cc4a9b16bdf8f6ccb60f7690"
+  },
+  {
+    "ts": "2026-12-01T01:00:00.000Z",
+    "entity_type": "project",
+    "entity_id": "proyek-a",
+    "from_status": null,
+    "to_status": "terpantau",
+    "payload": {
+      "aksi": "audit_otomatis",
+      "status_kepatuhan": "indikasi_pelanggaran",
+      "skor": 65.2
+    },
+    "seq": 16,
+    "prev_hash": "5f94d6e5bcc650d8e54fa97c1b1becb1222a9ee8cc4a9b16bdf8f6ccb60f7690",
+    "hash": "cb403e4b47509fd7ba1c76d6de943afa8e973d00054d196d8473eef15de2175f"
+  },
+  {
+    "ts": "2026-12-01T01:00:00.000Z",
+    "entity_type": "project",
+    "entity_id": "proyek-b",
+    "from_status": null,
+    "to_status": "terpantau",
+    "payload": {
+      "aksi": "audit_otomatis",
+      "status_kepatuhan": "indikasi_maladministrasi",
+      "skor": 55
+    },
+    "seq": 17,
+    "prev_hash": "cb403e4b47509fd7ba1c76d6de943afa8e973d00054d196d8473eef15de2175f",
+    "hash": "b7163718ce783469de2fe47cff38ef6595fa06ae5d1d641d791280be0b3bb5e0"
+  },
+  {
+    "ts": "2026-12-01T01:00:00.000Z",
+    "entity_type": "project",
+    "entity_id": "proyek-d",
+    "from_status": null,
+    "to_status": "terpantau",
+    "payload": {
+      "aksi": "audit_otomatis",
+      "status_kepatuhan": "patuh",
+      "skor": 0
+    },
+    "seq": 18,
+    "prev_hash": "b7163718ce783469de2fe47cff38ef6595fa06ae5d1d641d791280be0b3bb5e0",
+    "hash": "176cfa2e628aea5ef206ff6f7bf8a1eb4310fee0c1aa395d2518a21115e49062"
+  },
+  {
+    "ts": "2026-12-02T03:10:00.000Z",
+    "entity_type": "report",
+    "entity_id": "16c9f81e-e092-4268-df24-8297123ef550",
+    "from_status": null,
+    "to_status": "terpantau",
+    "payload": {
+      "aksi": "laporan_masuk",
+      "jenis": "bangunan_dekat_sungai"
+    },
+    "seq": 19,
+    "prev_hash": "176cfa2e628aea5ef206ff6f7bf8a1eb4310fee0c1aa395d2518a21115e49062",
+    "hash": "1b7efa5a367e205d08646afdcf3f8a051469263202e42f6c17b7e4e8dc9e97cb"
+  },
+  {
+    "ts": "2026-12-03T08:40:00.000Z",
+    "entity_type": "report",
+    "entity_id": "37d39422-c0f1-01d8-74a1-553535a40d3e",
+    "from_status": null,
+    "to_status": "sinyal_anomali",
+    "payload": {
+      "aksi": "laporan_masuk",
+      "jenis": "bangunan_dekat_sungai"
+    },
+    "seq": 20,
+    "prev_hash": "1b7efa5a367e205d08646afdcf3f8a051469263202e42f6c17b7e4e8dc9e97cb",
+    "hash": "5a6742fe0c60982e8f958ade7d4c5defa7471187b46f04a0aa2a4a27ed8badd2"
+  },
+  {
+    "ts": "2026-12-03T08:41:00.000Z",
+    "entity_type": "project",
+    "entity_id": "proyek-a",
+    "from_status": "terpantau",
+    "to_status": "sinyal_anomali",
+    "payload": {
+      "aksi": "sinyal_anomali",
+      "laporan": 2,
+      "radius_m": 250
+    },
+    "seq": 21,
+    "prev_hash": "5a6742fe0c60982e8f958ade7d4c5defa7471187b46f04a0aa2a4a27ed8badd2",
+    "hash": "306f2f89fdbaa2517ab971463db8f981911f608fdd00b35356395160b12189ae"
+  },
+  {
+    "ts": "2026-12-10T02:00:00.000Z",
+    "entity_type": "report",
+    "entity_id": "37d39422-c0f1-01d8-74a1-553535a40d3e",
+    "from_status": "sinyal_anomali",
+    "to_status": "verifikasi_dinas",
+    "payload": {
+      "aksi": "mulai_verifikasi",
+      "sla_deadline": "2026-12-17T02:00:00.000Z"
+    },
+    "seq": 22,
+    "prev_hash": "306f2f89fdbaa2517ab971463db8f981911f608fdd00b35356395160b12189ae",
+    "hash": "bbe91903faeba47464d934e13fffd7fa04724b72080f0df3a7e09ce53637556b"
+  },
+  {
+    "ts": "2026-12-10T02:00:00.000Z",
+    "entity_type": "project",
+    "entity_id": "proyek-a",
+    "from_status": "sinyal_anomali",
+    "to_status": "verifikasi_dinas",
+    "payload": {
+      "aksi": "mulai_verifikasi",
+      "sla_deadline": "2026-12-17T02:00:00.000Z"
+    },
+    "seq": 23,
+    "prev_hash": "bbe91903faeba47464d934e13fffd7fa04724b72080f0df3a7e09ce53637556b",
+    "hash": "ac4b39be28287a185f5b3a66e5286b34e4ddb668c0ba1cc8e4262c780066fda9"
+  }
+]

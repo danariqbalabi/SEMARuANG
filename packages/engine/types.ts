@@ -40,6 +40,8 @@ export type KategoriZona =
 /** Tabel zoning_rules */
 export interface ZoningRule {
   kode_zona: string;
+  /** Nama tampilan, mis. "Kawasan lindung (simulasi)" */
+  nama?: string;
   kategori: KategoriZona;
   /** Persen, 0–100. Di demo memakai nilai contoh berlabel. */
   kdb_maks: number;
@@ -194,7 +196,8 @@ export interface CheckResult {
 
 export interface SlopeResult {
   persen: number;
-  sumber: "demnas" | "open_meteo";
+  /** "simulasi" = nilai tetap pada data seed demo, bukan hasil pengukuran */
+  sumber: "demnas" | "open_meteo" | "simulasi";
   indikasi_kasar: boolean;
 }
 
@@ -303,6 +306,8 @@ export interface Project {
   status_kasus: StatusKasus;
   flags: PermitFlag[];
   skor: number;
+  /** Kemiringan lereng di titik proyek (%), dipakai ulang saat panel hasil menghitung ulang */
+  lereng_persen: number | null;
   /** Batas waktu SLA verifikasi dinas, ISO datetime; null bila tidak berjalan */
   sla_deadline: string | null;
 }

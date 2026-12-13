@@ -1,0 +1,20 @@
+[
+  {
+    "id": "24413a92-e0db-25c0-9aa4-922dd6c1f199",
+    "project_id": "proyek-c",
+    "peran": "dinas",
+    "jenis_dokumen": "surat_teguran",
+    "dokumen_url": null,
+    "ringkasan": "Dinas meminta klarifikasi: KDB di dokumen PBG 50% sedangkan hasil ukur dari poligon tapak sekitar 72%. Mohon bukti revisi izin atau gambar terbangun. (data simulasi)",
+    "created_at": "2026-11-26T07:00:00.000Z"
+  },
+  {
+    "id": "08dfb16b-e3fa-b4b2-82d7-31dae3015d7e",
+    "project_id": "proyek-e",
+    "peran": "dinas",
+    "jenis_dokumen": "revisi",
+    "dokumen_url": null,
+    "ringkasan": "Kajian saluran dan desain RTH direvisi mengikuti hasil verifikasi lapangan. (data simulasi)",
+    "created_at": "2026-11-06T06:00:00.000Z"
+  }
+]

@@ -1,0 +1,200 @@
+[
+  {
+    "id": "proyek-a",
+    "nama_fiktif": "Proyek A — Klaster hunian hulu Babon",
+    "kecamatan": "Tembalang",
+    "titik": [
+      110.468208,
+      -7.06654
+    ],
+    "tapak": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            110.468248,
+            -7.066369
+          ],
+          [
+            110.468168,
+            -7.066711
+          ],
+          [
+            110.468344,
+            -7.066751
+          ],
+          [
+            110.468424,
+            -7.066409
+          ],
+          [
+            110.468248,
+            -7.066369
+          ]
+        ]
+      ]
+    },
+    "luas_lahan_m2": 1000,
+    "pbg_id": null,
+    "status_kepatuhan": "indikasi_pelanggaran",
+    "status_kasus": "verifikasi_dinas",
+    "flags": [],
+    "skor": 65.2,
+    "lereng_persen": 12,
+    "sla_deadline": "2026-12-17T02:00:00.000Z"
+  },
+  {
+    "id": "proyek-b",
+    "nama_fiktif": "Proyek B — Ruko lereng timur",
+    "kecamatan": "Banyumanik",
+    "titik": [
+      110.4365,
+      -7.0825
+    ],
+    "tapak": null,
+    "luas_lahan_m2": 400,
+    "pbg_id": "pbg-sim-0002",
+    "status_kepatuhan": "indikasi_maladministrasi",
+    "status_kasus": "terpantau",
+    "flags": [
+      "maladministrasi"
+    ],
+    "skor": 55,
+    "lereng_persen": 43,
+    "sla_deadline": null
+  },
+  {
+    "id": "proyek-c",
+    "nama_fiktif": "Proyek C — Hunian kos 4 lantai",
+    "kecamatan": "Tembalang",
+    "titik": [
+      110.46,
+      -7.03
+    ],
+    "tapak": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            110.4599141331901,
+            -7.029914778719184
+          ],
+          [
+            110.46008586680989,
+            -7.029914778719184
+          ],
+          [
+            110.46008586680989,
+            -7.0300852212808165
+          ],
+          [
+            110.4599141331901,
+            -7.0300852212808165
+          ],
+          [
+            110.4599141331901,
+            -7.029914778719184
+          ]
+        ]
+      ]
+    },
+    "luas_lahan_m2": 500,
+    "pbg_id": "pbg-sim-0003",
+    "status_kepatuhan": "perlu_verifikasi",
+    "status_kasus": "klarifikasi",
+    "flags": [
+      "ketidaksesuaian_izin"
+    ],
+    "skor": 0,
+    "lereng_persen": 12,
+    "sla_deadline": null
+  },
+  {
+    "id": "proyek-d",
+    "nama_fiktif": "Proyek D — Kawasan komersial",
+    "kecamatan": "Banyumanik",
+    "titik": [
+      110.4225,
+      -7.0622
+    ],
+    "tapak": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            110.42234989312344,
+            -7.062051031944378
+          ],
+          [
+            110.42265010687656,
+            -7.062051031944378
+          ],
+          [
+            110.42265010687656,
+            -7.0623489680556215
+          ],
+          [
+            110.42234989312344,
+            -7.0623489680556215
+          ],
+          [
+            110.42234989312344,
+            -7.062051031944378
+          ]
+        ]
+      ]
+    },
+    "luas_lahan_m2": 2000,
+    "pbg_id": "pbg-sim-0004",
+    "status_kepatuhan": "patuh",
+    "status_kasus": "terpantau",
+    "flags": [],
+    "skor": 0,
+    "lereng_persen": 9,
+    "sla_deadline": null
+  },
+  {
+    "id": "proyek-e",
+    "nama_fiktif": "Proyek E — Normalisasi saluran dan RTH",
+    "kecamatan": "Pedurungan",
+    "titik": [
+      110.47,
+      -7.01
+    ],
+    "tapak": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            110.46988915118988,
+            -7.009889979799551
+          ],
+          [
+            110.47011084881012,
+            -7.009889979799551
+          ],
+          [
+            110.47011084881012,
+            -7.0101100202004485
+          ],
+          [
+            110.46988915118988,
+            -7.0101100202004485
+          ],
+          [
+            110.46988915118988,
+            -7.009889979799551
+          ]
+        ]
+      ]
+    },
+    "luas_lahan_m2": 3000,
+    "pbg_id": "pbg-sim-0005",
+    "status_kepatuhan": "patuh",
+    "status_kasus": "selesai",
+    "flags": [],
+    "skor": 0,
+    "lereng_persen": 4,
+    "sla_deadline": null
+  }
+]
