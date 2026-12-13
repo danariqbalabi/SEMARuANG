@@ -37,6 +37,8 @@ export function StatusBadge({ status, className = "" }: { status: NadaStatus; cl
       style={{
         background: `var(--color-status-${n.token}-bg)`,
         color: `var(--color-status-${n.token}-fg)`,
+        // garis tipis dari warna status sendiri biar badge nggak nempel datar
+        boxShadow: `inset 0 0 0 1px color-mix(in oklab, var(--color-status-${n.token}-fg) 22%, transparent)`,
       }}
     >
       <Ikon nama={n.ikon} ukuran={16} />

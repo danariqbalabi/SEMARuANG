@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Instrument_Sans, Instrument_Serif } from "next/font/google";
-import { NavBarDesktop, NavBarMobile, SimBanner, TabBarMobile } from "@/components/navigasi";
 import { PeranProvider } from "@/components/peran";
 import "./globals.css";
 
@@ -51,13 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
-        <PeranProvider>
-          <NavBarDesktop />
-          <NavBarMobile />
-          <SimBanner />
-          <div className="pb-[72px] xl:pb-0">{children}</div>
-          <TabBarMobile />
-        </PeranProvider>
+        <PeranProvider>{children}</PeranProvider>
       </body>
     </html>
   );

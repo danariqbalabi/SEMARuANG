@@ -12,7 +12,7 @@ import { TombolTema } from "./tema";
 // Layout desktop dipakai mulai 1280 px; di bawahnya pakai versi mobile.
 
 const TAUTAN: { href: string; label: string }[] = [
-  { href: "/", label: "Peta audit" },
+  { href: "/peta", label: "Peta audit" },
   { href: "/pra-cek", label: "Pra-cek PBG" },
   { href: "/izin-janggal", label: "Izin janggal" },
   { href: "/lapor", label: "Lapor" },
@@ -21,7 +21,7 @@ const TAUTAN: { href: string; label: string }[] = [
 ];
 
 const TAB: { href: string; label: string; ikon: NamaIkon }[] = [
-  { href: "/", label: "Peta", ikon: "map-pin" },
+  { href: "/peta", label: "Peta", ikon: "map-pin" },
   { href: "/pra-cek", label: "Pra-cek", ikon: "calc" },
   { href: "/lapor", label: "Lapor", ikon: "camera" },
   { href: "/izin-janggal", label: "Izin janggal", ikon: "file-alert" },
@@ -82,7 +82,7 @@ function KotakCari({ className = "" }: { className?: string }) {
     <form
       role="search"
       onSubmit={(e) => e.preventDefault() /* TODO: sambungkan ke geocoder + lacak laporan */}
-      className={`flex items-center gap-2 rounded-[8px] bg-inset px-3 py-2 text-ink-3 focus-within:ring-1 focus-within:ring-focus ${className}`}
+      className={`flex items-center gap-2 rounded-[8px] border border-[var(--kaca-garis)] bg-[var(--kaca-isi)] px-3 py-2 text-ink-3 transition-colors duration-fast ease-out focus-within:border-focus ${className}`}
     >
       <Ikon nama="search" ukuran={16} />
       <input
@@ -102,9 +102,9 @@ function KotakCari({ className = "" }: { className?: string }) {
 export function NavBarDesktop() {
   const aktif = useAktif();
   return (
-    <header className="hidden h-16 items-center justify-between border-b border-line bg-canvas px-8 xl:flex">
+    <header className="hidden h-16 items-center justify-between border-b border-[var(--kaca-garis)] bg-[var(--kaca-isi-pekat)] backdrop-blur-xl backdrop-saturate-150 px-8 xl:flex">
       <div className="flex items-center gap-9">
-        <Link href="/" aria-label="SEMARuANG, ke peta audit">
+        <Link href="/" aria-label="SEMARuANG, ke beranda">
           <Logo />
         </Link>
         <nav aria-label="Utama" className="flex items-center gap-7 text-label-m">
@@ -115,7 +115,7 @@ export function NavBarDesktop() {
               aria-current={aktif(t.href) ? "page" : undefined}
               className={
                 aktif(t.href)
-                  ? "text-ink underline underline-offset-4"
+                  ? "text-ink underline decoration-accent decoration-2 underline-offset-[7px]"
                   : "text-ink-2 transition-colors duration-fast ease-out hover:text-ink"
               }
             >
@@ -145,8 +145,8 @@ export function NavBarMobile() {
 
   return (
     <header className="relative xl:hidden">
-      <div className="flex h-14 items-center justify-between border-b border-line bg-canvas pr-3 pl-4">
-        <Link href="/" aria-label="SEMARuANG, ke peta audit">
+      <div className="flex h-14 items-center justify-between border-b border-[var(--kaca-garis)] bg-[var(--kaca-isi-pekat)] backdrop-blur-xl backdrop-saturate-150 pr-3 pl-4">
+        <Link href="/" aria-label="SEMARuANG, ke beranda">
           <Logo ukuran={24} />
         </Link>
         <div className="flex items-center gap-1.5">
@@ -167,7 +167,7 @@ export function NavBarMobile() {
       {buka && (
         <div
           id="menu-mobile"
-          className="absolute inset-x-0 top-full z-40 flex flex-col gap-4 border-b border-line bg-canvas px-4 pt-3 pb-5"
+          className="kaca-pekat absolute inset-x-2 top-[calc(100%+6px)] z-40 flex flex-col gap-4 rounded-[18px] px-4 pt-4 pb-5"
         >
           <KotakCari />
           <Link href="/data" className="text-label-m text-ink">
@@ -188,7 +188,7 @@ export function TabBarMobile() {
   return (
     <nav
       aria-label="Utama"
-      className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between border-t border-line bg-surface px-2 pt-1.5 pb-[max(14px,env(safe-area-inset-bottom))] xl:hidden"
+      className="kaca-pekat fixed inset-x-3 bottom-[max(12px,env(safe-area-inset-bottom))] z-30 flex items-center justify-between rounded-[22px] px-1 py-1.5 xl:hidden"
     >
       {TAB.map((t) => {
         const a = aktif(t.href);
@@ -198,12 +198,12 @@ export function TabBarMobile() {
             key={t.href}
             href={t.href}
             aria-current={a ? "page" : undefined}
-            className={`flex w-[70px] flex-col items-center gap-1 text-label-s whitespace-nowrap ${lapor ? "pb-1.5" : "py-1.5"} ${
-              a ? "text-accent-ink" : "text-ink-3"
+            className={`flex min-w-0 flex-1 flex-col items-center gap-1 rounded-[16px] text-label-s whitespace-nowrap transition-colors duration-fast ease-out ${lapor ? "pb-1.5" : "py-1.5"} ${
+              a ? (lapor ? "text-accent-ink" : "bg-accent-subtle/50 text-accent-ink") : "text-ink-3"
             }`}
           >
             {lapor ? (
-              <span className="flex h-8 w-11 items-center justify-center rounded-full bg-accent text-on-accent">
+              <span className="flex h-8 w-11 items-center justify-center rounded-full bg-accent text-on-accent shadow-[0_6px_18px_-6px_var(--color-accent-default),inset_0_1px_0_rgb(255_255_255/0.3)]">
                 <Ikon nama={t.ikon} ukuran={18} />
               </span>
             ) : (
@@ -222,7 +222,7 @@ export function TabBarMobile() {
 /** Banner "Dataset simulasi" — wajib selalu tampil */
 export function SimBanner() {
   return (
-    <div role="note" className="bg-inset font-mono text-data-s text-ink-2">
+    <div role="note" className="border-b border-[var(--kaca-garis)] bg-inset/70 font-mono text-data-s text-ink-2 backdrop-blur-xl">
       <p className="hidden items-center justify-center gap-2 px-4 py-2 xl:flex">
         <Ikon nama="info" ukuran={14} />
         DATASET SIMULASI — nama dan lokasi proyek adalah rekaan. Status adalah indikasi, bukan putusan hukum.
