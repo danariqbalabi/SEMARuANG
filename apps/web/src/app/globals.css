@@ -251,7 +251,8 @@
 }
 
 @utility bingkai-aurora {
-  background: linear-gradient(135deg, #7fb685 0%, #6ccbcf 48%, #9db0f5 100%);
+  background: linear-gradient(135deg, #7fb685 0%, #6ccbcf 24%, #9db0f5 50%, #6ccbcf 76%, #7fb685 100%) 0% 50% / 200% 200%;
+  animation: geser-gradien 9s ease-in-out infinite alternate;
 }
 
 /* animasi di bawah lipatan ditahan sampai terlihat (lihat SaatTerlihat) */
@@ -277,6 +278,96 @@
   from {
     opacity: 0;
     translate: 0 16px;
+  }
+}
+
+/* gerak tambahan landing (13 Des): semua mati saat reduced motion */
+@keyframes masuk-kabur {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+    filter: blur(10px);
+  }
+}
+@keyframes melayang {
+  to {
+    translate: 0 -10px;
+  }
+}
+@keyframes ayun {
+  from {
+    rotate: -4deg;
+    opacity: 0.8;
+  }
+  to {
+    rotate: 4deg;
+    opacity: 1;
+  }
+}
+@keyframes jatuh {
+  from {
+    opacity: 0;
+    translate: 0 -18px;
+  }
+  60% {
+    opacity: 1;
+  }
+}
+@keyframes denyut {
+  from {
+    opacity: 0.55;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 2.6;
+  }
+}
+@keyframes alir {
+  to {
+    stroke-dashoffset: -17;
+  }
+}
+@keyframes kedip {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes centang {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+@keyframes tumbuh-y {
+  from {
+    scale: 1 0;
+  }
+}
+@keyframes tumbuh-x {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes geser-gradien {
+  to {
+    background-position: 100% 50%;
+  }
+}
+@keyframes sapu {
+  from {
+    translate: 0 -100%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  to {
+    translate: 0 600%;
+    opacity: 0;
   }
 }
 

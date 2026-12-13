@@ -24,7 +24,7 @@ export function LatarAurora() {
       />
       {/* berkas cahaya */}
       <div
-        className="absolute top-[-140px] left-1/2 h-[1000px] w-[1500px] -translate-x-1/2 blur-[48px]"
+        className="absolute top-[-140px] left-1/2 h-[1000px] w-[1500px] origin-top -translate-x-1/2 animate-[ayun_14s_ease-in-out_infinite_alternate] blur-[48px]"
         style={{
           background:
             "conic-gradient(from 160deg at 50% 0%, transparent 0deg, rgb(157 176 245 / 0.0) 10deg, rgb(157 176 245 / 0.75) 22deg, rgb(108 203 207 / 0.9) 32deg, rgb(163 208 168 / 0.9) 40deg, rgb(127 182 133 / 0.0) 56deg, transparent 360deg)",

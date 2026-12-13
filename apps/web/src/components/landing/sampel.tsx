@@ -2,7 +2,7 @@ import Link from "next/link";
 import { StatusBadge, StatusPin, labelStatus, type NadaStatus } from "../status";
 
 // Lima kasus sampel fiktif (PRD, tabel seed). Detail cuma muncul saat hover/fokus.
-const SAMPEL: { kode: string; nama: string; kecamatan: string; status: NadaStatus }[] = [
+export const SAMPEL: { kode: string; nama: string; kecamatan: string; status: NadaStatus }[] = [
   { kode: "A", nama: "Klaster hunian hulu Babon", kecamatan: "Tembalang", status: "indikasi_pelanggaran" },
   { kode: "B", nama: "Ruko lereng timur", kecamatan: "Banyumanik", status: "indikasi_maladministrasi" },
   { kode: "C", nama: "Hunian kos 4 lantai", kecamatan: "Tembalang", status: "perlu_verifikasi" },
