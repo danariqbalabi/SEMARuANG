@@ -39,33 +39,35 @@ Mesin aturan ditulis Danar sebagai paket TypeScript murni (`packages/engine`) ya
 
 ## WBS
 
+Status diperbarui 13 Des 2026.
+
 Tanda (P1) = dipotong bila belum selesai saat feature freeze. Jam adalah estimasi kerja efektif.
 
 | ID | Tugas | PIC | Tanggal | Jam | Bergantung pada | Selesai jika | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1.1 | Daftar, bayar, unggah berkas (KTM, twibbon, IG) | Danar | 12 Des | 1 | — | Bukti bayar terkirim | Belum |
-| 1.2 | Setup monorepo (apps/web, packages/engine, supabase, scripts), lint dan CI | Danar | 12 Des | 2 | — | Repo publik, build hijau | Belum |
-| 1.3 | Setup Next.js, Tailwind, font, token warna; deploy Vercel | Kwien | 12 Des | 2 | 1.2 | URL preview hidup | Belum |
-| 1.4 | Kontrak tipe dan daftar endpoint | Danar, Kwien | 12 Des | 1 | 1.2 | types.ts di-merge | Belum |
+| 1.2 | Setup monorepo (apps/web, packages/engine, supabase, scripts), lint dan CI | Danar | 12 Des | 2 | — | Repo publik, build hijau | Selesai |
+| 1.3 | Setup Next.js, Tailwind, font, token warna; deploy Vercel | Kwien | 12 Des | 2 | 1.2 | URL preview hidup | Sebagian (Next.js, Tailwind, token warna; deploy Vercel belum) |
+| 1.4 | Kontrak tipe dan daftar endpoint | Danar, Kwien | 12 Des | 1 | 1.2 | types.ts di-merge | Selesai |
 | 1.5 | Wireframe 6 layar | Kwien | 12–13 Des | 3 | — | Disetujui berdua | Belum |
-| 2.1 | GeoJSON sungai dan kecamatan (Overpass, mapshaper) | Kwien | 13 Des | 2 | — | < 500 KB per layer | Belum |
-| 2.2 | Poligon zona RDTR dan rawan bencana, berlabel simulasi | Kwien | 13 Des | 2 | — | 3 kelas zona tampil | Belum |
-| 2.3 | Atribut ruas sungai (bertanggul, kedalaman, offset) | Danar | 13 Des | 1,5 | 2.1 | GS terhitung per ruas | Belum |
-| 2.4 | Grid lereng DEMNAS (Python, metode Horn) ke tile JSON | Danar | 13 Des | 4 | — | Koordinat menghasilkan % lereng | Belum |
-| 2.5 | Tabel aturan dan verifikasi semua nilai [cek] | Danar | 14–15 Des | 3 | — | Setiap nilai punya sumber | Belum |
-| 2.6 | Lima seed fiktif (proyek, PBG, riwayat status) | Danar | 14 Des | 2 | 2.2, 2.3 | Status sesuai tabel seed | Belum |
-| 3.1 | Skema Supabase, migrasi, RLS | Danar | 13 Des | 3 | 1.2 | Migrasi jalan di produksi | Belum |
-| 3.2 | Mesin zona, sempadan, KDB dan unit test | Danar | 13–14 Des | 4 | 2.3 | Test lulus untuk 5 seed | Belum |
-| 3.3 | Mesin lereng (grid dan cadangan Open-Meteo) | Danar | 14 Des | 2 | 2.4 | Cadangan berlabel kasar | Belum |
-| 3.4 | Skor risiko, aturan status, izin janggal, ketidaksesuaian | Danar | 14 Des | 3 | 3.2, 3.3 | Proyek B dan C terdeteksi | Belum |
-| 3.5 | Mesin pra-cek PBG (checklist, retribusi) | Danar | 15 Des | 2,5 | 2.5, 3.4 | Output menyebut dasar hukum | Belum |
-| 3.6 | Mesin hidrologi (Kirpich, Mononobe, rasional, Manning, kumulatif) | Danar | 15 Des | 2,5 | — | Angka cocok dengan hitung manual | Belum |
-| 3.7 | API proyek, izin janggal, ekspor CSV | Danar | 15 Des | 2 | 3.1, 3.4 | Endpoint dipakai UI | Belum |
-| 3.8 | API lapor: kode lacak, klaster 250 m, rate limit, hapus EXIF | Danar | 15 Des | 2 | 3.1 | Laporan masuk dan terlacak | Belum |
-| 3.9 | Status events, hash chain (JCS), SLA | Danar | 16 Des | 3 | 3.1 | Rantai valid dari entri pertama | Belum |
-| 3.10 | Checkpoint Ed25519 dan commit anchor ke GitHub | Danar | 16 Des | 3 | 3.9 | Commit anchor muncul di repo | Belum |
-| 3.11 | API verifikasi dinas dan hak jawab | Danar | 16 Des | 2 | 3.9 | Event masuk rantai | Belum |
-| 3.12 | (P1) API statistik instansi | Danar | 17 Des | 1,5 | 3.9 | Selesai sebelum freeze | Belum |
+| 2.1 | GeoJSON sungai dan kecamatan (Overpass, mapshaper) | Kwien | 13 Des | 2 | — | < 500 KB per layer | Selesai |
+| 2.2 | Poligon zona RDTR dan rawan bencana, berlabel simulasi | Kwien | 13 Des | 2 | — | 3 kelas zona tampil | Selesai (zona SIMULASI) |
+| 2.3 | Atribut ruas sungai (bertanggul, kedalaman, offset) | Danar | 13 Des | 1,5 | 2.1 | GS terhitung per ruas | Selesai |
+| 2.4 | Grid lereng DEMNAS (Python, metode Horn) ke tile JSON | Danar | 13 Des | 4 | — | Koordinat menghasilkan % lereng | Selesai (48 tile, `scripts/build-slope.py`) |
+| 2.5 | Tabel aturan dan verifikasi semua nilai [cek] | Danar | 14–15 Des | 3 | — | Setiap nilai punya sumber | Selesai; 3 nilai tetap [cek] dengan alasan di `docs/SUMBER-ATURAN.md` |
+| 2.6 | Lima seed fiktif (proyek, PBG, riwayat status) | Danar | 14 Des | 2 | 2.2, 2.3 | Status sesuai tabel seed | Selesai |
+| 3.1 | Skema Supabase, migrasi, RLS | Danar | 13 Des | 3 | 1.2 | Migrasi jalan di produksi | Selesai (cek RLS anon key di 6.1) |
+| 3.2 | Mesin zona, sempadan, KDB dan unit test | Danar | 13–14 Des | 4 | 2.3 | Test lulus untuk 5 seed | Selesai |
+| 3.3 | Mesin lereng (grid dan cadangan Open-Meteo) | Danar | 14 Des | 2 | 2.4 | Cadangan berlabel kasar | Selesai |
+| 3.4 | Skor risiko, aturan status, izin janggal, ketidaksesuaian | Danar | 14 Des | 3 | 3.2, 3.3 | Proyek B dan C terdeteksi | Selesai |
+| 3.5 | Mesin pra-cek PBG (checklist, retribusi) | Danar | 15 Des | 2,5 | 2.5, 3.4 | Output menyebut dasar hukum | Selesai |
+| 3.6 | Mesin hidrologi (Kirpich, Mononobe, rasional, Manning, kumulatif) | Danar | 15 Des | 2,5 | — | Angka cocok dengan hitung manual | Selesai |
+| 3.7 | API proyek, izin janggal, ekspor CSV | Danar | 15 Des | 2 | 3.1, 3.4 | Endpoint dipakai UI | Selesai (route `/api/*` di apps/web) |
+| 3.8 | API lapor: kode lacak, klaster 250 m, rate limit, hapus EXIF | Danar | 15 Des | 2 | 3.1 | Laporan masuk dan terlacak | Selesai |
+| 3.9 | Status events, hash chain (JCS), SLA | Danar | 16 Des | 3 | 3.1 | Rantai valid dari entri pertama | Selesai |
+| 3.10 | Checkpoint Ed25519 dan commit anchor ke GitHub | Danar | 16 Des | 3 | 3.9 | Commit anchor muncul di repo | Kode selesai; commit anchor diverifikasi setelah deploy |
+| 3.11 | API verifikasi dinas dan hak jawab | Danar | 16 Des | 2 | 3.9 | Event masuk rantai | Selesai |
+| 3.12 | (P1) API statistik instansi | Danar | 17 Des | 1,5 | 3.9 | Selesai sebelum freeze | Selesai |
 | 4.1 | Peta, toggle layer, legenda, basemap dan satelit | Kwien | 13 Des | 4 | 1.3, 2.1, 2.2 | Semua layer < 3 detik | Belum |
 | 4.2 | Panel hasil audit dan "Cara menghitung" | Kwien | 14 Des | 4 | 1.4, 4.1 | Memakai engine nyata | Belum |
 | 4.3 | Gambar poligon tapak dan input luas lahan | Kwien | 14 Des | 2,5 | 4.1 | KDB terukur tampil | Belum |
@@ -75,7 +77,7 @@ Tanda (P1) = dipotong bila belum selesai saat feature freeze. Jam adalah estimas
 | 4.7 | Lapor 3 langkah dan halaman lacak | Kwien | 15 Des | 3 | 4.1 | Kode lacak bisa dicek | Belum |
 | 4.8 | Role switcher dan portal Dinas/Pengembang | Kwien | 16 Des | 3 | 4.7, 3.11 | Hak jawab Proyek C jalan | Belum |
 | 4.9 | UI verifikasi integritas log | Kwien | 16 Des | 2 | 3.10 | Hijau/merah dan link commit | Belum |
-| 4.10 | Landing mode tamu, banner simulasi, responsif 375 px, aksesibilitas | Kwien | 14–16 Des | 2,5 | 4.1 | Hasil pertama ≤ 30 detik | Belum |
+| 4.10 | Landing mode tamu, banner simulasi, responsif 375 px, aksesibilitas | Kwien | 14–16 Des | 2,5 | 4.1 | Hasil pertama ≤ 30 detik | Sebagian (landing, banner simulasi, navbar, role switcher) |
 | 4.11 | (P1) Dashboard instansi | Kwien | 17 Des | 2 | 3.12 | Selesai sebelum freeze | Belum |
 | 5.1 | Sinkron integrasi harian 20.00–21.00 | Danar, Kwien | 13–15 Des | 3 | — | Satu mock diganti per hari | Belum |
 | 5.2 | Hari integrasi: alur demo 1–6 end-to-end | Danar, Kwien | 16 Des 19.00 – 17 Des 12.00 | 5 | Semua P0 | Alur 1–6 tanpa error | Belum |
