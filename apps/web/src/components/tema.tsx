@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { cn } from "@/lib/utils";
 import { Ikon } from "./ikon";
 
 // Toggle gelap/terang. Nilai awal dipasang script di layout sebelum paint.
@@ -35,10 +36,13 @@ export function TombolTema({ className = "" }: { className?: string }) {
       type="button"
       onClick={gantiTema}
       aria-label={tema === "dark" ? "Pakai tema terang" : "Pakai tema gelap"}
-      aria-pressed={tema === "dark"}
-      className={`rounded-[8px] border border-line-strong p-[9px] text-ink transition-[border-color,scale] duration-fast ease-out hover:border-ink-3 active:scale-[0.97] active:duration-instant ${className}`}
+      title={tema === "dark" ? "Tema terang" : "Tema gelap"}
+      className={cn(
+        "inline-flex size-10 items-center justify-center rounded-full text-ink-2 transition-[color,background-color,scale] duration-fast ease-out hover:bg-[color-mix(in_oklab,var(--color-text-primary)_7%,transparent)] hover:text-ink active:scale-[0.95]",
+        className,
+      )}
     >
-      <Ikon nama="moon" ukuran={16} />
+      <Ikon nama={tema === "dark" ? "sun" : "moon"} ukuran={18} />
     </button>
   );
 }

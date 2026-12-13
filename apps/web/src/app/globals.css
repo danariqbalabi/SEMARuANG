@@ -192,6 +192,12 @@
   --cahaya-1: color-mix(in oklab, var(--color-accent-default) 16%, transparent);
   --cahaya-2: color-mix(in oklab, var(--color-map-water) 70%, transparent);
   --grain-opasitas: 0.05;
+  /* seri grafik (palet kategorikal tervalidasi CVD, langkah gelap) */
+  --seri-1: #338ced;
+  --seri-2: #e76624;
+  --seri-3: #00a888;
+  --seri-4: #d28e05;
+  --grafik-grid: rgb(238 240 234 / 0.08);
 }
 
 [data-theme="light"] {
@@ -204,6 +210,11 @@
   --cahaya-1: color-mix(in oklab, var(--color-accent-subtle) 70%, transparent);
   --cahaya-2: color-mix(in oklab, var(--color-map-water) 45%, transparent);
   --grain-opasitas: 0.035;
+  --seri-1: #257de0;
+  --seri-2: #f47230;
+  --seri-3: #00b894;
+  --seri-4: #f2a600;
+  --grafik-grid: rgb(15 26 30 / 0.08);
 }
 
 /* permukaan kaca: panel melayang, navbar, tab bar */
@@ -219,6 +230,15 @@
   background-color: var(--kaca-isi-pekat);
   backdrop-filter: blur(22px) saturate(150%);
   -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid var(--kaca-garis);
+  box-shadow: inset 0 1px 0 var(--kaca-kilau), var(--kaca-bayang);
+}
+
+/* panel di atas peta: lebih pekat biar label basemap tidak tembus */
+@utility kaca-peta {
+  background-color: color-mix(in oklab, var(--color-bg-surface) 93%, transparent);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
   border: 1px solid var(--kaca-garis);
   box-shadow: inset 0 1px 0 var(--kaca-kilau), var(--kaca-bayang);
 }
@@ -403,6 +423,68 @@
   ::selection {
     background: var(--color-accent-subtle);
     color: var(--color-text-primary);
+  }
+}
+
+/* slider: jalur terisi sampai nilai (--isi), warna seri (--warna) */
+.slider {
+  appearance: none;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+}
+.slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--warna) var(--isi), color-mix(in oklab, var(--color-text-primary) 12%, transparent) var(--isi));
+}
+.slider::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--warna) var(--isi), color-mix(in oklab, var(--color-text-primary) 12%, transparent) var(--isi));
+}
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  margin-top: -8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--color-bg-inverse);
+  border: 3px solid var(--warna);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
+  transition: scale 160ms var(--ease-out);
+}
+.slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--color-bg-inverse);
+  border: 3px solid var(--warna);
+}
+.slider:active::-webkit-slider-thumb {
+  scale: 1.15;
+}
+.slider:focus-visible {
+  outline: none;
+}
+.slider:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+@media print {
+  html {
+    background: #fff;
+  }
+  .kaca,
+  .kaca-pekat {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+    background: #fff;
+  }
+  details > :not(summary) {
+    display: block;
   }
 }
 
