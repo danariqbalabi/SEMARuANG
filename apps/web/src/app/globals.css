@@ -402,6 +402,207 @@
   }
 }
 
+/* ------------------------------------------------------------------
+   Alur demo di landing (alur-demo.tsx). Kartu miring halus mengikuti kursor;
+   ilustrasi berulang. Gaya dasar = keadaan akhir, jadi saat reduced motion
+   (semua animasi mati) ilustrasi tetap terbaca.
+------------------------------------------------------------------ */
+.alur-kartu {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px));
+  transition: transform 450ms var(--ease-out);
+  will-change: transform;
+}
+.alur-kartu:hover {
+  --ty: -4px;
+}
+/* layar sentuh: garis tepi menyala pelan berkeliling sendiri */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .alur-cahaya {
+    opacity: 0.6;
+    animation: sorot-hanyut 9s ease-in-out infinite alternate;
+  }
+}
+@keyframes alur-ambang {
+  50% {
+    translate: 0 -6px;
+  }
+}
+@keyframes alur-isi {
+  0% {
+    scale: 0 1;
+  }
+  30%,
+  88% {
+    scale: 1 1;
+    opacity: 1;
+  }
+  100% {
+    scale: 1 1;
+    opacity: 0;
+  }
+}
+@keyframes alur-pop {
+  0%,
+  32% {
+    scale: 0;
+    opacity: 0;
+  }
+  40% {
+    scale: 1.3;
+    opacity: 1;
+  }
+  46%,
+  86% {
+    scale: 1;
+    opacity: 1;
+  }
+  100% {
+    scale: 0.6;
+    opacity: 0;
+  }
+}
+@keyframes alur-cek {
+  0%,
+  8% {
+    background-color: transparent;
+    border-color: rgb(255 255 255 / 0.2);
+    color: transparent;
+  }
+  16%,
+  80% {
+    background-color: #6ccbcf;
+    border-color: #6ccbcf;
+    color: #081012;
+  }
+  92%,
+  100% {
+    background-color: transparent;
+    border-color: rgb(255 255 255 / 0.2);
+    color: transparent;
+  }
+}
+@keyframes alur-debit {
+  from {
+    height: var(--h0);
+  }
+  to {
+    height: var(--h1);
+  }
+}
+@keyframes alur-kenop {
+  from {
+    left: 18%;
+  }
+  to {
+    left: 86%;
+  }
+}
+@keyframes alur-jalan {
+  0%,
+  6% {
+    left: 0%;
+    opacity: 1;
+  }
+  26%,
+  32% {
+    left: 33.33%;
+  }
+  52%,
+  58% {
+    left: 66.66%;
+  }
+  78%,
+  92% {
+    left: 100%;
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+@keyframes alur-isi-jalur {
+  0%,
+  6% {
+    scale: 0 1;
+    opacity: 1;
+  }
+  26%,
+  32% {
+    scale: 0.3333 1;
+  }
+  52%,
+  58% {
+    scale: 0.6666 1;
+  }
+  78%,
+  92% {
+    scale: 1 1;
+    opacity: 1;
+  }
+  100% {
+    scale: 1 1;
+    opacity: 0;
+  }
+}
+@keyframes alur-pindai {
+  from {
+    left: -40%;
+  }
+  to {
+    left: 115%;
+  }
+}
+@keyframes alur-rusak {
+  0%,
+  44%,
+  90%,
+  100% {
+    border-color: rgb(255 255 255 / 0.1);
+    background-color: rgb(255 255 255 / 0.03);
+    translate: 0 0;
+  }
+  48% {
+    translate: -2px 0;
+  }
+  52% {
+    translate: 2px 0;
+  }
+  50%,
+  56%,
+  82% {
+    border-color: var(--color-status-pelanggaran-fg);
+    background-color: var(--color-status-pelanggaran-bg);
+  }
+  56% {
+    translate: 0 0;
+  }
+}
+@keyframes alur-putus {
+  0%,
+  46%,
+  88%,
+  100% {
+    opacity: 0;
+  }
+  52%,
+  82% {
+    opacity: 1;
+  }
+}
+@keyframes alur-utuh {
+  0%,
+  46%,
+  88%,
+  100% {
+    opacity: 1;
+  }
+  52%,
+  82% {
+    opacity: 0;
+  }
+}
+
 @layer base {
   html {
     background: var(--color-bg-canvas);
