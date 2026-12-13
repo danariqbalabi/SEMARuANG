@@ -32,7 +32,7 @@ import { csv } from "./csv";
 import { BATAS_UKURAN_FOTO, hapusExifJpeg, hashPerangkat, jenisDokumenValid, jenisFotoValid } from "./media";
 
 const KOLOM_PROJECT =
-  "id, nama_fiktif, kecamatan, titik, tapak, luas_lahan_m2, pbg_id, status_kepatuhan, status_kasus, flags, skor, sla_deadline";
+  "id, nama_fiktif, kecamatan, titik, tapak, luas_lahan_m2, pbg_id, status_kepatuhan, status_kasus, flags, skor, lereng_persen, sla_deadline";
 const KOLOM_REPORT = "id, kode_lacak, titik, jenis, deskripsi, foto_url, status, project_id, created_at";
 
 const JENIS_DUGAAN: JenisDugaan[] = ["bangunan_dekat_sungai", "tanpa_izin", "alih_fungsi_lahan", "pungutan_tidak_resmi", "lainnya"];

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "16c9f81e-e092-4268-df24-8297123ef550",
+    "kode_lacak": "SR-TEMB-2A7K",
+    "titik": [
+      110.468208,
+      -7.06618
+    ],
+    "jenis": "bangunan_dekat_sungai",
+    "deskripsi": "Ada pembangunan klaster rumah sangat dekat tepi sungai (data simulasi)",
+    "foto_url": null,
+    "status": "terpantau",
+    "project_id": "proyek-a",
+    "sla_deadline": null,
+    "created_at": "2026-12-02T03:10:00.000Z"
+  },
+  {
+    "id": "37d39422-c0f1-01d8-74a1-553535a40d3e",
+    "kode_lacak": "SR-TEMB-3B8M",
+    "titik": [
+      110.469024,
+      -7.06654
+    ],
+    "jenis": "bangunan_dekat_sungai",
+    "deskripsi": "Pondasi baru dekat sungai, belum terlihat papan izin (data simulasi)",
+    "foto_url": null,
+    "status": "verifikasi_dinas",
+    "project_id": "proyek-a",
+    "sla_deadline": "2026-12-17T02:00:00.000Z",
+    "created_at": "2026-12-03T08:40:00.000Z"
+  },
+  {
+    "id": "bb037c8d-31cf-a472-3335-bd629c313002",
+    "kode_lacak": "SR-PEDU-4C9N",
+    "titik": [
+      110.470384,
+      -7.009618
+    ],
+    "jenis": "alih_fungsi_lahan",
+    "deskripsi": "Saluran dekat lahan terbuka sering meluap saat hujan (data simulasi)",
+    "foto_url": null,
+    "status": "selesai",
+    "project_id": "proyek-e",
+    "sla_deadline": "2026-11-10T02:00:00.000Z",
+    "created_at": "2026-11-01T02:00:00.000Z"
+  },
+  {
+    "id": "9be85508-5f36-5132-f59a-f02aa264503c",
+    "kode_lacak": "SR-TEMB-5D2P",
+    "titik": [
+      110.459728,
+      -7.03
+    ],
+    "jenis": "lainnya",
+    "deskripsi": "Bangunan kos terlihat lebih tinggi dari informasi awal (data simulasi)",
+    "foto_url": null,
+    "status": "klarifikasi",
+    "project_id": "proyek-c",
+    "sla_deadline": "2026-11-30T02:00:00.000Z",
+    "created_at": "2026-11-20T04:00:00.000Z"
+  }
+]

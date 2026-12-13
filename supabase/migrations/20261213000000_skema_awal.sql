@@ -9,6 +9,7 @@ create extension if not exists pgcrypto;
 
 create table zoning_rules (
   kode_zona text primary key,
+  nama text,
   kategori text not null check (kategori in ('lindung','resapan','rawan_bencana','permukiman','perdagangan_jasa')),
   kdb_maks numeric not null check (kdb_maks between 0 and 100),
   dasar_hukum jsonb not null,
@@ -53,6 +54,7 @@ create table projects (
   status_kepatuhan text not null check (status_kepatuhan in ('patuh','perlu_verifikasi','indikasi_pelanggaran','indikasi_maladministrasi')),
   status_kasus text not null default 'terpantau' check (status_kasus in ('terpantau','sinyal_anomali','verifikasi_dinas','klarifikasi','selesai','ditindaklanjuti')),
   flags text[] not null default '{}',
+  lereng_persen numeric,
   alasan text[] not null default '{}',  -- kalimat izin janggal dari engine (alasanIzinJanggal)
   skor numeric not null default 0,
   sla_deadline timestamptz,
