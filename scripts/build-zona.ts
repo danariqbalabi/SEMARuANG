@@ -36,14 +36,15 @@ const tambah = (geometry: Polygon, properties: ZoningRule) => fitur.push({ type:
 
 // Urutan = prioritas (engine memakai poligon pertama yang memuat titik).
 
-// 1. Kawasan lindung (lereng curam) di Banyumanik
+// 1. Kawasan lindung di Banyumanik barat, ditempatkan di lereng curam menurut grid DEMNAS
+//    (sel di sekitar Proyek B ≥ 50%, lihat public/data/slope). Batas poligon tetap SIMULASI.
 const PL1: LngLat[] = [
-  [110.43, -7.076],
-  [110.439, -7.0745],
-  [110.445, -7.08],
-  [110.444, -7.089],
-  [110.435, -7.0905],
-  [110.429, -7.085],
+  [110.4072, -7.0491],
+  [110.4092, -7.0482],
+  [110.4118, -7.0495],
+  [110.4118, -7.052],
+  [110.409, -7.0532],
+  [110.4072, -7.0521],
 ];
 // 2. Kawasan resapan air di Tembalang
 const RS1: LngLat[] = [

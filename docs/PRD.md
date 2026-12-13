@@ -274,16 +274,16 @@ Lima kasus fiktif, satu per status, ditempatkan di koridor nyata Semarang Atas t
 | Kasus fiktif | Koridor | Kondisi di sistem | Status | Tujuan demo |
 | --- | --- | --- | --- | --- |
 | Proyek A — Klaster hunian hulu Babon | Tembalang | Ruas tidak bertanggul, kedalaman 4 m (GS 15 m), d_eff 6 m; KDB 78% (batas contoh 40%); tanpa PBG | Indikasi Pelanggaran | Mesin cek kepatuhan dan simulator |
-| Proyek B — Ruko lereng timur | Banyumanik | PBG aktif di registri, tetapi lereng 43% dan berada di zona lindung | Indikasi Maladministrasi Perizinan | Deteksi izin janggal (fitur antikorupsi) |
+| Proyek B — Ruko lereng timur | Banyumanik | PBG aktif di registri, tetapi lereng 62,7% (grid DEMNAS) dan berada di zona lindung | Indikasi Maladministrasi Perizinan | Deteksi izin janggal (fitur antikorupsi) |
 | Proyek C — Hunian kos 4 lantai | Tembalang | PBG mencatat KDB 50%, KDB terukur dari poligon 72% | Perlu Verifikasi + flag Ketidaksesuaian Izin vs Lapangan, dalam Klarifikasi | Hak jawab pengembang |
-| Proyek D — Kawasan komersial | Banyumanik | PBG aktif, KDB 55% (batas contoh 60%), sumur resapan, lereng 9% | Patuh | Bukti sistem objektif, tidak asal merah |
+| Proyek D — Kawasan komersial | Banyumanik | PBG aktif, KDB 55% (batas contoh 60%), sumur resapan, lereng 6,5% (grid DEMNAS) | Patuh | Bukti sistem objektif, tidak asal merah |
 | Proyek E — Normalisasi saluran dan RTH | Pedurungan | Proyek publik dengan riwayat status lengkap | Selesai | Verifikasi integritas log |
 
 **Alur demo end-to-end (untuk video dan final)**
 
 1. Buka web tanpa login, klik "Coba kasus sampel" → Proyek A: jarak efektif 6 m dari sungai yang wajib 15 m, KDB 78%, skor dan pasalnya.
 2. Buka simulator dari panel Proyek A: geser KDB 25% → 78%, rasio debit terhadap kapasitas saluran melewati 100%; nyalakan mode kumulatif.
-3. Buka daftar izin janggal → Proyek B: "PBG aktif, tetapi lokasinya di zona lindung dengan lereng 43%". Tekankan kalimat "indikasi yang perlu diverifikasi".
+3. Buka daftar izin janggal → Proyek B: "PBG aktif, tetapi lokasinya di zona lindung dengan lereng 62,7%". Tekankan kalimat "indikasi yang perlu diverifikasi".
 4. Ganti peran ke calon pemohon → pra-cek PBG di lokasi baru: hasil, checklist, dan retribusi resmi dengan rumusnya.
 5. Lapor 3 langkah → kode lacak → ganti peran ke Dinas, verifikasi → ganti ke Pengembang, unggah hak jawab Proyek C.
 6. Klik "Verifikasi integritas" → hijau; ubah satu entri di database → merah di entri itu; tunjukkan commit anchor di GitHub.

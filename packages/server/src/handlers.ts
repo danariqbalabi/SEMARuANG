@@ -1,11 +1,13 @@
 // Handler API, tidak bergantung framework. Route Next.js cukup memanggil fungsi ini
 // dan meneruskan { status, body, headers }. Kontrak lihat docs/API.md.
 import {
+  ANOMALI,
   BATAS_LAPORAN_HARIAN,
   LABEL_FLAG,
   LABEL_STATUS_KASUS,
   LABEL_STATUS_KEPATUHAN,
   buatKodeLacak,
+  jarakTitik,
   sinyalAnomali,
   tenggatSLA,
   type AgencyStats,
@@ -18,18 +20,21 @@ import {
   type FlaggedPermit,
   type JenisDugaan,
   type LngLat,
+  type ModerateFotoRequest,
   type Permit,
   type Project,
   type ProjectDetail,
   type Report,
   type RightOfReply,
   type StatusKasus,
+  type VerifyProjectRequest,
   type VerifyReportRequest,
 } from "@semaruang/engine";
-import { tambahEvent } from "./chain";
+import { tambahEvent, type PatchStatus } from "./chain";
 import { gagal, jalankan, ok, pastikan, sekarang, type Ctx, type Hasil } from "./core";
 import { csv } from "./csv";
 import { BATAS_UKURAN_FOTO, hapusExifJpeg, hashPerangkat, jenisDokumenValid, jenisFotoValid } from "./media";
+import { cekBatasIP } from "./ratelimit";
 
 const KOLOM_PROJECT =
   "id, nama_fiktif, kecamatan, titik, tapak, luas_lahan_m2, pbg_id, status_kepatuhan, status_kasus, flags, skor, lereng_persen, sla_deadline";
@@ -150,14 +155,29 @@ export function ekspor(ctx: Ctx, jenis: string) {
 
 // --- Laporan -----------------------------------------------------------------
 
-export function kirimLaporan(ctx: Ctx, input: CreateReportRequest & { device_id: string; foto?: Berkas }) {
+const STATUS_AWAL: StatusKasus[] = ["terpantau", "sinyal_anomali"];
+const STATUS_FINAL: StatusKasus[] = ["selesai", "ditindaklanjuti"];
+
+/** Proyek terdekat dalam radius klaster (250 m), untuk menautkan laporan ke kasus proyek */
+async function proyekTerdekat(ctx: Ctx, titik: LngLat): Promise<{ id: string; status_kasus: StatusKasus } | null> {
+  const { data, error } = await ctx.db.from("projects").select("id, titik, status_kasus");
+  if (error) throw error;
+  let terbaik: { id: string; status_kasus: StatusKasus; jarak: number } | null = null;
+  for (const p of (data ?? []) as { id: string; titik: LngLat; status_kasus: StatusKasus }[]) {
+    const jarak = jarakTitik(titik, p.titik);
+    if (jarak <= ANOMALI.radius_m && (!terbaik || jarak < terbaik.jarak)) terbaik = { id: p.id, status_kasus: p.status_kasus, jarak };
+  }
+  return terbaik ? { id: terbaik.id, status_kasus: terbaik.status_kasus } : null;
+}
+
+export function kirimLaporan(ctx: Ctx, input: CreateReportRequest & { device_id: string; foto?: Berkas }, ip?: string | null) {
   return jalankan(async (): Promise<Hasil<CreateReportResponse>> => {
     pastikan(titikValid(input.titik), "Titik harus berada di wilayah Kota Semarang.");
     pastikan(JENIS_DUGAAN.includes(input.jenis), "Jenis dugaan tidak dikenal.");
     pastikan(typeof input.deskripsi === "string" && input.deskripsi.length <= 1000, "Deskripsi maksimal 1000 karakter.");
     pastikan(typeof input.device_id === "string" && input.device_id.length >= 16 && input.device_id.length <= 64, "Perangkat tidak dikenali.");
     if (input.foto) {
-      pastikan(jenisFotoValid(input.foto.tipe), "Foto harus JPEG, PNG, atau WebP.");
+      pastikan(jenisFotoValid(input.foto.tipe), "Foto harus JPEG (aplikasi mengubahnya otomatis sebelum unggah).");
       pastikan(input.foto.bytes.length <= BATAS_UKURAN_FOTO, "Ukuran foto maksimal 3 MB.");
     }
 
@@ -173,13 +193,15 @@ export function kirimLaporan(ctx: Ctx, input: CreateReportRequest & { device_id:
     if ((count ?? 0) >= BATAS_LAPORAN_HARIAN) {
       return gagal(429, "batas_harian", `Batas ${BATAS_LAPORAN_HARIAN} laporan per perangkat per hari sudah tercapai.`);
     }
+    const tolak = await cekBatasIP(ctx, ip, "lapor");
+    if (tolak) return tolak;
 
+    // Foto disimpan dengan nama acak dan TIDAK tampil publik sampai disetujui Dinas
     let foto_url: string | null = null;
     if (input.foto) {
       const bersih = hapusExifJpeg(input.foto.bytes);
-      const ext = input.foto.tipe.split("/")[1];
-      const path = `${now.toISOString().slice(0, 10)}/${crypto.randomUUID()}.${ext}`;
-      const { error } = await ctx.db.storage.from("bukti").upload(path, bersih, { contentType: input.foto.tipe });
+      const path = `${now.toISOString().slice(0, 10)}/${crypto.randomUUID()}.jpeg`;
+      const { error } = await ctx.db.storage.from("bukti").upload(path, bersih, { contentType: "image/jpeg" });
       if (error) throw error;
       foto_url = ctx.db.storage.from("bukti").getPublicUrl(path).data.publicUrl;
     }
@@ -187,8 +209,10 @@ export function kirimLaporan(ctx: Ctx, input: CreateReportRequest & { device_id:
     // Klaster: ≥ 2 perangkat unik dalam 250 m (termasuk laporan ini) → Sinyal Anomali
     const { data: sekitar, error: eSek } = await ctx.db.from("reports").select("titik, device_hash").gte("created_at", new Date(now.getTime() - 30 * 86400000).toISOString());
     if (eSek) throw eSek;
-    const anomali = sinyalAnomali(input.titik, [...(sekitar ?? []), { titik: input.titik, device_hash }] as { titik: LngLat; device_hash: string }[]);
+    const semua = [...(sekitar ?? []), { titik: input.titik, device_hash }] as { titik: LngLat; device_hash: string }[];
+    const anomali = sinyalAnomali(input.titik, semua);
     const status: StatusKasus = anomali ? "sinyal_anomali" : "terpantau";
+    const proyek = await proyekTerdekat(ctx, input.titik);
 
     let kode_lacak = "";
     let id = "";
@@ -196,14 +220,29 @@ export function kirimLaporan(ctx: Ctx, input: CreateReportRequest & { device_id:
       kode_lacak = buatKodeLacak();
       const { data, error } = await ctx.db
         .from("reports")
-        .insert({ kode_lacak, titik: input.titik, jenis: input.jenis, deskripsi: input.deskripsi, foto_url, status, device_hash })
+        .insert({ kode_lacak, titik: input.titik, jenis: input.jenis, deskripsi: input.deskripsi, foto_url, status, device_hash, project_id: proyek?.id ?? null })
         .select("id")
         .single();
       if (!error) id = data.id;
       else if (error.code !== "23505") throw error;
     }
     pastikan(id, "Gagal membuat kode lacak, coba lagi.");
-    await tambahEvent(ctx, { entity_type: "report", entity_id: id, from_status: null, to_status: status, payload: { jenis: input.jenis, aksi: "laporan_masuk" } });
+    try {
+      await tambahEvent(ctx, { entity_type: "report", entity_id: id, from_status: null, to_status: status, payload: { jenis: input.jenis, aksi: "laporan_masuk", project_id: proyek?.id ?? null } });
+    } catch (e) {
+      await ctx.db.from("reports").delete().eq("id", id); // laporan tanpa jejak log tidak boleh ada
+      throw e;
+    }
+
+    // Klaster di sekitar proyek menaikkan status kasus proyek (Terpantau → Sinyal Anomali)
+    if (anomali && proyek && proyek.status_kasus === "terpantau") {
+      const unik = new Set(semua.filter((l) => jarakTitik(input.titik, l.titik) <= ANOMALI.radius_m).map((l) => l.device_hash)).size;
+      await tambahEvent(
+        ctx,
+        { entity_type: "project", entity_id: proyek.id, from_status: "terpantau", to_status: "sinyal_anomali", payload: { aksi: "sinyal_anomali", laporan: unik, radius_m: ANOMALI.radius_m } },
+        { status_kasus: "sinyal_anomali" },
+      );
+    }
     return ok({ kode_lacak, status }, 201);
   });
 }
@@ -219,43 +258,140 @@ export function lacakLaporan(ctx: Ctx, kode: string) {
   });
 }
 
+/**
+ * Daftar laporan. Publik: lewat view tanpa device_hash dan tanpa foto yang belum dimoderasi.
+ * Peran Dinas: antrean verifikasi, termasuk foto yang menunggu moderasi.
+ */
+export function daftarLaporan(ctx: Ctx, peran: string | null, q: { status?: string; project_id?: string }) {
+  return jalankan(async (): Promise<Hasil<Report[]>> => {
+    const dinas = peran === "dinas";
+    let query = dinas
+      ? ctx.db.from("reports").select(`${KOLOM_REPORT}, sla_deadline, foto_disetujui`)
+      : ctx.db.from("reports_public").select(`${KOLOM_REPORT}, sla_deadline`);
+    if (q.status) query = query.eq("status", q.status);
+    if (q.project_id) query = query.eq("project_id", q.project_id);
+    const { data, error } = await query.order("created_at", { ascending: false }).limit(500);
+    if (error) throw error;
+    return ok((data ?? []) as Report[]);
+  });
+}
+
 /** Dinas mengambil laporan untuk diverifikasi: SLA 5 hari kerja mulai berjalan */
-export function mulaiVerifikasi(ctx: Ctx, id: string, peran: string | null) {
+export function mulaiVerifikasi(ctx: Ctx, id: string, peran: string | null, ip?: string | null) {
   return jalankan(async (): Promise<Hasil<Report>> => {
     if (peran !== "dinas") return gagal(403, "peran_salah", "Hanya peran Dinas yang bisa memverifikasi.");
-    const { data: r, error } = await ctx.db.from("reports").select("status").eq("id", id).maybeSingle();
+    const tolak = await cekBatasIP(ctx, ip, "dinas");
+    if (tolak) return tolak;
+    const { data: r, error } = await ctx.db.from("reports").select("status, project_id").eq("id", id).maybeSingle();
     if (error) throw error;
     if (!r) return gagal(404, "tidak_ditemukan", "Laporan tidak ditemukan.");
-    if (!["terpantau", "sinyal_anomali"].includes(r.status)) return gagal(409, "status_tidak_sesuai", "Laporan sudah dalam proses verifikasi.");
+    if (!STATUS_AWAL.includes(r.status)) return gagal(409, "status_tidak_sesuai", "Laporan sudah dalam proses verifikasi.");
     const sla = tenggatSLA(sekarang(ctx)).toISOString();
-    const { data, error: e2 } = await ctx.db.from("reports").update({ status: "verifikasi_dinas", sla_deadline: sla }).eq("id", id).select(KOLOM_REPORT).single();
+    await tambahEvent(
+      ctx,
+      { entity_type: "report", entity_id: id, from_status: r.status, to_status: "verifikasi_dinas", payload: { aksi: "mulai_verifikasi", sla_deadline: sla } },
+      { status: "verifikasi_dinas", sla_deadline: sla },
+    );
+    // Kasus proyek yang tertaut ikut masuk Verifikasi Dinas dengan SLA yang sama
+    if (r.project_id) {
+      const { data: p, error: eP } = await ctx.db.from("projects").select("status_kasus").eq("id", r.project_id).maybeSingle();
+      if (eP) throw eP;
+      if (p && STATUS_AWAL.includes(p.status_kasus)) {
+        await tambahEvent(
+          ctx,
+          { entity_type: "project", entity_id: r.project_id, from_status: p.status_kasus, to_status: "verifikasi_dinas", payload: { aksi: "mulai_verifikasi", sla_deadline: sla, report_id: id } },
+          { status_kasus: "verifikasi_dinas", sla_deadline: sla },
+        );
+      }
+    }
+    const { data, error: e2 } = await ctx.db.from("reports").select(KOLOM_REPORT).eq("id", id).single();
     if (e2) throw e2;
-    await tambahEvent(ctx, { entity_type: "report", entity_id: id, from_status: r.status, to_status: "verifikasi_dinas", payload: { aksi: "mulai_verifikasi", sla_deadline: sla } });
     return ok(data as Report);
   });
 }
 
-export function verifikasiLaporan(ctx: Ctx, id: string, peran: string | null, input: VerifyReportRequest) {
+export function verifikasiLaporan(ctx: Ctx, id: string, peran: string | null, input: VerifyReportRequest, ip?: string | null) {
   return jalankan(async (): Promise<Hasil<Report>> => {
     if (peran !== "dinas") return gagal(403, "peran_salah", "Hanya peran Dinas yang bisa memverifikasi.");
     pastikan(["klarifikasi", "selesai", "ditindaklanjuti"].includes(input.keputusan), "Keputusan tidak dikenal.");
     pastikan(typeof input.catatan === "string" && input.catatan.trim().length > 0 && input.catatan.length <= 1000, "Catatan wajib diisi (maks 1000 karakter).");
+    const tolak = await cekBatasIP(ctx, ip, "dinas");
+    if (tolak) return tolak;
     const { data: r, error } = await ctx.db.from("reports").select("status, responded_at").eq("id", id).maybeSingle();
     if (error) throw error;
     if (!r) return gagal(404, "tidak_ditemukan", "Laporan tidak ditemukan.");
-    if (["selesai", "ditindaklanjuti"].includes(r.status)) return gagal(409, "sudah_final", "Laporan sudah selesai.");
-    const patch: Record<string, unknown> = { status: input.keputusan };
+    if (STATUS_FINAL.includes(r.status)) return gagal(409, "sudah_final", "Laporan sudah selesai.");
+    const patch: PatchStatus = { status: input.keputusan };
     if (!r.responded_at) patch.responded_at = sekarang(ctx).toISOString();
-    const { data, error: e2 } = await ctx.db.from("reports").update(patch).eq("id", id).select(KOLOM_REPORT).single();
+    await tambahEvent(ctx, { entity_type: "report", entity_id: id, from_status: r.status, to_status: input.keputusan, payload: { aksi: "verifikasi_dinas", catatan: input.catatan } }, patch);
+    const { data, error: e2 } = await ctx.db.from("reports").select(KOLOM_REPORT).eq("id", id).single();
     if (e2) throw e2;
-    await tambahEvent(ctx, { entity_type: "report", entity_id: id, from_status: r.status, to_status: input.keputusan, payload: { aksi: "verifikasi_dinas", catatan: input.catatan } });
     return ok(data as Report);
+  });
+}
+
+/** Moderasi manual foto laporan: disetujui → tampil publik; ditolak → file dihapus. Tercatat di log. */
+export function moderasiFoto(ctx: Ctx, id: string, peran: string | null, input: ModerateFotoRequest, ip?: string | null) {
+  return jalankan(async (): Promise<Hasil<Report>> => {
+    if (peran !== "dinas") return gagal(403, "peran_salah", "Hanya peran Dinas yang bisa memoderasi foto.");
+    pastikan(typeof input.setujui === "boolean", "Isi setujui dengan true atau false.");
+    const tolak = await cekBatasIP(ctx, ip, "dinas");
+    if (tolak) return tolak;
+    const { data: r, error } = await ctx.db.from("reports").select("status, foto_url, foto_disetujui").eq("id", id).maybeSingle();
+    if (error) throw error;
+    if (!r) return gagal(404, "tidak_ditemukan", "Laporan tidak ditemukan.");
+    if (!r.foto_url) return gagal(409, "tanpa_foto", "Laporan ini tidak punya foto.");
+    if (r.foto_disetujui) return gagal(409, "sudah_dimoderasi", "Foto sudah disetujui.");
+    if (!input.setujui) {
+      const path = String(r.foto_url).split("/bukti/")[1];
+      if (path) await ctx.db.storage.from("bukti").remove([path]);
+    }
+    await tambahEvent(
+      ctx,
+      { entity_type: "report", entity_id: id, from_status: r.status, to_status: r.status, payload: { aksi: "moderasi_foto", disetujui: input.setujui } },
+      input.setujui ? { foto_disetujui: true } : { foto_url: null },
+    );
+    const { data, error: e2 } = await ctx.db.from("reports").select(`${KOLOM_REPORT}, foto_disetujui`).eq("id", id).single();
+    if (e2) throw e2;
+    return ok(data as Report);
+  });
+}
+
+// --- Kasus proyek ------------------------------------------------------------
+
+/** Dinas memutuskan kasus proyek: mulai verifikasi (SLA), atau tutup sebagai Selesai / Ditindaklanjuti */
+export function keputusanProyek(ctx: Ctx, id: string, peran: string | null, input: VerifyProjectRequest, ip?: string | null) {
+  return jalankan(async (): Promise<Hasil<Project>> => {
+    if (peran !== "dinas") return gagal(403, "peran_salah", "Hanya peran Dinas yang bisa memutuskan kasus.");
+    pastikan(["verifikasi_dinas", "selesai", "ditindaklanjuti"].includes(input.keputusan), "Keputusan tidak dikenal.");
+    pastikan(typeof input.catatan === "string" && input.catatan.trim().length > 0 && input.catatan.length <= 1000, "Catatan wajib diisi (maks 1000 karakter).");
+    const tolak = await cekBatasIP(ctx, ip, "dinas");
+    if (tolak) return tolak;
+    const { data: p, error } = await ctx.db.from("projects").select("status_kasus").eq("id", id).maybeSingle();
+    if (error) throw error;
+    if (!p) return gagal(404, "tidak_ditemukan", "Proyek tidak ditemukan.");
+    const dari = p.status_kasus as StatusKasus;
+    if (STATUS_FINAL.includes(dari)) return gagal(409, "sudah_final", "Kasus sudah ditutup.");
+    if (input.keputusan === "verifikasi_dinas" && dari === "verifikasi_dinas") return gagal(409, "status_tidak_sesuai", "Kasus sudah dalam verifikasi.");
+    if (input.keputusan !== "verifikasi_dinas" && STATUS_AWAL.includes(dari)) {
+      return gagal(409, "status_tidak_sesuai", "Kasus harus diverifikasi dulu sebelum ditutup.");
+    }
+    const patch: PatchStatus = { status_kasus: input.keputusan };
+    if (input.keputusan === "verifikasi_dinas") patch.sla_deadline = tenggatSLA(sekarang(ctx)).toISOString();
+    await tambahEvent(
+      ctx,
+      { entity_type: "project", entity_id: id, from_status: dari, to_status: input.keputusan, payload: { aksi: "keputusan_dinas", catatan: input.catatan, ...(patch.sla_deadline ? { sla_deadline: patch.sla_deadline } : {}) } },
+      patch,
+    );
+    const { data, error: e2 } = await ctx.db.from("projects").select(KOLOM_PROJECT).eq("id", id).single();
+    if (e2) throw e2;
+    return ok(data as Project);
   });
 }
 
 // --- Hak jawab ---------------------------------------------------------------
 
-export function kirimHakJawab(ctx: Ctx, peran: string | null, input: CreateReplyRequest & { dokumen?: Berkas }) {
+export function kirimHakJawab(ctx: Ctx, peran: string | null, input: CreateReplyRequest & { dokumen?: Berkas }, ip?: string | null) {
   return jalankan(async (): Promise<Hasil<RightOfReply>> => {
     if (peran !== "dinas" && peran !== "pengembang") return gagal(403, "peran_salah", "Hak jawab hanya untuk peran Dinas atau Pengembang.");
     pastikan(input.peran === peran, "Peran tidak cocok.");
@@ -265,9 +401,12 @@ export function kirimHakJawab(ctx: Ctx, peran: string | null, input: CreateReply
       pastikan(jenisDokumenValid(input.dokumen.tipe), "Dokumen harus PDF, JPEG, atau PNG.");
       pastikan(input.dokumen.bytes.length <= 5 * 1024 * 1024, "Ukuran dokumen maksimal 5 MB.");
     }
+    const tolak = await cekBatasIP(ctx, ip, "hak_jawab");
+    if (tolak) return tolak;
     const { data: p, error } = await ctx.db.from("projects").select("status_kasus").eq("id", input.project_id).maybeSingle();
     if (error) throw error;
     if (!p) return gagal(404, "tidak_ditemukan", "Proyek tidak ditemukan.");
+    if (STATUS_FINAL.includes(p.status_kasus)) return gagal(409, "sudah_final", "Kasus sudah ditutup.");
 
     let dokumen_url: string | null = null;
     if (input.dokumen) {
@@ -285,14 +424,16 @@ export function kirimHakJawab(ctx: Ctx, peran: string | null, input: CreateReply
     if (e2) throw e2;
 
     const ke: StatusKasus = "klarifikasi";
-    if (p.status_kasus !== ke) await ctx.db.from("projects").update({ status_kasus: ke }).eq("id", input.project_id);
-    await tambahEvent(ctx, {
-      entity_type: "project",
-      entity_id: input.project_id,
-      from_status: p.status_kasus,
-      to_status: ke,
-      payload: { aksi: "hak_jawab", peran, jenis_dokumen: input.jenis_dokumen, reply_id: data.id },
-    });
+    try {
+      await tambahEvent(
+        ctx,
+        { entity_type: "project", entity_id: input.project_id, from_status: p.status_kasus, to_status: ke, payload: { aksi: "hak_jawab", peran, jenis_dokumen: input.jenis_dokumen, reply_id: data.id } },
+        { status_kasus: ke },
+      );
+    } catch (e) {
+      await ctx.db.from("right_of_reply").delete().eq("id", data.id); // hak jawab tanpa jejak log tidak boleh ada
+      throw e;
+    }
     return ok(data as RightOfReply, 201);
   });
 }
@@ -321,15 +462,25 @@ export function statistikInstansi(ctx: Ctx) {
   return jalankan(async (): Promise<Hasil<AgencyStats[]>> => {
     const [lap, hak] = await Promise.all([
       ctx.db.from("reports").select("instansi, created_at, responded_at, sla_deadline, status"),
-      ctx.db.from("right_of_reply").select("id", { count: "exact", head: true }),
+      ctx.db.from("right_of_reply").select("id, projects(instansi)"),
     ]);
     if (lap.error) throw lap.error;
     if (hak.error) throw hak.error;
+    const now = sekarang(ctx).toISOString();
+    const hakPer = new Map<string, number>();
+    for (const h of (hak.data ?? []) as unknown as { projects: { instansi: string } | null }[]) {
+      const i = h.projects?.instansi;
+      if (i) hakPer.set(i, (hakPer.get(i) ?? 0) + 1);
+    }
     const per = new Map<string, NonNullable<typeof lap.data>>();
     for (const r of lap.data ?? []) per.set(r.instansi, [...(per.get(r.instansi) ?? []), r]);
+    for (const i of hakPer.keys()) if (!per.has(i)) per.set(i, []);
     const hasil: AgencyStats[] = [...per.entries()].map(([instansi, rs]) => {
       const dijawab = rs.filter((r) => r.responded_at);
       const tepat = dijawab.filter((r) => !r.sla_deadline || r.responded_at! <= r.sla_deadline);
+      // Lewat tenggat tanpa jawaban dihitung terlambat, bukan diabaikan
+      const terlambatBelumDijawab = rs.filter((r) => !r.responded_at && r.sla_deadline && r.sla_deadline < now).length;
+      const penyebut = dijawab.length + terlambatBelumDijawab;
       const rataJam = dijawab.length
         ? dijawab.reduce((a, r) => a + (new Date(r.responded_at!).getTime() - new Date(r.created_at).getTime()), 0) / dijawab.length / 3600000
         : 0;
@@ -340,15 +491,15 @@ export function statistikInstansi(ctx: Ctx) {
         const k = d.toISOString().slice(0, 10);
         const m = minggu.get(k) ?? { laporan: 0, selesai: 0 };
         m.laporan++;
-        if (["selesai", "ditindaklanjuti"].includes(r.status)) m.selesai++;
+        if (STATUS_FINAL.includes(r.status)) m.selesai++;
         minggu.set(k, m);
       }
       return {
         instansi,
         jumlah_laporan: rs.length,
-        persen_tepat_sla: dijawab.length ? Math.round((tepat.length / dijawab.length) * 100) : 0,
+        persen_tepat_sla: penyebut ? Math.round((tepat.length / penyebut) * 100) : 0,
         rata_waktu_tanggap_jam: Math.round(rataJam * 10) / 10,
-        jumlah_hak_jawab: hak.count ?? 0,
+        jumlah_hak_jawab: hakPer.get(instansi) ?? 0,
         tren_mingguan: [...minggu.entries()].sort().map(([minggu, v]) => ({ minggu, ...v })),
       };
     });

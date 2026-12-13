@@ -12,6 +12,9 @@ export function kirim<T>(r: Hasil<T>): Response {
 
 export const peranDemo = (req: Request) => req.headers.get("x-demo-role");
 
+/** IP klien dari header proxy Vercel, untuk rate limit tulis (disimpan sebagai hash di server). */
+export const ipKlien = (req: Request) => req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || null;
+
 export async function bacaBerkas(v: FormDataEntryValue | null): Promise<Berkas | undefined> {
   if (!(v instanceof File) || v.size === 0) return undefined;
   return { bytes: new Uint8Array(await v.arrayBuffer()), tipe: v.type, nama: v.name };

@@ -13,6 +13,7 @@ import { buatEvent } from "../packages/engine/src/audit";
 import { alasanIzinJanggal, cariZona, cekKepatuhan } from "../packages/engine/src/check";
 import { persegi } from "../packages/engine/src/fixtures";
 import { jarakKeGaris, luasM2 } from "../packages/engine/src/geo";
+import { lerengDariTile, tileIdFor } from "../packages/engine/src/slope";
 import { tenggatSLA } from "../packages/engine/src/reports";
 import type {
   CheckResult,
@@ -84,7 +85,8 @@ function pilih(nama: string, kec: string, zona: string, calon: LngLat[], jauhM =
 }
 
 const A = titikA();
-const tB: LngLat = [110.4365, -7.0825];
+// B di lereng curam nyata (grid DEMNAS ≥ 50% di sekitarnya), di dalam poligon PL-1
+const tB: LngLat = [110.40878, -7.05068];
 const tD: LngLat = [110.4225, -7.0622];
 const tC = pilih("C", "Tembalang", "R-1", [[110.46, -7.03], [110.464, -7.045], [110.47, -7.025], [110.456, -7.02]]);
 const tE = pilih("E", "Pedurungan", "R-1", [[110.47, -7.01], [110.465, -6.99], [110.46, -6.98], [110.47, -6.995]]);
@@ -111,7 +113,6 @@ interface Seed {
   tapak: Polygon | null;
   luas_lahan_m2: number | null;
   pbg: Permit | null;
-  lereng: number;
   status_kasus: StatusKasus;
   instansi: string;
   harapan: StatusKepatuhan;
@@ -120,25 +121,36 @@ interface Seed {
 const DPR = "Dinas Penataan Ruang";
 const DPU = "Dinas Pekerjaan Umum";
 const SEEDS: Seed[] = [
-  { kode: "A", nama: "Proyek A — Klaster hunian hulu Babon", kecamatan: "Tembalang", titik: A.titik, tapak: A.tapak, luas_lahan_m2: 1000, pbg: null, lereng: 12, status_kasus: "verifikasi_dinas", instansi: DPR, harapan: "indikasi_pelanggaran" },
-  { kode: "B", nama: "Proyek B — Ruko lereng timur", kecamatan: "Banyumanik", titik: tB, tapak: null, luas_lahan_m2: 400, pbg: PBG.B!, lereng: 43, status_kasus: "terpantau", instansi: DPR, harapan: "indikasi_maladministrasi" },
-  { kode: "C", nama: "Proyek C — Hunian kos 4 lantai", kecamatan: "Tembalang", titik: tC, tapak: persegi(tC, 360), luas_lahan_m2: 500, pbg: PBG.C!, lereng: 12, status_kasus: "klarifikasi", instansi: DPR, harapan: "perlu_verifikasi" },
-  { kode: "D", nama: "Proyek D — Kawasan komersial", kecamatan: "Banyumanik", titik: tD, tapak: persegi(tD, 1100), luas_lahan_m2: 2000, pbg: PBG.D!, lereng: 9, status_kasus: "terpantau", instansi: DPR, harapan: "patuh" },
-  { kode: "E", nama: "Proyek E — Normalisasi saluran dan RTH", kecamatan: "Pedurungan", titik: tE, tapak: persegi(tE, 600), luas_lahan_m2: 3000, pbg: PBG.E!, lereng: 4, status_kasus: "selesai", instansi: DPU, harapan: "patuh" },
+  { kode: "A", nama: "Proyek A — Klaster hunian hulu Babon", kecamatan: "Tembalang", titik: A.titik, tapak: A.tapak, luas_lahan_m2: 1000, pbg: null, status_kasus: "verifikasi_dinas", instansi: DPR, harapan: "indikasi_pelanggaran" },
+  { kode: "B", nama: "Proyek B — Ruko lereng timur", kecamatan: "Banyumanik", titik: tB, tapak: null, luas_lahan_m2: 400, pbg: PBG.B!, status_kasus: "terpantau", instansi: DPR, harapan: "indikasi_maladministrasi" },
+  { kode: "C", nama: "Proyek C — Hunian kos 4 lantai", kecamatan: "Tembalang", titik: tC, tapak: persegi(tC, 360), luas_lahan_m2: 500, pbg: PBG.C!, status_kasus: "klarifikasi", instansi: DPR, harapan: "perlu_verifikasi" },
+  { kode: "D", nama: "Proyek D — Kawasan komersial", kecamatan: "Banyumanik", titik: tD, tapak: persegi(tD, 1100), luas_lahan_m2: 2000, pbg: PBG.D!, status_kasus: "terpantau", instansi: DPR, harapan: "patuh" },
+  { kode: "E", nama: "Proyek E — Normalisasi saluran dan RTH", kecamatan: "Pedurungan", titik: tE, tapak: persegi(tE, 600), luas_lahan_m2: 3000, pbg: PBG.E!, status_kasus: "selesai", instansi: DPU, harapan: "patuh" },
 ];
 
 // ---------------------------------------------------------------------------
 // Hitung status dengan engine
 // ---------------------------------------------------------------------------
 
+// Lereng dibaca dari grid DEMNAS (public/data/slope), sama dengan yang dibaca frontend saat titik diklik
+const manifest = baca("slope/manifest.json") as { tile_deg: number; tiles: string[] };
+function lerengGrid(t: LngLat): number {
+  const id = tileIdFor(t, manifest.tile_deg);
+  if (!manifest.tiles.includes(id)) throw new Error(`tile lereng ${id} tidak ada`);
+  const p = lerengDariTile(baca(`slope/${id}.json`), t);
+  if (p === null) throw new Error(`lereng di ${t} nodata`);
+  return p;
+}
+
 const hasil = new Map<string, CheckResult>();
 const proyek: (Project & { instansi: string; alasan: string[] })[] = [];
 
 for (const s of SEEDS) {
+  const lereng = lerengGrid(s.titik);
   const r = cekKepatuhan(
     { titik: s.titik, ...(s.tapak ? { tapak: s.tapak } : {}), ...(s.luas_lahan_m2 ? { luas_lahan_m2: s.luas_lahan_m2 } : {}), pbg: s.pbg },
     data,
-    { persen: s.lereng, sumber: "simulasi", indikasi_kasar: false },
+    { persen: lereng, sumber: "demnas", indikasi_kasar: false },
   );
   if (r.status !== s.harapan) throw new Error(`Proyek ${s.kode}: status ${r.status}, harapan ${s.harapan}`);
   hasil.set(s.kode, r);
@@ -154,7 +166,7 @@ for (const s of SEEDS) {
     status_kasus: s.status_kasus,
     flags: r.flags,
     skor: r.skor.total,
-    lereng_persen: s.lereng,
+    lereng_persen: lereng,
     sla_deadline: null,
     instansi: s.instansi,
     alasan: alasanIzinJanggal(r),

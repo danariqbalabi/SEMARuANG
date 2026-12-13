@@ -1,6 +1,6 @@
 import type { CreateReplyRequest } from "@semaruang/engine";
 import { ctxDefault, kirimHakJawab } from "@semaruang/server";
-import { bacaBerkas, kirim, peranDemo, teks } from "@/lib/api";
+import { bacaBerkas, ipKlien, kirim, peranDemo, teks } from "@/lib/api";
 
 export const dynamic = "force-dynamic";
 
@@ -19,6 +19,6 @@ export async function POST(req: Request) {
       jenis_dokumen: teks(f, "jenis_dokumen") as CreateReplyRequest["jenis_dokumen"],
       ringkasan: teks(f, "ringkasan"),
       dokumen: await bacaBerkas(f.get("dokumen")),
-    }),
+    }, ipKlien(req)),
   );
 }
