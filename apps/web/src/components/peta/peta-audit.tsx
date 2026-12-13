@@ -8,6 +8,7 @@ import {
   type Polygon,
   type Project,
   type ProjectDetail,
+  type Report,
   type SlopeResult,
 } from "@semaruang/engine";
 import dynamic from "next/dynamic";
@@ -20,7 +21,7 @@ import { Ikon } from "../ikon";
 import { usePeran } from "../peran";
 import { cariPhoton, type HasilTempat } from "./cari-tempat";
 import { PanelAwal, PanelProyek, PanelTitik, type KeadaanGambar } from "./panel-peta";
-import { WARNA_ZONA, type AksiPeta, type Basemap, type Lapisan } from "./peta-tipe";
+import { WARNA_LAPORAN, WARNA_ZONA, type AksiPeta, type Basemap, type Lapisan } from "./peta-tipe";
 
 const PetaLeaflet = dynamic(() => import("./peta-leaflet"), {
   ssr: false,
@@ -49,6 +50,11 @@ export function PetaAudit() {
   const { peran } = usePeran();
 
   const daftar = usePermintaan<Project[]>("/api/projects");
+  const laporanPublik = usePermintaan<Report[]>("/api/reports");
+  const titikLaporan = useMemo(
+    () => (laporanPublik.data ?? []).map((r) => ({ id: r.id, titik: r.titik, status: r.status, jenis: r.jenis })),
+    [laporanPublik.data],
+  );
   const [data, setData] = useState<EngineData | null>(null);
   const [galatData, setGalatData] = useState<string | null>(null);
   const [kec, setKec] = useState<KecamatanCollection | null>(null);
@@ -62,7 +68,7 @@ export function PetaAudit() {
       .catch(() => {});
   }, []);
 
-  const [lapisan, setLapisan] = useState<Lapisan>({ zona: true, sempadan: true, proyek: true, kecamatan: true });
+  const [lapisan, setLapisan] = useState<Lapisan>({ zona: true, sempadan: true, proyek: true, laporan: true, kecamatan: true });
   const [basemap, setBasemap] = useState<Basemap>("jalan");
   const [bukaLapisan, setBukaLapisan] = useState(false);
   const [bukaLegenda, setBukaLegenda] = useState(false);
@@ -254,6 +260,7 @@ export function PetaAudit() {
           sungai={data?.sungai ?? null}
           kecamatan={kec}
           proyek={daftar.data ?? []}
+          laporan={titikLaporan}
           proyekPilih={idProyek}
           titik={titikPilih}
           tapak={tapakTampil}
@@ -302,6 +309,7 @@ export function PetaAudit() {
                   ["zona", "Zona RDTR"],
                   ["sempadan", "Koridor sempadan"],
                   ["proyek", "Pin proyek"],
+                  ["laporan", "Laporan warga"],
                   ["kecamatan", "Batas kecamatan"],
                 ] as const
               ).map(([k, label]) => (
@@ -429,6 +437,10 @@ function Legenda() {
         <p className="flex items-center gap-2 text-label-s text-ink-2">
           <span className="h-0 w-5 border-t border-dashed border-[#6ccbcf] light:border-[#17767c]" />
           Pita peringatan 1,5×
+        </p>
+        <p className="flex items-center gap-2 text-label-s text-ink-2">
+          <span className="size-3 rounded-full border border-[#0d181b]" style={{ background: WARNA_LAPORAN }} />
+          Laporan warga (radius klaster 250 m)
         </p>
       </div>
       <div className="flex flex-col gap-1.5">

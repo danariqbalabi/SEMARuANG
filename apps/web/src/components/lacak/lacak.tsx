@@ -1,17 +1,18 @@
 "use client";
 
 import { SLA_HARI_KERJA } from "@semaruang/engine";
-import type { Report } from "@semaruang/engine/types";
+import type { ProjectDetail, Report } from "@semaruang/engine/types";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useState, useSyncExternalStore } from "react";
-import { koordinat, waktu } from "@/lib/format";
+import { koordinat, tanggal, waktu } from "@/lib/format";
 import { usePermintaan } from "@/lib/klien";
 import { kodeSaya } from "@/lib/perangkat";
 import { AlurKasus, ChipKasus, HitungMundurSLA, RiwayatStatus } from "../app/kasus";
 import { KotakGalat, Memuat } from "../app/keadaan";
 import { Ikon } from "../ikon";
 import { JENIS } from "../lapor/form-lapor";
+import { NAMA_DOKUMEN } from "../peta/panel-peta";
 import { PilButton } from "../ui/liquid-glass-button";
 
 // Lacak laporan dengan kode (M5). Kode yang pernah dikirim dari perangkat ini disimpan lokal.
@@ -187,9 +188,56 @@ export function DetailLacak({ kode }: { kode: string }) {
                 {r.project_id ? "Lihat proyek terkait" : "Lihat di peta"}
               </Link>
             </div>
+            {r.project_id && <KasusTerkait id={r.project_id} />}
           </aside>
         </div>
       )}
     </div>
+  );
+}
+
+/** Kasus proyek yang tertaut ke laporan: status kasus + hak jawab Dinas/Pengembang (alur M5 lengkap) */
+function KasusTerkait({ id }: { id: string }) {
+  const q = usePermintaan<ProjectDetail>(`/api/projects/${encodeURIComponent(id)}`);
+  const d = q.data;
+  if (!d) return null;
+  return (
+    <section aria-labelledby="judul-kasus-terkait" className="kaca flex flex-col gap-4 rounded-[20px] p-5">
+      <div className="flex flex-col gap-2">
+        <h2 id="judul-kasus-terkait" className="text-label-m text-ink">
+          Kasus proyek terkait
+        </h2>
+        <p className="text-body-s text-ink-2">{d.nama_fiktif}</p>
+        <div className="flex flex-wrap items-center gap-2">
+          <ChipKasus status={d.status_kasus} />
+          {d.status_kasus === "verifikasi_dinas" && d.sla_deadline && <HitungMundurSLA tenggat={d.sla_deadline} />}
+        </div>
+      </div>
+      <div className="flex flex-col gap-2.5">
+        <p className="text-label-s text-ink-3">Hak jawab</p>
+        {d.hak_jawab.length === 0 ? (
+          <p className="text-body-s text-ink-2">Belum ada hak jawab dari Dinas atau Pengembang.</p>
+        ) : (
+          <ul className="flex flex-col gap-2.5">
+            {d.hak_jawab.map((h) => (
+              <li key={h.id} className="flex flex-col gap-1 rounded-[14px] border border-line p-3">
+                <p className="flex flex-wrap items-center justify-between gap-2 text-label-s text-ink-3">
+                  <span className="text-label-m text-ink">{NAMA_DOKUMEN[h.jenis_dokumen] ?? h.jenis_dokumen}</span>
+                  <span className="capitalize">
+                    {h.peran} · {tanggal(h.created_at)}
+                  </span>
+                </p>
+                <p className="text-body-s text-ink-2">{h.ringkasan}</p>
+                {h.dokumen_url && (
+                  <a href={h.dokumen_url} target="_blank" rel="noreferrer" className="inline-flex w-fit items-center gap-1 text-label-s text-accent-ink hover:underline">
+                    Lihat dokumen <Ikon nama="external" ukuran={12} />
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
   );
 }

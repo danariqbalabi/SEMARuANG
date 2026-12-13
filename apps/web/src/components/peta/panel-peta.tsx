@@ -228,7 +228,7 @@ export function PanelTitik({
 
 /* ------------------------------------------------------------------ */
 
-const NAMA_DOKUMEN: Record<string, string> = {
+export const NAMA_DOKUMEN: Record<string, string> = {
   pbg_sah: "PBG sah",
   kajian_drainase: "Kajian drainase",
   surat_teguran: "Surat teguran",

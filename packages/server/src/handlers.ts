@@ -442,7 +442,9 @@ export function kirimHakJawab(ctx: Ctx, peran: string | null, input: CreateReply
 
 export function logAudit(ctx: Ctx, q: { from_seq?: number }) {
   return jalankan(async (): Promise<Hasil<AuditLogResponse>> => {
-    const { data, error } = await ctx.db.from("status_events").select("*").gte("seq", q.from_seq ?? 1).order("seq").limit(5000);
+    const dari = q.from_seq ?? 1;
+    pastikan(Number.isInteger(dari) && dari >= 1, "from_seq harus bilangan bulat ≥ 1.");
+    const { data, error } = await ctx.db.from("status_events").select("*").gte("seq", dari).order("seq").limit(5000);
     if (error) throw error;
     return ok({ events: data ?? [] });
   });

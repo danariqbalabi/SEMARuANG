@@ -49,7 +49,7 @@ export function PetaPilih({
       <div className={cn("relative isolate overflow-hidden rounded-[20px] border border-line", tinggi)}>
         <PetaLeaflet
           basemap={basemap}
-          lapisan={{ zona: true, sempadan: true, proyek: false, kecamatan: true }}
+          lapisan={{ zona: true, sempadan: true, proyek: false, laporan: false, kecamatan: true }}
           zona={data?.zona ?? null}
           sungai={data?.sungai ?? null}
           kecamatan={null}

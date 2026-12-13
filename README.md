@@ -4,9 +4,20 @@
 
 Techcomfest 2027, Web Application Competition. **Subtema 1: Smart Governance & Public Service.** Target SDG 16.5 (mengurangi korupsi dan suap), 16.6 (lembaga efektif, akuntabel, transparan), dan 16.7 (keputusan inklusif dan partisipatif).
 
+**Aplikasi:** <https://semaruang.vercel.app> · **Video demo:** _(tautan Google Drive menyusul)_ · **Kode:** repo ini
+
 > **Dataset simulasi.** Nama dan lokasi proyek adalah rekaan, dan koordinatnya digeser. Status di aplikasi adalah *indikasi yang perlu diverifikasi instansi*, bukan putusan hukum.
 
 ---
+
+## Coba dalam 3 menit (untuk juri)
+
+1. **Peta audit** (`/peta`): klik **Coba kasus sampel**, lalu buka tiap baris hasil untuk melihat "Cara menghitung" dan pasal rujukannya. Klik titik mana pun di Semarang untuk cek bebas, atau gambar tapak bangunan di citra satelit.
+2. **Pra-cek PBG** (`/pra-cek`): pilih lokasi, isi rencana bangunan, lalu cetak ringkasan berisi checklist, tahapan, dan retribusi resmi beserta dasar hukumnya.
+3. **Izin janggal** (`/izin-janggal`): PBG aktif yang bertentangan dengan aturan keras, bisa difilter dan diekspor CSV.
+4. **Simulator banjir** (`/simulator`): geser KDB dan lihat rasio debit terhadap kapasitas saluran; nyalakan mode kumulatif.
+5. **Lapor → Dinas → hak jawab**: kirim laporan di `/lapor`, simpan kode lacaknya. Di `/portal`, ganti peran ke **Dinas** lewat role switcher (tanpa login), ambil laporan, moderasi foto, putuskan kasus. Ganti ke **Pengembang** untuk mengunggah hak jawab. Pantau semuanya di `/lacak/<kode>`.
+6. **Integritas** (`/integritas`): klik **Verifikasi integritas** (hijau), lalu **Coba palsukan satu entri** untuk melihat entri itu merah dan rantainya putus. Simulasi ini hanya mengubah salinan di browser.
 
 ## Masalah
 
@@ -106,6 +117,8 @@ Rincian lengkap per nilai ada di [docs/SUMBER-ATURAN.md](docs/SUMBER-ATURAN.md).
 ## Verifikasi log audit
 
 Setiap perubahan status dirantai hash: SHA-256 atas JSON kanonik RFC 8785. Kepala rantai ditandatangani Ed25519 sebagai checkpoint, lalu di-commit ke folder `audit-anchors/` di repo ini, sehingga riwayat git menjadi saksi di luar database. Admin database tidak bisa menulis ulang riwayat tanpa ketahuan, karena hash di commit GitHub tidak akan cocok lagi.
+
+Halaman `/integritas` menghitung ulang semua hash di browser dan memeriksa tanda tangan dengan kunci publik di bawah, yang ditanam di kode (`PUBKEY_CHECKPOINT` di `packages/engine/src/audit.ts`). Kunci kiriman server hanya dibandingkan, tidak dipercaya, jadi server yang dibobol tidak bisa menukar kunci diam-diam. Tombol **Coba palsukan satu entri** mengubah satu entri di salinan lokal untuk menunjukkan deteksinya.
 
 Kunci publik penanda tangan checkpoint (Ed25519, hex):
 

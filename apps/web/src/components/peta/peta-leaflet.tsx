@@ -5,12 +5,12 @@ import "./peta.css";
 
 import L from "leaflet";
 import { useEffect, useMemo } from "react";
-import { GeoJSON, MapContainer, Marker, Polygon, Polyline, TileLayer, useMap, useMapEvents } from "react-leaflet";
+import { Circle, CircleMarker, GeoJSON, MapContainer, Marker, Polygon, Polyline, TileLayer, Tooltip, useMap, useMapEvents } from "react-leaflet";
 import buffer from "@turf/buffer";
 import { hitungGS, type LngLat, type Polygon as Poly, type Project, type RiverCollection, type ZoneCollection } from "@semaruang/engine";
 import type { KecamatanCollection } from "@/lib/data-peta";
 import { htmlPin } from "./pin";
-import { WARNA_ZONA, type AksiPeta, type Basemap, type Lapisan } from "./peta-tipe";
+import { WARNA_LAPORAN, WARNA_ZONA, type AksiPeta, type Basemap, type Lapisan, type TitikLaporan } from "./peta-tipe";
 
 // Peta Leaflet. Komponen ini hanya menggambar; semua keputusan (status, skor) dari engine di induk.
 
@@ -23,6 +23,7 @@ type Props = {
   sungai: RiverCollection | null;
   kecamatan: KecamatanCollection | null;
   proyek: Project[];
+  laporan?: TitikLaporan[];
   proyekPilih: string | null;
   titik: LngLat | null;
   tapak: Poly | null;
@@ -68,7 +69,7 @@ function Pengendali({
 }
 
 export default function PetaLeaflet(props: Props) {
-  const { basemap, lapisan, zona, sungai, kecamatan, proyek, proyekPilih, titik, tapak, simpulGambar, aksi, onKlik, onPilihProyek, zoomRef } = props;
+  const { basemap, lapisan, zona, sungai, kecamatan, proyek, laporan = [], proyekPilih, titik, tapak, simpulGambar, aksi, onKlik, onPilihProyek, zoomRef } = props;
 
   // koridor sempadan = buffer garis tengah sebesar offset + GS (d_eff < GS ⇔ d_garis < offset + GS);
   // garis putus-putus = batas pita peringatan 1,5·GS
@@ -187,6 +188,31 @@ export default function PetaLeaflet(props: Props) {
           ))}
         </>
       )}
+
+      {lapisan.laporan &&
+        laporan.map((r) => (
+          <Circle
+            key={`r-${r.id}`}
+            center={ll(r.titik)}
+            radius={250}
+            interactive={false}
+            pathOptions={{ stroke: false, fillColor: WARNA_LAPORAN, fillOpacity: 0.07 }}
+          />
+        ))}
+      {lapisan.laporan &&
+        laporan.map((r) => (
+          <CircleMarker
+            key={`t-${r.id}`}
+            center={ll(r.titik)}
+            radius={5}
+            bubblingMouseEvents={false}
+            pathOptions={{ color: "#0d181b", weight: 1.5, fillColor: WARNA_LAPORAN, fillOpacity: 0.95 }}
+          >
+            <Tooltip direction="top" offset={[0, -6]}>
+              Laporan warga · {r.jenis.replace(/_/g, " ")} · {r.status.replace(/_/g, " ")}
+            </Tooltip>
+          </CircleMarker>
+        ))}
 
       {lapisan.proyek &&
         proyek.map((p) => {
