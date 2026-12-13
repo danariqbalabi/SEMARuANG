@@ -18,7 +18,7 @@ function anim(nama: string, durasi: number, tunda: number) {
   return { animation: `${nama} ${durasi}ms var(--ease-out) ${tunda}ms both` };
 }
 
-export function Denah() {
+export function Denah({ kelasKartu }: { kelasKartu?: string } = {}) {
   return (
     <figure className="relative">
       <div className="relative overflow-hidden rounded-[28px] bg-[var(--color-map-land)] ring-1 ring-[var(--kaca-garis)]">
@@ -116,7 +116,9 @@ export function Denah() {
 
       {/* kartu hasil kaca */}
       <figcaption
-        className="kaca relative z-10 mx-3 -mt-10 flex flex-col gap-3 rounded-[20px] p-5 sm:mx-auto sm:max-w-[340px] xl:absolute xl:-bottom-28 xl:-left-12 xl:mx-0 xl:mt-0 xl:w-[330px]"
+        className={`kaca z-10 flex flex-col gap-3 rounded-[20px] p-5 ${
+          kelasKartu ?? "relative mx-3 -mt-10 sm:mx-auto sm:max-w-[340px] xl:absolute xl:-bottom-28 xl:-left-12 xl:mx-0 xl:mt-0 xl:w-[330px]"
+        }`}
         style={anim("naik", 600, 900)}
       >
         <div className="flex items-start justify-between gap-3">
