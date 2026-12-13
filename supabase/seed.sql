@@ -1,7 +1,8 @@
 -- SEED DEMO SEMARuANG. Dibuat otomatis oleh scripts/build-seed.ts, jangan edit tangan.
 -- Semua nama dan lokasi proyek REKAAN (dataset simulasi). Jalankan SETELAH migrasi skema awal.
--- Menghapus isi tabel di bawah sebelum mengisi ulang: hanya untuk lingkungan demo.
-truncate status_events, checkpoints, right_of_reply, reports, projects, pbg_registry, river_segments, zoning_rules cascade;
+-- Hanya untuk tabel KOSONG (tidak ada perintah hapus). Mengulang tanpa mengosongkan tabel akan gagal karena duplikat.
+-- Untuk mengosongkan ulang di database demo, jalankan manual (hapus tanda -- di depan baris ini):
+-- truncate status_events, checkpoints, right_of_reply, reports, projects, pbg_registry, river_segments, zoning_rules cascade;
 
 insert into zoning_rules (kode_zona, nama, kategori, kdb_maks, dasar_hukum, nilai_contoh) values
   ('PL-1', 'Kawasan lindung (simulasi)', 'lindung', 0, '{"rujukan":"RDTR Kota Semarang (poligon zona disederhanakan untuk simulasi)","status_verifikasi":"cek"}'::jsonb, true),
