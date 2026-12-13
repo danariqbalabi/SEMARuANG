@@ -59,7 +59,7 @@ const BATASAN = [
 export function KakiAplikasi() {
   return (
     <footer className="border-t border-line print:hidden">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-4 pt-8 pb-32 sm:px-6 xl:pb-10">
+      <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-4 pt-8 pb-32 sm:px-6">
         <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
           {BATASAN.map((b) => (
             <li key={b} className="flex gap-2 text-body-s text-ink-3">

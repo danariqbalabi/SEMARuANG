@@ -1,5 +1,6 @@
 import { LatarAplikasi } from "@/components/latar";
-import { KepalaAplikasi, TabBarMobile } from "@/components/navigasi";
+import { Dock } from "@/components/dock";
+import { KepalaAplikasi } from "@/components/navigasi";
 
 // Shell layar kerja (peta, pra-cek, simulator, izin janggal, lapor, integritas, data, portal).
 // Selalu gelap dengan aksen aurora, senada landing.
@@ -15,7 +16,7 @@ export default function ShellAplikasi({ children }: { children: React.ReactNode 
       </a>
       <KepalaAplikasi />
       {children}
-      <TabBarMobile />
+      <Dock />
     </div>
   );
 }

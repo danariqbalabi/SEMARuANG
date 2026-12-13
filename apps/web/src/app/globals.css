@@ -499,3 +499,33 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Dock navigasi bawah: kaca gelap lebih pekat + garis kilau tipis di tepi atas */
+.dock {
+  background: color-mix(in oklab, var(--color-bg-surface) 88%, transparent);
+  border: 1px solid var(--kaca-garis);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.09),
+    0 24px 60px -20px rgb(0 0 0 / 0.75),
+    0 2px 8px -2px rgb(0 0 0 / 0.35);
+}
+
+/* Palet ⌘K memakai <dialog> native (top layer, Esc, fokus terkunci) */
+.palet::backdrop {
+  background: rgb(5 10 12 / 0.55);
+  backdrop-filter: blur(6px);
+}
+.palet[open] {
+  animation: palet-masuk 220ms var(--ease-out);
+}
+@keyframes palet-masuk {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .palet[open] {
+    animation: none;
+  }
+}

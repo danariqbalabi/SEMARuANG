@@ -140,6 +140,31 @@ export function PetaAudit() {
   }, [data, titikPilih, lereng, tapak, luasAngka]);
 
   const idProyek = pilih?.jenis === "proyek" ? pilih.id : null;
+
+  // URL diganti dari luar saat sudah di /peta (mis. palet ⌘K): ikuti. Perubahan URL dari
+  // klik di peta sendiri sudah sama dengan pilihan sekarang, jadi tidak memicu apa-apa.
+  const paramKini = `${sp.get("proyek") ?? ""}|${sp.get("titik") ?? ""}`;
+  const [paramLalu, setParamLalu] = useState(paramKini);
+  if (paramKini !== paramLalu) {
+    setParamLalu(paramKini);
+    const id = idProyekDariParam(sp.get("proyek"));
+    const t = titikDariParam(sp.get("titik"));
+    const samaTitik = (a: LngLat, b: LngLat) => a[0].toFixed(6) === b[0].toFixed(6) && a[1].toFixed(6) === b[1].toFixed(6);
+    if (id && id !== idProyek) {
+      setPilih({ jenis: "proyek", id });
+      setSimpul(null);
+      setRingkas(false);
+      const p = daftar.data?.find((x) => x.id === id);
+      if (p) setAksi({ ke: p.titik, zoom: 17, id: (aksi?.id ?? 0) + 1 });
+    } else if (t && !(titikPilih && samaTitik(t, titikPilih))) {
+      setPilih({ jenis: "titik", titik: t });
+      setTapak(null);
+      setLuasLahan("");
+      setSimpul(null);
+      setRingkas(false);
+      setAksi({ ke: t, zoom: 17, id: (aksi?.id ?? 0) + 1 });
+    }
+  }
   const detail = usePermintaan<ProjectDetail>(idProyek ? `/api/projects/${idProyek}` : null);
   const proyek = daftar.data?.find((p) => p.id === idProyek);
   const hasilProyek: CheckResult | null = useMemo(() => {
@@ -333,7 +358,7 @@ export function PetaAudit() {
         aria-label="Hasil audit"
         className={cn(
           "kaca-peta absolute z-[600] flex flex-col overflow-hidden rounded-[24px]",
-          "inset-x-2 bottom-[88px] xl:inset-x-auto xl:top-[120px] xl:bottom-4 xl:left-4 xl:w-[412px]",
+          "inset-x-2 bottom-[88px] xl:inset-x-auto xl:top-[120px] xl:bottom-[104px] xl:left-4 xl:w-[412px] 2xl:bottom-4",
           ringkas ? "max-h-[64px]" : "max-h-[52dvh] xl:max-h-none",
         )}
       >
