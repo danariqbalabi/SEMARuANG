@@ -36,8 +36,8 @@ Dampaknya nyata. Banjir berulang di Meteseh, Tembalang terjadi pada 6 Januari 20
 | M2 Mesin cek kepatuhan | Empat pemeriksaan (zona, sempadan per ruas, lereng, KDB), skor risiko 0–100, status tegas, pasal per pemeriksaan |
 | M3 Pra-cek PBG | Kelayakan awal, potensi penolakan beserta cara memperbaiki, checklist dokumen, tahapan, estimasi retribusi dengan rumus terbuka |
 | M4 Izin janggal | Label *Indikasi Maladministrasi Perizinan* dan *Ketidaksesuaian Izin vs Lapangan* |
-| M5 Lapor dan hak jawab | Lapor 3 langkah tanpa login dengan kode lacak; klaster 250 m; SLA verifikasi 5 hari kerja; hak jawab Dinas/Pengembang |
-| M6 Log audit dan open data | Hash chain SHA-256 + checkpoint Ed25519 + anchor commit GitHub; verifikasi di browser; ekspor CSV |
+| M5 Lapor dan hak jawab | Lapor 3 langkah tanpa login dengan kode lacak; laporan tertaut ke proyek terdekat; klaster 250 m menaikkan status kasus; SLA verifikasi 5 hari kerja; foto tampil setelah moderasi Dinas; hak jawab Dinas/Pengembang |
+| M6 Log audit dan open data | Hash chain SHA-256 + checkpoint Ed25519 + anchor commit GitHub; status dan log ditulis dalam satu transaksi; verifikasi di browser; ekspor CSV |
 | M7 Simulator hidrologi | Kirpich, Mononobe, metode rasional, Manning, mode kumulatif per daerah tangkapan; berlabel *simulasi edukatif* |
 | M8 Statistik instansi | Laporan, ketepatan SLA, waktu tanggap, hak jawab per instansi |
 
@@ -100,7 +100,8 @@ Rincian lengkap per nilai ada di [docs/SUMBER-ATURAN.md](docs/SUMBER-ATURAN.md).
 - **Status adalah indikasi**, berbasis data simulasi, bukan putusan hukum. Keputusan tetap di instansi berwenang.
 - **Simulator hidrologi bersifat edukatif** dan hanya berlaku untuk daerah tangkapan kecil.
 - **Log audit hanya terlindungi sampai checkpoint terakhir.** Entri sesudahnya belum di-anchor. Jendela risikonya sama dengan interval checkpoint (24 jam lewat cron, atau lebih cepat bila dipicu manual).
-- **Zona RDTR di demo digambar tangan** (poligon SIMULASI dan buffer 150 m sungai). Batas KDB-nya nilai contoh.
+- **Zona RDTR di demo digambar tangan** (poligon SIMULASI dan buffer 150 m sungai). Batas KDB-nya nilai contoh. Lereng proyek seed dibaca dari grid DEMNAS asli.
+- **Peran demo tanpa login** bisa dipakai siapa saja, jadi endpoint tulis dibatasi per IP.
 
 ## Verifikasi log audit
 
@@ -124,7 +125,7 @@ cp .env.example .env        # isi nilainya, panduan ada di dalam file
 npm run keygen              # buat ED25519_PRIVATE_KEY, salin ke .env
 ```
 
-Siapkan database: jalankan `supabase/migrations/*.sql`, lalu `supabase/seed.sql`, lewat SQL Editor Supabase atau `supabase db push`.
+Siapkan database: jalankan semua `supabase/migrations/*.sql` berurutan, lalu `supabase/seed.sql`, lewat SQL Editor Supabase atau `supabase db push`.
 
 ```bash
 npm run dev -w @semaruang/web   # http://localhost:3000
@@ -141,7 +142,7 @@ Perintah lain:
 | `python -I scripts/hitung-r24.py` | Hitung ulang R24 rencana |
 | `npx tsx scripts/smoke-test.mts [--tulis]` | Uji handler API terhadap Supabase sungguhan |
 
-Deploy: Vercel dengan root directory `apps/web`. Isi variabel yang sama seperti `.env`. Cron checkpoint harian sudah diatur di `vercel.json`.
+Deploy: Vercel dengan root directory `apps/web`. Isi variabel yang sama seperti `.env`. Checkpoint harian dipicu Vercel Cron (`apps/web/vercel.json`, 07.00 WIB).
 
 ## Pengungkapan penggunaan AI
 

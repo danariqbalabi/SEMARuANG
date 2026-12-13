@@ -5,7 +5,8 @@ import { describe, expect, it } from "vitest";
 import { alasanIzinJanggal, cekKepatuhan } from "./check";
 import { verifikasiRantai } from "./audit";
 import { sinyalAnomali } from "./reports";
-import type { EngineData, Permit, Project, StatusEvent } from "../types";
+import { lerengDariTile, tileIdFor } from "./slope";
+import type { EngineData, Permit, Project, SlopeTile, StatusEvent } from "../types";
 
 const baca = <T>(f: string): T => JSON.parse(readFileSync(fileURLToPath(new URL(`../../../public/data/${f}`, import.meta.url)), "utf8"));
 
@@ -19,12 +20,19 @@ const hitung = (id: string) => {
   const r = cekKepatuhan(
     { titik: p.titik, ...(p.tapak ? { tapak: p.tapak } : {}), ...(p.luas_lahan_m2 ? { luas_lahan_m2: p.luas_lahan_m2 } : {}), pbg: pbg.find((x) => x.id === p.pbg_id) ?? null },
     data,
-    { persen: p.lereng_persen!, sumber: "simulasi", indikasi_kasar: false },
+    { persen: p.lereng_persen!, sumber: "demnas", indikasi_kasar: false },
   );
   return { p, r };
 };
 
 describe("seed A–E sesuai tabel PRD", () => {
+  it("lereng seed sama dengan grid DEMNAS yang dibaca frontend", () => {
+    for (const p of proyek) {
+      const tile = baca<SlopeTile>(`slope/${tileIdFor(p.titik, 0.05)}.json`);
+      expect(lerengDariTile(tile, p.titik), p.id).toBe(p.lereng_persen);
+    }
+  });
+
   it("status tersimpan sama dengan hasil hitung ulang engine", () => {
     for (const p of proyek) {
       const { r } = hitung(p.id);
@@ -47,12 +55,13 @@ describe("seed A–E sesuai tabel PRD", () => {
     expect(p.kecamatan).toBe("Tembalang");
   });
 
-  it("B: PBG aktif, zona lindung, lereng 43% → Indikasi Maladministrasi + alasan 'perlu diverifikasi'", () => {
-    const { r } = hitung("proyek-b");
+  it("B: PBG aktif, zona lindung, lereng ≥ 40% (DEMNAS) → Indikasi Maladministrasi + alasan 'perlu diverifikasi'", () => {
+    const { r, p } = hitung("proyek-b");
+    expect(p.lereng_persen!).toBeGreaterThanOrEqual(40);
     expect(r.status).toBe("indikasi_maladministrasi");
     const alasan = alasanIzinJanggal(r);
     expect(alasan.some((a) => a.includes("zona lindung"))).toBe(true);
-    expect(alasan.some((a) => a.includes("43%"))).toBe(true);
+    expect(alasan.some((a) => a.includes(`${p.lereng_persen}%`.replace(".", ",")) || a.includes(`${p.lereng_persen}%`))).toBe(true);
     expect(alasan.every((a) => a.includes("perlu diverifikasi instansi"))).toBe(true);
   });
 
@@ -64,7 +73,7 @@ describe("seed A–E sesuai tabel PRD", () => {
     expect(r.status).toBe("perlu_verifikasi");
   });
 
-  it("D: KDB 55% (batas 60%), lereng 9% → Patuh tanpa flag", () => {
+  it("D: KDB 55% (batas 60%), lereng landai → Patuh tanpa flag", () => {
     const { r } = hitung("proyek-d");
     expect(r.pemeriksaan.find((x) => x.jenis === "kdb")!.batas).toBe(60);
     expect(r.status).toBe("patuh");

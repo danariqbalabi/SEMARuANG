@@ -225,11 +225,11 @@
     "payload": {
       "aksi": "audit_otomatis",
       "status_kepatuhan": "indikasi_pelanggaran",
-      "skor": 65.2
+      "skor": 67.5
     },
     "seq": 16,
     "prev_hash": "5f94d6e5bcc650d8e54fa97c1b1becb1222a9ee8cc4a9b16bdf8f6ccb60f7690",
-    "hash": "cb403e4b47509fd7ba1c76d6de943afa8e973d00054d196d8473eef15de2175f"
+    "hash": "da48d16e66702cb77a949bab5a7ce58f51ce480341aa1eb18ca4a381ad812ed1"
   },
   {
     "ts": "2026-12-01T01:00:00.000Z",
@@ -243,8 +243,8 @@
       "skor": 55
     },
     "seq": 17,
-    "prev_hash": "cb403e4b47509fd7ba1c76d6de943afa8e973d00054d196d8473eef15de2175f",
-    "hash": "b7163718ce783469de2fe47cff38ef6595fa06ae5d1d641d791280be0b3bb5e0"
+    "prev_hash": "da48d16e66702cb77a949bab5a7ce58f51ce480341aa1eb18ca4a381ad812ed1",
+    "hash": "ae1628b8cb39394e4b80d2b1a75e0a1f32e427a51e0cc1da823959a7f5f1fb4e"
   },
   {
     "ts": "2026-12-01T01:00:00.000Z",
@@ -258,8 +258,8 @@
       "skor": 0
     },
     "seq": 18,
-    "prev_hash": "b7163718ce783469de2fe47cff38ef6595fa06ae5d1d641d791280be0b3bb5e0",
-    "hash": "176cfa2e628aea5ef206ff6f7bf8a1eb4310fee0c1aa395d2518a21115e49062"
+    "prev_hash": "ae1628b8cb39394e4b80d2b1a75e0a1f32e427a51e0cc1da823959a7f5f1fb4e",
+    "hash": "21233898834a8ed065f2eada8c6c79600da41e7d44068bac75a0d0fdcb5e042a"
   },
   {
     "ts": "2026-12-02T03:10:00.000Z",
@@ -272,8 +272,8 @@
       "jenis": "bangunan_dekat_sungai"
     },
     "seq": 19,
-    "prev_hash": "176cfa2e628aea5ef206ff6f7bf8a1eb4310fee0c1aa395d2518a21115e49062",
-    "hash": "1b7efa5a367e205d08646afdcf3f8a051469263202e42f6c17b7e4e8dc9e97cb"
+    "prev_hash": "21233898834a8ed065f2eada8c6c79600da41e7d44068bac75a0d0fdcb5e042a",
+    "hash": "c0c81ceb6569eef63893721e25a612e1c8a17cbc53b8fc7f7b2e6db7451e5607"
   },
   {
     "ts": "2026-12-03T08:40:00.000Z",
@@ -286,8 +286,8 @@
       "jenis": "bangunan_dekat_sungai"
     },
     "seq": 20,
-    "prev_hash": "1b7efa5a367e205d08646afdcf3f8a051469263202e42f6c17b7e4e8dc9e97cb",
-    "hash": "5a6742fe0c60982e8f958ade7d4c5defa7471187b46f04a0aa2a4a27ed8badd2"
+    "prev_hash": "c0c81ceb6569eef63893721e25a612e1c8a17cbc53b8fc7f7b2e6db7451e5607",
+    "hash": "d50669a44838e34c8996611278447d4ffcfa4693a58c3b0ba0d970b93a1452a3"
   },
   {
     "ts": "2026-12-03T08:41:00.000Z",
@@ -301,8 +301,8 @@
       "radius_m": 250
     },
     "seq": 21,
-    "prev_hash": "5a6742fe0c60982e8f958ade7d4c5defa7471187b46f04a0aa2a4a27ed8badd2",
-    "hash": "306f2f89fdbaa2517ab971463db8f981911f608fdd00b35356395160b12189ae"
+    "prev_hash": "d50669a44838e34c8996611278447d4ffcfa4693a58c3b0ba0d970b93a1452a3",
+    "hash": "ed2e65e0acd057a90932f67ac0ef606da0c43ce1368272afcc1d984cac5eb8b8"
   },
   {
     "ts": "2026-12-10T02:00:00.000Z",
@@ -315,8 +315,8 @@
       "sla_deadline": "2026-12-17T02:00:00.000Z"
     },
     "seq": 22,
-    "prev_hash": "306f2f89fdbaa2517ab971463db8f981911f608fdd00b35356395160b12189ae",
-    "hash": "bbe91903faeba47464d934e13fffd7fa04724b72080f0df3a7e09ce53637556b"
+    "prev_hash": "ed2e65e0acd057a90932f67ac0ef606da0c43ce1368272afcc1d984cac5eb8b8",
+    "hash": "69181aa53837a24a4137b8987d5a28f52bf4e037d20854f23790b9cb340db068"
   },
   {
     "ts": "2026-12-10T02:00:00.000Z",
@@ -329,7 +329,7 @@
       "sla_deadline": "2026-12-17T02:00:00.000Z"
     },
     "seq": 23,
-    "prev_hash": "bbe91903faeba47464d934e13fffd7fa04724b72080f0df3a7e09ce53637556b",
-    "hash": "ac4b39be28287a185f5b3a66e5286b34e4ddb668c0ba1cc8e4262c780066fda9"
+    "prev_hash": "69181aa53837a24a4137b8987d5a28f52bf4e037d20854f23790b9cb340db068",
+    "hash": "9466213e978d5aca68c78767feb10d00e921f0751ed4d8136ff5333891a0ccf3"
   }
 ]

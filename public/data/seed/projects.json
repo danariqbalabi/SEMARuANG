@@ -39,8 +39,8 @@
     "status_kepatuhan": "indikasi_pelanggaran",
     "status_kasus": "verifikasi_dinas",
     "flags": [],
-    "skor": 65.2,
-    "lereng_persen": 12,
+    "skor": 67.5,
+    "lereng_persen": 17.9,
     "sla_deadline": "2026-12-17T02:00:00.000Z"
   },
   {
@@ -48,8 +48,8 @@
     "nama_fiktif": "Proyek B — Ruko lereng timur",
     "kecamatan": "Banyumanik",
     "titik": [
-      110.4365,
-      -7.0825
+      110.40878,
+      -7.05068
     ],
     "tapak": null,
     "luas_lahan_m2": 400,
@@ -60,7 +60,7 @@
       "maladministrasi"
     ],
     "skor": 55,
-    "lereng_persen": 43,
+    "lereng_persen": 62.7,
     "sla_deadline": null
   },
   {
@@ -106,7 +106,7 @@
       "ketidaksesuaian_izin"
     ],
     "skor": 0,
-    "lereng_persen": 12,
+    "lereng_persen": 4.7,
     "sla_deadline": null
   },
   {
@@ -150,7 +150,7 @@
     "status_kasus": "terpantau",
     "flags": [],
     "skor": 0,
-    "lereng_persen": 9,
+    "lereng_persen": 6.5,
     "sla_deadline": null
   },
   {
@@ -194,7 +194,7 @@
     "status_kasus": "selesai",
     "flags": [],
     "skor": 0,
-    "lereng_persen": 4,
+    "lereng_persen": 2.6,
     "sla_deadline": null
   }
 ]

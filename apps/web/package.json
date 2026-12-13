@@ -3,9 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/salin-data.mjs",
+    "salin-data": "node scripts/salin-data.mjs",
+    "predev": "npm run salin-data",
     "dev": "next dev",
-    "prebuild": "node scripts/salin-data.mjs",
+    "prebuild": "npm run salin-data",
     "build": "next build",
     "start": "next start",
     "lint": "eslint ."

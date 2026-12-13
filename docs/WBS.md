@@ -47,7 +47,7 @@ Tanda (P1) = dipotong bila belum selesai saat feature freeze. Jam adalah estimas
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1.1 | Daftar, bayar, unggah berkas (KTM, twibbon, IG) | Danar | 12 Des | 1 | — | Bukti bayar terkirim | Belum |
 | 1.2 | Setup monorepo (apps/web, packages/engine, supabase, scripts), lint dan CI | Danar | 12 Des | 2 | — | Repo publik, build hijau | Selesai |
-| 1.3 | Setup Next.js, Tailwind, font, token warna; deploy Vercel | Kwien | 12 Des | 2 | 1.2 | URL preview hidup | Sebagian (Next.js, Tailwind, token warna; deploy Vercel belum) |
+| 1.3 | Setup Next.js, Tailwind, font, token warna; deploy Vercel | Kwien | 12 Des | 2 | 1.2 | URL preview hidup | Selesai (semaruang.vercel.app) |
 | 1.4 | Kontrak tipe dan daftar endpoint | Danar, Kwien | 12 Des | 1 | 1.2 | types.ts di-merge | Selesai |
 | 1.5 | Wireframe 6 layar | Kwien | 12–13 Des | 3 | — | Disetujui berdua | Belum |
 | 2.1 | GeoJSON sungai dan kecamatan (Overpass, mapshaper) | Kwien | 13 Des | 2 | — | < 500 KB per layer | Selesai |
@@ -65,7 +65,7 @@ Tanda (P1) = dipotong bila belum selesai saat feature freeze. Jam adalah estimas
 | 3.7 | API proyek, izin janggal, ekspor CSV | Danar | 15 Des | 2 | 3.1, 3.4 | Endpoint dipakai UI | Selesai (route `/api/*` di apps/web) |
 | 3.8 | API lapor: kode lacak, klaster 250 m, rate limit, hapus EXIF | Danar | 15 Des | 2 | 3.1 | Laporan masuk dan terlacak | Selesai |
 | 3.9 | Status events, hash chain (JCS), SLA | Danar | 16 Des | 3 | 3.1 | Rantai valid dari entri pertama | Selesai |
-| 3.10 | Checkpoint Ed25519 dan commit anchor ke GitHub | Danar | 16 Des | 3 | 3.9 | Commit anchor muncul di repo | Kode selesai; commit anchor diverifikasi setelah deploy |
+| 3.10 | Checkpoint Ed25519 dan commit anchor ke GitHub | Danar | 16 Des | 3 | 3.9 | Commit anchor muncul di repo | Selesai (anchor terbukti di produksi) |
 | 3.11 | API verifikasi dinas dan hak jawab | Danar | 16 Des | 2 | 3.9 | Event masuk rantai | Selesai |
 | 3.12 | (P1) API statistik instansi | Danar | 17 Des | 1,5 | 3.9 | Selesai sebelum freeze | Selesai |
 | 4.1 | Peta, toggle layer, legenda, basemap dan satelit | Kwien | 13 Des | 4 | 1.3, 2.1, 2.2 | Semua layer < 3 detik | Belum |

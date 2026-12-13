@@ -17,3 +17,7 @@
 | Ketidaksesuaian Izin vs Lapangan menaikkan status "Patuh" menjadi "Perlu Verifikasi" (13 Des) | Label "Patuh" di samping flag ketidaksesuaian membingungkan juri dan warga. |
 | Zona resapan menambah skor (z = 1) tetapi bukan aturan keras; aturan keras zona hanya kawasan lindung (13 Des) | Mengikuti PRD apa adanya. |
 | Zona RDTR di demo adalah poligon SIMULASI (digambar tangan + buffer 150 m sungai), kdb_maks nilai contoh; lereng di seed bernilai tetap bersumber "simulasi" (13 Des) | GISTARU dan DEMNAS belum diproses. Semua dilabeli di UI dan README; ganti dengan data resmi bila sempat (task 2.4, 2.5). |
+| Lereng seed dibaca dari grid DEMNAS, bukan nilai tetap "simulasi"; Proyek B dan zona PL-1 dipindah ke lereng curam nyata di Banyumanik barat (13 Des) | Nilai lama (B 43%) bertentangan dengan grid (9,8%) yang dibaca frontend saat titik diklik. Status A–E tetap sesuai tabel seed. Seed dan database dibangun ulang, anchor checkpoint lama (seq 23) dihapus karena rantainya berubah. |
+| Foto laporan hanya JPEG dan tersembunyi sampai disetujui Dinas (13 Des) | Pemburaman otomatis bergantung frontend; moderasi manual menjamin foto mentah tidak pernah tampil publik. PNG/WebP bisa membawa GPS di metadata. |
+| Event log dan perubahan status ditulis dalam satu transaksi SQL (13 Des) | Mencegah status berubah tanpa tercatat di rantai hash. |
+| Endpoint tulis dibatasi per IP (13 Des) | Peran demo tanpa login bisa dipakai siapa saja; batas mencegah data demo dibanjiri sebelum penilaian. |

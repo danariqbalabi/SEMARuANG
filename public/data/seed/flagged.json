@@ -5,8 +5,8 @@
       "nama_fiktif": "Proyek B — Ruko lereng timur",
       "kecamatan": "Banyumanik",
       "titik": [
-        110.4365,
-        -7.0825
+        110.40878,
+        -7.05068
       ],
       "tapak": null,
       "luas_lahan_m2": 400,
@@ -17,7 +17,7 @@
         "maladministrasi"
       ],
       "skor": 55,
-      "lereng_persen": 43,
+      "lereng_persen": 62.7,
       "sla_deadline": null
     },
     "pbg": {
@@ -33,7 +33,7 @@
     ],
     "alasan": [
       "PBG aktif, tetapi lokasi berada di zona lindung (PL-1). Indikasi yang perlu diverifikasi instansi.",
-      "PBG aktif, tetapi kemiringan lereng 43% (≥ 40%). Indikasi yang perlu diverifikasi instansi."
+      "PBG aktif, tetapi kemiringan lereng 62.7% (≥ 40%). Indikasi yang perlu diverifikasi instansi."
     ]
   },
   {
@@ -80,7 +80,7 @@
         "ketidaksesuaian_izin"
       ],
       "skor": 0,
-      "lereng_persen": 12,
+      "lereng_persen": 4.7,
       "sla_deadline": null
     },
     "pbg": {

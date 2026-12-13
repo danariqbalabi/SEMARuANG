@@ -1,9 +1,10 @@
 // Pelindung privasi file unggahan.
-// Pemburaman wajah/pelat dan re-encode dilakukan di browser (canvas) sebelum unggah;
-// server tetap membuang metadata EXIF/XMP JPEG sebagai lapis kedua.
+// Browser memburamkan wajah/pelat dan me-render ulang foto ke JPEG (canvas) sebelum unggah.
+// Server hanya menerima JPEG, membuang metadata EXIF/XMP sebagai lapis kedua, dan foto
+// baru tampil publik setelah disetujui Dinas (moderasi manual).
 
 export const BATAS_UKURAN_FOTO = 3 * 1024 * 1024;
-const JENIS_FOTO = ["image/jpeg", "image/png", "image/webp"];
+const JENIS_FOTO = ["image/jpeg"];
 const JENIS_DOKUMEN = ["application/pdf", "image/jpeg", "image/png"];
 
 export function jenisFotoValid(tipe: string) {

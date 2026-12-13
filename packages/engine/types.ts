@@ -330,11 +330,15 @@ export interface Report {
   titik: LngLat;
   jenis: JenisDugaan;
   deskripsi: string;
-  /** URL foto yang sudah diburamkan dan bebas EXIF */
+  /** URL foto yang sudah diburamkan dan bebas EXIF. Publik: null sampai disetujui Dinas. */
   foto_url: string | null;
   status: StatusKasus;
+  /** Proyek terdekat dalam radius 250 m saat laporan masuk */
   project_id: string | null;
+  sla_deadline?: string | null;
   created_at: string;
+  /** Hanya di antrean Dinas: foto sudah lolos moderasi */
+  foto_disetujui?: boolean;
 }
 
 /** Tabel right_of_reply */
@@ -430,6 +434,17 @@ export interface CreateReportResponse {
 export interface VerifyReportRequest {
   keputusan: "klarifikasi" | "selesai" | "ditindaklanjuti";
   catatan: string;
+}
+
+/** Dinas memutuskan kasus proyek (mis. setelah hak jawab) */
+export interface VerifyProjectRequest {
+  keputusan: "verifikasi_dinas" | "selesai" | "ditindaklanjuti";
+  catatan: string;
+}
+
+/** Dinas memoderasi foto laporan sebelum tampil publik */
+export interface ModerateFotoRequest {
+  setujui: boolean;
 }
 
 export interface CreateReplyRequest {
