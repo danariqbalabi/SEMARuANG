@@ -141,7 +141,7 @@ Perintah lain:
 | `python -I scripts/hitung-r24.py` | Hitung ulang R24 rencana |
 | `npx tsx scripts/smoke-test.mts [--tulis]` | Uji handler API terhadap Supabase sungguhan |
 
-Deploy: Vercel dengan root directory `apps/web`. Isi variabel yang sama seperti `.env`. Cron checkpoint harian sudah diatur di `apps/web/vercel.json`.
+Deploy: Vercel dengan root directory `apps/web`. Isi variabel yang sama seperti `.env`. Checkpoint harian dipicu Vercel Cron (`apps/web/vercel.json`) dan cadangan GitHub Actions (`.github/workflows/checkpoint.yml`, butuh repository secret `CRON_SECRET`).
 
 ## Pengungkapan penggunaan AI
 
