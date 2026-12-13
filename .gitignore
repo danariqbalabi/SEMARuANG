@@ -10,3 +10,6 @@ coverage/
 .DS_Store
 .claude/settings.local.json
 scripts/.cache/
+next-env.d.ts
+apps/web/AGENTS.md
+*.tsbuildinfo

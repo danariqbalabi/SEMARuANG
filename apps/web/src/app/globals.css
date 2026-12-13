@@ -1,0 +1,271 @@
+@import "tailwindcss";
+
+/*
+  Token diambil dari Figma (koleksi Primitives, Color · Light, Color · Dark,
+  Spacing & Radius, dan halaman "Motion — spesifikasi").
+  Tema gelap jadi default; tema terang lewat data-theme="light" di <html>.
+*/
+
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+:root {
+  /* --- Color · Dark --- */
+  --color-bg-canvas: #0f1a1e;
+  --color-bg-surface: #17252a;
+  --color-bg-raised: #1d2d33;
+  --color-bg-inset: #132024;
+  --color-bg-inverse: #eef0ea;
+  --color-border-default: #24363d;
+  --color-border-strong: #33474e;
+  --color-text-primary: #eef0ea;
+  --color-text-secondary: #9daaae;
+  --color-text-muted: #74868c;
+  --color-text-inverse: #0f1a1e;
+  --color-text-on-accent: #0a1215;
+  --color-accent-default: #7fb685;
+  --color-accent-hover: #a3d0a8;
+  --color-accent-subtle: #1e4527;
+  --color-accent-text: #a3d0a8;
+  --color-focus-ring: #a3d0a8;
+
+  --color-status-patuh-fg: #6ccbcf;
+  --color-status-patuh-bg: #12302f;
+  --color-status-verifikasi-fg: #ebc064;
+  --color-status-verifikasi-bg: #33290f;
+  --color-status-pelanggaran-fg: #f38c73;
+  --color-status-pelanggaran-bg: #3a1c16;
+  --color-status-maladmin-fg: #ee9ac9;
+  --color-status-maladmin-bg: #36182b;
+  --color-status-ketidaksesuaian-fg: #9db0f5;
+  --color-status-ketidaksesuaian-bg: #1a2342;
+  --color-status-selesai-fg: #b4c0c3;
+  --color-status-selesai-bg: #22303a;
+
+  --color-map-water: #1f4048;
+  --color-map-land: #121e22;
+
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  /* --- Color · Light --- */
+  --color-bg-canvas: #f6f5ef;
+  --color-bg-surface: #ffffff;
+  --color-bg-raised: #ffffff;
+  --color-bg-inset: #eef0ea;
+  --color-bg-inverse: #0f1a1e;
+  --color-border-default: #e3e6de;
+  --color-border-strong: #d0d6cc;
+  --color-text-primary: #0f1a1e;
+  --color-text-secondary: #33474e;
+  --color-text-muted: #50646b;
+  --color-text-inverse: #eef0ea;
+  --color-text-on-accent: #ffffff;
+  --color-accent-default: #2c5e37;
+  --color-accent-hover: #1e4527;
+  --color-accent-subtle: #c4e2c7;
+  --color-accent-text: #2c5e37;
+  --color-focus-ring: #44804f;
+
+  --color-status-patuh-fg: #17767c;
+  --color-status-patuh-bg: #ddf0f0;
+  --color-status-verifikasi-fg: #8a5d00;
+  --color-status-verifikasi-bg: #fbf0d6;
+  --color-status-pelanggaran-fg: #b23a22;
+  --color-status-pelanggaran-bg: #fbe5df;
+  --color-status-maladmin-fg: #a0357a;
+  --color-status-maladmin-bg: #f8e4ef;
+  --color-status-ketidaksesuaian-fg: #3d56b0;
+  --color-status-ketidaksesuaian-bg: #e5eaf9;
+  --color-status-selesai-fg: #4a5c62;
+  --color-status-selesai-bg: #e8ebe8;
+
+  --color-map-water: #a9c9cc;
+  --color-map-land: #eceee6;
+
+  color-scheme: light;
+}
+
+@theme inline {
+  /* warna semantik → utilitas Tailwind (bg-canvas, text-primary, border-strong, dst.) */
+  --color-canvas: var(--color-bg-canvas);
+  --color-surface: var(--color-bg-surface);
+  --color-raised: var(--color-bg-raised);
+  --color-inset: var(--color-bg-inset);
+  --color-inverse: var(--color-bg-inverse);
+  --color-line: var(--color-border-default);
+  --color-line-strong: var(--color-border-strong);
+  --color-ink: var(--color-text-primary);
+  --color-ink-2: var(--color-text-secondary);
+  --color-ink-3: var(--color-text-muted);
+  --color-ink-inverse: var(--color-text-inverse);
+  --color-on-accent: var(--color-text-on-accent);
+  --color-accent: var(--color-accent-default);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-accent-subtle: var(--color-accent-subtle);
+  --color-accent-ink: var(--color-accent-text);
+  --color-focus: var(--color-focus-ring);
+  --color-water: var(--color-map-water);
+  --color-land: var(--color-map-land);
+
+  /* font dari next/font (lihat layout.tsx) */
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+@theme {
+  /* Spacing & Radius */
+  --spacing: 4px;
+  --radius-xs: 2px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+
+  /* Skala teks (nama sama dengan text style di Figma) */
+  --text-display-l: 64px;
+  --text-display-l--line-height: 66px;
+  --text-display-l--letter-spacing: -1.5px;
+  --text-h1: 44px;
+  --text-h1--line-height: 48px;
+  --text-h1--letter-spacing: -1px;
+  --text-h2: 32px;
+  --text-h2--line-height: 36px;
+  --text-h2--letter-spacing: -0.5px;
+  --text-h3: 20px;
+  --text-h3--line-height: 26px;
+  --text-h3--letter-spacing: -0.2px;
+  --text-h3--font-weight: 600;
+  --text-body-l: 18px;
+  --text-body-l--line-height: 28px;
+  --text-body-m: 16px;
+  --text-body-m--line-height: 24px;
+  --text-body-s: 14px;
+  --text-body-s--line-height: 20px;
+  --text-label-m: 14px;
+  --text-label-m--line-height: 20px;
+  --text-label-m--font-weight: 500;
+  --text-label-s: 12px;
+  --text-label-s--line-height: 16px;
+  --text-label-s--letter-spacing: 0.2px;
+  --text-label-s--font-weight: 500;
+  --text-overline: 11px;
+  --text-overline--line-height: 16px;
+  --text-overline--letter-spacing: 0.08em;
+  --text-overline--font-weight: 500;
+  --text-data-s: 12px;
+  --text-data-s--line-height: 16px;
+  --text-data-m: 14px;
+  --text-data-m--line-height: 20px;
+  --text-data-l: 24px;
+  --text-data-l--line-height: 30px;
+  --text-data-l--letter-spacing: -0.5px;
+  --text-data-l--font-weight: 500;
+  --text-data-xl: 40px;
+  --text-data-xl--line-height: 44px;
+  --text-data-xl--letter-spacing: -1px;
+  --text-data-xl--font-weight: 500;
+
+  /* Motion: "gerak yang menjelaskan, bukan menghias" */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --duration-instant: 100ms;
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+  --duration-slow: 420ms;
+}
+
+/*
+  Lapisan kedalaman (di luar Figma, keputusan 13 Des): kaca + bayangan lembut
+  biar layar kerja nggak flat. Warna dasarnya tetap token Figma.
+*/
+:root {
+  --kaca-isi: color-mix(in oklab, var(--color-bg-surface) 58%, transparent);
+  --kaca-isi-pekat: color-mix(in oklab, var(--color-bg-surface) 82%, transparent);
+  --kaca-garis: rgb(238 240 234 / 0.09);
+  --kaca-kilau: rgb(238 240 234 / 0.07);
+  --kaca-bayang: 0 18px 48px -18px rgb(0 0 0 / 0.6), 0 2px 6px -2px rgb(0 0 0 / 0.3);
+  --kontur-warna: rgb(238 240 234 / 0.07);
+  --cahaya-1: color-mix(in oklab, var(--color-accent-default) 16%, transparent);
+  --cahaya-2: color-mix(in oklab, var(--color-map-water) 70%, transparent);
+  --grain-opasitas: 0.05;
+}
+
+[data-theme="light"] {
+  --kaca-isi: color-mix(in oklab, #ffffff 62%, transparent);
+  --kaca-isi-pekat: color-mix(in oklab, #ffffff 86%, transparent);
+  --kaca-garis: rgb(15 26 30 / 0.08);
+  --kaca-kilau: rgb(255 255 255 / 0.8);
+  --kaca-bayang: 0 18px 48px -20px rgb(15 26 30 / 0.22), 0 2px 6px -2px rgb(15 26 30 / 0.08);
+  --kontur-warna: rgb(44 94 55 / 0.11);
+  --cahaya-1: color-mix(in oklab, var(--color-accent-subtle) 70%, transparent);
+  --cahaya-2: color-mix(in oklab, var(--color-map-water) 45%, transparent);
+  --grain-opasitas: 0.035;
+}
+
+/* permukaan kaca: panel melayang, navbar, tab bar */
+@utility kaca {
+  background-color: var(--kaca-isi);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid var(--kaca-garis);
+  box-shadow: inset 0 1px 0 var(--kaca-kilau), var(--kaca-bayang);
+}
+
+@utility kaca-pekat {
+  background-color: var(--kaca-isi-pekat);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid var(--kaca-garis);
+  box-shadow: inset 0 1px 0 var(--kaca-kilau), var(--kaca-bayang);
+}
+
+/* garis kontur (public/kontur.svg dibuat scripts/kontur.mjs), warnanya lewat background-color */
+@utility kontur {
+  background-color: var(--kontur-warna);
+  mask-image: url("/kontur.svg");
+  mask-size: cover;
+  mask-position: center;
+  -webkit-mask-image: url("/kontur.svg");
+  -webkit-mask-size: cover;
+  -webkit-mask-position: center;
+}
+
+@utility grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: var(--grain-opasitas);
+  mix-blend-mode: overlay;
+}
+
+@layer base {
+  html {
+    background: var(--color-bg-canvas);
+    color: var(--color-text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 24px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-accent-subtle);
+    color: var(--color-text-primary);
+  }
+}
+
+/* Semua gerak dimatikan saat reduced motion; hanya opacity yang tersisa */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-property: opacity !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
