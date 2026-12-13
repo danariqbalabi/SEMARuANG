@@ -13,6 +13,7 @@ import { ChipKasus } from "../app/kasus";
 import { KotakGalat } from "../app/keadaan";
 import { kelasSekunder, LangkahWizard } from "../app/kontrol";
 import { Ikon } from "../ikon";
+import { usePeran } from "../peran";
 import { PetaPilih } from "../peta/peta-pilih";
 import { EditorBuram } from "./editor-buram";
 import { PilButton } from "../ui/liquid-glass-button";
@@ -276,6 +277,7 @@ export function FormLapor() {
 
 function KodeLacak({ hasil }: { hasil: CreateReportResponse }) {
   const [tersalin, setTersalin] = useState(false);
+  const { setPeran } = usePeran();
   return (
     <section aria-labelledby="judul-kode" className="flex max-w-[640px] animate-[naik_600ms_var(--ease-out)_both] flex-col gap-6">
       <div className="flex flex-col gap-2">
@@ -311,6 +313,16 @@ function KodeLacak({ hasil }: { hasil: CreateReportResponse }) {
         </PilButton>
         <Link href="/peta" className={kelasSekunder}>
           Kembali ke peta
+        </Link>
+      </div>
+      <div className="flex flex-col gap-3 rounded-[18px] border border-line p-5">
+        <p className="text-label-m text-ink">Coba sisi instansinya (demo)</p>
+        <p className="text-body-s text-ink-2">
+          Masuk sebagai Dinas untuk mengambil laporan ini dari antrean, memeriksa fotonya, dan memutuskan tindak lanjut. Setiap langkah tercatat di log audit.
+        </p>
+        <Link href="/portal" onClick={() => setPeran("dinas")} className={cn(kelasSekunder, "w-fit")}>
+          <Ikon nama="user" ukuran={16} />
+          Buka portal sebagai Dinas
         </Link>
       </div>
     </section>

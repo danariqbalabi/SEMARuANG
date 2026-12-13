@@ -17,6 +17,16 @@ import { LiquidButton, PilButton } from "@/components/ui/liquid-glass-button";
 // Halaman depan. Referensi gaya: section fitur Plasmic + komponen 21st.dev (lihat README);
 // isi, ilustrasi, dan adegan 3D-nya buatan sendiri. Teks dipangkas; detail muncul saat hover/fokus.
 
+/** Alur demo untuk pengunjung pertama (dan juri): satu kartu per modul inti, urut sesuai cerita */
+const ALUR: { href: string; judul: string; isi: string; ikon: "map-pin" | "file-alert" | "calc" | "waves" | "pena" | "shield-check"; tema: string }[] = [
+  { href: "/peta?proyek=a", judul: "Cek satu proyek", isi: "Kasus A: zona resapan dan sempadan Sungai Babon, lengkap dengan skor risiko dan pasal tiap aturan.", ikon: "map-pin", tema: "Transparansi" },
+  { href: "/izin-janggal", judul: "Temukan izin janggal", isi: "PBG aktif di lokasi yang bertentangan dengan aturan keras ditandai sebagai indikasi maladministrasi.", ikon: "file-alert", tema: "Antikorupsi" },
+  { href: "/pra-cek", judul: "Pra-cek sebelum mengajukan", isi: "Syarat, tahapan, dan retribusi resmi beserta dasar hukumnya, siap dicetak.", ikon: "calc", tema: "Efisiensi layanan" },
+  { href: "/simulator", judul: "Lihat dampaknya", isi: "Geser KDB dan lihat debit hujan melampaui kapasitas saluran hilir.", ikon: "waves", tema: "Bukti dampak" },
+  { href: "/lapor", judul: "Lapor dan kawal", isi: "Lapor tanpa login, lalu ganti peran ke Dinas atau Pengembang di kanan atas untuk memverifikasi dan memberi hak jawab.", ikon: "pena", tema: "Akuntabilitas" },
+  { href: "/integritas", judul: "Uji log audit", isi: "Verifikasi rantai hash di browser, lalu coba palsukan satu entri dan lihat langsung terdeteksi.", ikon: "shield-check", tema: "Akuntabilitas" },
+];
+
 const SUMBER = ["RDTR Kota Semarang", "Permen PUPR 28/PRT/M/2015", "DEMNAS", "Registri PBG"];
 
 
@@ -52,7 +62,7 @@ export default function Beranda() {
             </span>
           </h1>
           <p style={masuk(480)} className="mt-6 max-w-[480px] text-[17px] leading-relaxed text-white/60 md:text-[18px]">
-            Cek zona, sempadan sungai, lereng, dan KDB bangunan di Kota Semarang. Dihitung terbuka, langsung di browser.
+            Audit publik izin bangunan dan tata ruang Kota Semarang: cek zona, sempadan sungai, lereng, dan KDB, tandai izin yang janggal, dan kawal laporan warga sampai ditindaklanjuti.
           </p>
           <div style={masuk(600)} className="mt-10 w-full max-w-[580px]">
             <CariLokasi />
@@ -73,6 +83,45 @@ export default function Beranda() {
             </li>
           ))}
         </ul>
+      </section>
+
+      {/* alur demo: enam langkah, satu per modul inti */}
+      <section aria-labelledby="judul-alur" className="px-5 pt-24 pb-8">
+        <SaatTerlihat className="mx-auto flex max-w-[1180px] flex-col gap-10">
+          <div className="flex flex-col items-center text-center" style={{ animation: "naik 700ms var(--ease-out) both" }}>
+            <h2 id="judul-alur" className={judulBesar}>
+              Coba alurnya dalam <span className="teks-aurora">tiga menit</span>
+            </h2>
+            <p className="mt-4 max-w-[520px] text-[17px] leading-relaxed text-white/55">
+              Dari mengecek satu proyek sampai menguji log audit. Tanpa akun; semua data adalah simulasi.
+            </p>
+          </div>
+          <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" style={{ animation: "naik 800ms var(--ease-out) 120ms both" }}>
+            {ALUR.map((a, i) => (
+              <li key={a.href}>
+                <Link
+                  href={a.href}
+                  className="group flex h-full flex-col gap-3 rounded-[20px] border border-white/[0.08] bg-white/[0.03] p-5 transition-colors duration-200 ease-out hover:border-white/20 hover:bg-white/[0.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6ccbcf]"
+                >
+                  <span className="flex items-center justify-between">
+                    <span className="flex items-center gap-3">
+                      <span className="tabular-nums text-[13px] text-white/35">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="flex size-9 items-center justify-center rounded-[11px] bg-white/[0.06] text-white/80">
+                        <Ikon nama={a.ikon} ukuran={18} />
+                      </span>
+                    </span>
+                    <span className="rounded-full bg-white/[0.06] px-2.5 py-1 text-[11px] text-white/55">{a.tema}</span>
+                  </span>
+                  <span className="flex items-center gap-1.5 text-[17px] font-medium text-white">
+                    {a.judul}
+                    <Ikon nama="arrow-right" ukuran={15} className="text-white/40 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-white" />
+                  </span>
+                  <span className="text-[14px] leading-relaxed text-white/55">{a.isi}</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </SaatTerlihat>
       </section>
 
       {/* laptop + HP 3D */}

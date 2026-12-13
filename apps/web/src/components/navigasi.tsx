@@ -21,7 +21,7 @@ export function PilihPeran({ ringkas = false }: { ringkas?: boolean }) {
       )}
     >
       <Ikon nama="user" ukuran={ringkas ? 14 : 16} className="text-ink-3" />
-      {!ringkas && <span className="text-ink-3">Peran</span>}
+      {!ringkas && <span className="text-ink-3">Peran demo</span>}
       <span>{labelPeran(peran)}</span>
       <Ikon nama="chevron-down" ukuran={14} className="text-ink-3" />
       <select
