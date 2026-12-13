@@ -3,7 +3,8 @@
 import { BATAS_LAPORAN_HARIAN, type CreateReportResponse, type JenisDugaan, type LngLat } from "@semaruang/engine";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
+import { type AreaBuram, deteksiWajah, jadikanJpeg, terapkanBuram } from "@/lib/foto";
 import { koordinat } from "@/lib/format";
 import { GalatApi, kirim } from "@/lib/klien";
 import { idPerangkat, simpanKode } from "@/lib/perangkat";
@@ -13,6 +14,7 @@ import { KotakGalat } from "../app/keadaan";
 import { kelasSekunder, LangkahWizard } from "../app/kontrol";
 import { Ikon } from "../ikon";
 import { PetaPilih } from "../peta/peta-pilih";
+import { EditorBuram } from "./editor-buram";
 import { PilButton } from "../ui/liquid-glass-button";
 
 // Lapor 3 langkah tanpa login (M5): titik → foto + jenis → kode lacak.
@@ -28,6 +30,7 @@ export const JENIS: { nilai: JenisDugaan; label: string }[] = [
 ];
 
 const BATAS_FOTO = 3 * 1024 * 1024;
+const BATAS_FOTO_MENTAH = 20 * 1024 * 1024;
 const BATAS_DESKRIPSI = 1000;
 
 function titikDariParam(v: string | null): LngLat | null {
@@ -47,24 +50,30 @@ export function FormLapor() {
   });
   const [deskripsi, setDeskripsi] = useState("");
   const [foto, setFoto] = useState<File | null>(null);
-  const [pratinjau, setPratinjau] = useState<string | null>(null);
+  const [area, setArea] = useState<AreaBuram[]>([]);
   const [galatFoto, setGalatFoto] = useState<string | null>(null);
+  const [memprosesFoto, setMemprosesFoto] = useState(false);
   const [mengirim, setMengirim] = useState(false);
   const [galat, setGalat] = useState<GalatApi | null>(null);
   const [hasil, setHasil] = useState<CreateReportResponse | null>(null);
   const [gps, setGps] = useState<"diam" | "mencari" | "gagal">("diam");
   const inputFoto = useRef<HTMLInputElement>(null);
 
-  // URL pratinjau dilepas saat diganti atau halaman ditutup
-  useEffect(() => () => void (pratinjau && URL.revokeObjectURL(pratinjau)), [pratinjau]);
-
-  function pilihFoto(f: File | undefined) {
+  async function pilihFoto(f: File | undefined) {
     setGalatFoto(null);
     if (!f) return;
-    if (!["image/jpeg", "image/png", "image/webp"].includes(f.type)) return setGalatFoto("Foto harus JPEG, PNG, atau WebP.");
-    if (f.size > BATAS_FOTO) return setGalatFoto("Ukuran foto maksimal 3 MB.");
-    setFoto(f);
-    setPratinjau(URL.createObjectURL(f));
+    if (!f.type.startsWith("image/")) return setGalatFoto("Pilih file foto.");
+    if (f.size > BATAS_FOTO_MENTAH) return setGalatFoto("Foto terlalu besar. Maksimal 20 MB.");
+    setMemprosesFoto(true);
+    try {
+      const jpeg = await jadikanJpeg(f, BATAS_FOTO);
+      setArea(await deteksiWajah(jpeg));
+      setFoto(jpeg);
+    } catch {
+      setGalatFoto("Foto ini tidak bisa dibaca browser. Coba foto lain atau ambil ulang dengan kamera.");
+    } finally {
+      setMemprosesFoto(false);
+    }
   }
 
   function lokasiSaya() {
@@ -89,8 +98,8 @@ export function FormLapor() {
     f.set("jenis", jenis);
     f.set("deskripsi", deskripsi.trim());
     f.set("device_id", idPerangkat());
-    if (foto) f.set("foto", foto);
     try {
+      if (foto) f.set("foto", await terapkanBuram(foto, area, BATAS_FOTO));
       const r = await kirim<CreateReportResponse>("/api/reports", f);
       simpanKode(r.kode_lacak);
       setHasil(r);
@@ -182,44 +191,67 @@ export function FormLapor() {
           <div className="flex flex-col gap-4">
             <div className="flex flex-col gap-2">
               <p className="text-label-s text-ink-2">Foto (opsional)</p>
-              <button
-                type="button"
-                onClick={() => inputFoto.current?.click()}
-                className="group relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-[20px] border border-dashed border-line-strong text-ink-2 transition-colors hover:border-ink-3"
-              >
-                {pratinjau ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={pratinjau} alt="Pratinjau foto bukti" className="absolute inset-0 h-full w-full object-cover" />
-                ) : (
-                  <span className="flex flex-col items-center gap-2 text-label-m">
-                    <Ikon nama="camera" ukuran={24} />
-                    Ambil atau pilih foto
-                  </span>
-                )}
-              </button>
+              {foto ? (
+                <>
+                  <EditorBuram foto={foto} area={area} onUbah={setArea} />
+                  <p className="text-label-s text-ink-2">
+                    {area.some((a) => a.otomatis)
+                      ? `${area.filter((a) => a.otomatis).length} wajah diburamkan otomatis (kotak kuning). Seret di foto kalau masih ada wajah atau pelat nomor yang kelihatan.`
+                      : "Seret di foto untuk memburamkan wajah, pelat nomor, atau nomor rumah."}
+                  </p>
+                  <div className="flex flex-wrap gap-x-4 gap-y-1">
+                    <button
+                      type="button"
+                      onClick={() => inputFoto.current?.click()}
+                      className="text-label-s text-ink-3 underline underline-offset-2 hover:text-ink"
+                    >
+                      Ganti foto
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setFoto(null);
+                        setArea([]);
+                      }}
+                      className="text-label-s text-ink-3 underline underline-offset-2 hover:text-ink"
+                    >
+                      Hapus foto
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => inputFoto.current?.click()}
+                  disabled={memprosesFoto}
+                  className="group relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-[20px] border border-dashed border-line-strong text-ink-2 transition-colors hover:border-ink-3"
+                >
+                  {memprosesFoto ? (
+                    <span className="text-label-m text-ink-3">Menyiapkan foto…</span>
+                  ) : (
+                    <span className="flex flex-col items-center gap-2 text-label-m">
+                      <Ikon nama="camera" ukuran={24} />
+                      Ambil atau pilih foto
+                    </span>
+                  )}
+                </button>
+              )}
               <input
                 ref={inputFoto}
                 type="file"
-                accept="image/jpeg,image/png,image/webp"
+                accept="image/*"
                 capture="environment"
                 className="sr-only"
                 tabIndex={-1}
-                onChange={(e) => pilihFoto(e.target.files?.[0])}
+                onChange={(e) => {
+                  void pilihFoto(e.target.files?.[0]);
+                  e.target.value = "";
+                }}
               />
-              {foto && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setFoto(null);
-                    setPratinjau(null);
-                  }}
-                  className="w-fit text-label-s text-ink-3 underline underline-offset-2 hover:text-ink"
-                >
-                  Hapus foto
-                </button>
-              )}
               {galatFoto && <p className="text-label-s text-[var(--color-status-pelanggaran-fg)]">{galatFoto}</p>}
-              <p className="text-label-s text-ink-3">Metadata lokasi di foto dihapus otomatis. Hindari memotret wajah dan pelat nomor.</p>
+              <p className="text-label-s text-ink-3">
+                Metadata lokasi di foto dihapus otomatis. Foto baru tampil publik setelah diperiksa Dinas.
+              </p>
             </div>
 
             {galat && <KotakGalat galat={galat} />}
@@ -228,7 +260,7 @@ export function FormLapor() {
                 <Ikon nama="arrow-left" ukuran={16} />
                 Titik
               </button>
-              <PilButton type="button" disabled={!jenis || mengirim} onClick={kirimLaporan} className="h-11 px-5">
+              <PilButton type="button" disabled={!jenis || mengirim || memprosesFoto} onClick={kirimLaporan} className="h-11 px-5">
                 {mengirim ? "Mengirim…" : "Kirim laporan"}
               </PilButton>
             </div>

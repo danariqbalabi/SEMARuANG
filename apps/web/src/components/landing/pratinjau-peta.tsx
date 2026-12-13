@@ -171,7 +171,7 @@ export function PratinjauPeta() {
               <p className="mt-0.5 text-label-m text-ink">Klaster hunian hulu Babon</p>
             </div>
             <p className="font-mono text-data-m text-ink">
-              65,2<span className="text-data-s text-ink-3">/100</span>
+              67,5<span className="text-data-s text-ink-3">/100</span>
             </p>
           </div>
           <StatusBadge status="indikasi_pelanggaran" className="self-start" />

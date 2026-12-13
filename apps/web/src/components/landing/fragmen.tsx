@@ -7,7 +7,7 @@ import { LogoTanda } from "../logo";
 import { StatusBadge, StatusPin } from "../status";
 
 // Potongan UI SEMARuANG yang "melayang" di sekitar judul hero, makin jauh makin pudar.
-// Angka mengikuti seed (Proyek A: d_eff 6 m, GS 15 m, skor 65,2).
+// Angka mengikuti seed (Proyek A: d_eff 6 m, GS 15 m, skor 67,5; lereng 17,9% dari grid DEMNAS).
 
 type Gerak = { sx: MotionValue<number>; sy: MotionValue<number> };
 
@@ -140,14 +140,14 @@ export function FragmenHero() {
       <Panel className="top-[392px] right-[5%] w-[230px] p-4 opacity-75" tunda={300} dalam={0.9} gerak={gerak}>
         <p className="text-label-s text-ink-3">Skor risiko</p>
         <p className="mt-1 font-mono text-data-l text-ink">
-          65,2<span className="text-data-s text-ink-3">/100</span>
+          67,5<span className="text-data-s text-ink-3">/100</span>
         </p>
-        {/* R = 35z + 30s + 20l + 15k; Proyek A: z 0,6 · s 1 · l 0 · k 0,945 */}
+        {/* R = 35z + 30s + 20l + 15k; Proyek A: z 0,6 · s 1 · l ≈0,116 · k 0,945 */}
         <div className="mt-2 flex h-1.5 gap-0.5">
           {[
             [35, 0.6],
             [30, 1],
-            [20, 0],
+            [20, 0.116],
             [15, 0.945],
           ].map(([bobot, isi], j) => (
             <span key={bobot} className="overflow-hidden rounded-full bg-white/10" style={{ width: `${bobot}%` }}>

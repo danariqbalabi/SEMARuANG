@@ -50,38 +50,45 @@ export type Permintaan<T> = {
   data: T | undefined;
   galat: GalatApi | undefined;
   memuat: boolean;
+  /** muat ulang dari awal (tampil kerangka lagi), untuk tombol "coba lagi" */
   ulangi: () => void;
+  /** muat ulang diam-diam: data lama tetap tampil sampai data baru datang (sesudah aksi) */
+  segarkan: () => void;
 };
 
-/** GET sederhana. path null = jangan ambil dulu. */
-export function usePermintaan<T>(path: string | null): Permintaan<T> {
+/** GET sederhana. path null = jangan ambil dulu. peran = header x-demo-role (mis. antrean Dinas). */
+export function usePermintaan<T>(path: string | null, peran?: Peran): Permintaan<T> {
+  const kunci = path === null ? null : `${peran ?? ""}|${path}`;
   const [hasil, setHasil] = useState<{ path: string | null; data?: T; galat?: GalatApi }>({ path: null });
   const [putaran, setPutaran] = useState(0);
 
   useEffect(() => {
-    if (!path) return;
+    if (!path || !kunci) return;
     let batal = false;
-    ambil<T>(path)
-      .then((data) => !batal && setHasil({ path, data }))
+    ambil<T>(path, peran ? { headers: { "x-demo-role": peran } } : undefined)
+      .then((data) => !batal && setHasil({ path: kunci, data }))
       .catch((e: unknown) => {
         if (batal) return;
-        setHasil({ path, galat: e instanceof GalatApi ? e : new GalatApi(0, "galat", "Terjadi galat tak terduga.") });
+        setHasil({ path: kunci, galat: e instanceof GalatApi ? e : new GalatApi(0, "galat", "Terjadi galat tak terduga.") });
       });
     return () => {
       batal = true;
     };
-  }, [path, putaran]);
+  }, [path, peran, kunci, putaran]);
 
   const ulangi = useCallback(() => {
     setHasil({ path: null });
     setPutaran((n) => n + 1);
   }, []);
 
-  const cocok = hasil.path === path && path !== null;
+  const segarkan = useCallback(() => setPutaran((n) => n + 1), []);
+
+  const cocok = hasil.path === kunci && kunci !== null;
   return {
     data: cocok ? hasil.data : undefined,
     galat: cocok ? hasil.galat : undefined,
-    memuat: path !== null && !cocok,
+    memuat: kunci !== null && !cocok,
     ulangi,
+    segarkan,
   };
 }

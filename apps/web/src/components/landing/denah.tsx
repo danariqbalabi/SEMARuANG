@@ -2,7 +2,7 @@ import { StatusBadge, StatusPin } from "../status";
 
 // Denah ala juru ukur untuk Proyek A (data seed fiktif di PRD):
 // sungai + koridor sempadan wajib 15 m, tapak bangunan berjarak efektif 6 m dari tepi.
-// Angka di kartu = hasil engine di public/data/seed/projects.json (skor 65,2; KDB 77,8%; batas RB-1 40%).
+// Angka di kartu = hasil engine di public/data/seed/projects.json (skor 67,5; KDB 77,8%; batas RB-1 40%).
 // Skala gambar: 6 px = 1 m. Satu-satunya animasi otomatis di landing ada di sini.
 
 const W = 560;
@@ -127,7 +127,7 @@ export function Denah({ kelasKartu }: { kelasKartu?: string } = {}) {
             <p className="font-serif text-[26px] leading-[30px]">Klaster hunian hulu Babon</p>
           </div>
           <p className="font-mono text-data-l text-ink">
-            65,2<span className="text-data-s text-ink-3">/100</span>
+            67,5<span className="text-data-s text-ink-3">/100</span>
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
