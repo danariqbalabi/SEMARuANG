@@ -1,3 +1,4 @@
+import { SLA_HARI_KERJA } from "@semaruang/engine";
 import { Ikon } from "../ikon";
 
 // Demo kecil di dalam bingkai baris fitur. Data dari seed (public/data/seed).
@@ -5,7 +6,7 @@ import { Ikon } from "../ikon";
 const LANGKAH = [
   { nama: "Terpantau", isi: "Laporan masuk, dapat kode lacak." },
   { nama: "Sinyal anomali", isi: "≥ 2 laporan unik dalam 250 m." },
-  { nama: "Verifikasi dinas", isi: "Instansi punya 5 hari kerja." },
+  { nama: "Verifikasi dinas", isi: `Instansi punya ${SLA_HARI_KERJA} hari kerja.` },
   { nama: "Klarifikasi", isi: "Hak jawab dinas atau pengembang." },
   { nama: "Selesai", isi: "Atau ditindaklanjuti." },
 ];

@@ -108,18 +108,33 @@ export function RumusSkor({ hasil }: { hasil: CheckResult }) {
   );
 }
 
-export function Dasar({ dasar }: { dasar: DasarHukum }) {
+/** Rujukan singkat (bagian sebelum ":"), teks lengkap di tooltip */
+export function rujukanPendek(r: string) {
+  const potong = r.split(/:\s/)[0]!.split(" (")[0]!;
+  return potong.length > 96 ? `${potong.slice(0, 94).trimEnd()}…` : potong;
+}
+
+export function Dasar({ dasar, lengkap = false }: { dasar: DasarHukum; lengkap?: boolean }) {
+  const teks = lengkap ? dasar.rujukan : rujukanPendek(dasar.rujukan);
   return (
-    <p className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-label-s text-ink-3">
-      <Ikon nama="file-alert" ukuran={13} className="shrink-0" />
-      {dasar.url ? (
-        <a href={dasar.url} target="_blank" rel="noreferrer" className="underline decoration-line-strong underline-offset-2 hover:text-ink">
-          {dasar.rujukan}
-        </a>
-      ) : (
-        <span>{dasar.rujukan}</span>
-      )}
-      {dasar.status_verifikasi === "cek" && <ChipCek />}
+    <p className="flex items-start gap-1.5 text-label-s text-ink-3">
+      <Ikon nama="file-alert" ukuran={13} className="mt-px shrink-0" />
+      <span>
+        {dasar.url ? (
+          <a
+            href={dasar.url}
+            target="_blank"
+            rel="noreferrer"
+            title={dasar.rujukan}
+            className="underline decoration-line-strong underline-offset-2 hover:text-ink"
+          >
+            {teks}
+          </a>
+        ) : (
+          <span title={dasar.rujukan}>{teks}</span>
+        )}
+        {dasar.status_verifikasi === "cek" && <ChipCek className="ml-1.5" />}
+      </span>
     </p>
   );
 }
@@ -150,7 +165,7 @@ export function BarisPemeriksaan({ p }: { p: CheckItem }) {
         <p className="font-mono text-data-s text-ink-3">
           {HURUF[p.jenis]} = {angka(p.komponen, 3)} · bobot {BOBOT[HURUF[p.jenis]]}
         </p>
-        <Dasar dasar={p.dasar_hukum} />
+        <Dasar dasar={p.dasar_hukum} lengkap />
       </div>
     </details>
   );

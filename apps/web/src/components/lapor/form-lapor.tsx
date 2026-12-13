@@ -1,0 +1,286 @@
+"use client";
+
+import { BATAS_LAPORAN_HARIAN, type CreateReportResponse, type JenisDugaan, type LngLat } from "@semaruang/engine";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useId, useRef, useState } from "react";
+import { koordinat } from "@/lib/format";
+import { GalatApi, kirim } from "@/lib/klien";
+import { idPerangkat, simpanKode } from "@/lib/perangkat";
+import { cn } from "@/lib/utils";
+import { ChipKasus } from "../app/kasus";
+import { KotakGalat } from "../app/keadaan";
+import { kelasSekunder, LangkahWizard } from "../app/kontrol";
+import { Ikon } from "../ikon";
+import { PetaPilih } from "../peta/peta-pilih";
+import { PilButton } from "../ui/liquid-glass-button";
+
+// Lapor 3 langkah tanpa login (M5): titik → foto + jenis → kode lacak.
+
+const LANGKAH = ["Titik", "Bukti", "Kode lacak"];
+
+export const JENIS: { nilai: JenisDugaan; label: string }[] = [
+  { nilai: "bangunan_dekat_sungai", label: "Bangunan dekat sungai" },
+  { nilai: "tanpa_izin", label: "Bangunan tanpa izin" },
+  { nilai: "alih_fungsi_lahan", label: "Alih fungsi lahan" },
+  { nilai: "pungutan_tidak_resmi", label: "Pungutan tidak resmi" },
+  { nilai: "lainnya", label: "Lainnya" },
+];
+
+const BATAS_FOTO = 3 * 1024 * 1024;
+const BATAS_DESKRIPSI = 1000;
+
+function titikDariParam(v: string | null): LngLat | null {
+  if (!v) return null;
+  const [lng, lat] = v.split(",").map(Number);
+  return Number.isFinite(lng) && Number.isFinite(lat) ? [lng!, lat!] : null;
+}
+
+export function FormLapor() {
+  const sp = useSearchParams();
+  const idDes = useId();
+  const [langkah, setLangkah] = useState(0);
+  const [titik, setTitik] = useState<LngLat | null>(() => titikDariParam(sp.get("titik")));
+  const [jenis, setJenis] = useState<JenisDugaan | null>(() => {
+    const j = sp.get("jenis");
+    return JENIS.some((x) => x.nilai === j) ? (j as JenisDugaan) : null;
+  });
+  const [deskripsi, setDeskripsi] = useState("");
+  const [foto, setFoto] = useState<File | null>(null);
+  const [pratinjau, setPratinjau] = useState<string | null>(null);
+  const [galatFoto, setGalatFoto] = useState<string | null>(null);
+  const [mengirim, setMengirim] = useState(false);
+  const [galat, setGalat] = useState<GalatApi | null>(null);
+  const [hasil, setHasil] = useState<CreateReportResponse | null>(null);
+  const [gps, setGps] = useState<"diam" | "mencari" | "gagal">("diam");
+  const inputFoto = useRef<HTMLInputElement>(null);
+
+  // URL pratinjau dilepas saat diganti atau halaman ditutup
+  useEffect(() => () => void (pratinjau && URL.revokeObjectURL(pratinjau)), [pratinjau]);
+
+  function pilihFoto(f: File | undefined) {
+    setGalatFoto(null);
+    if (!f) return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(f.type)) return setGalatFoto("Foto harus JPEG, PNG, atau WebP.");
+    if (f.size > BATAS_FOTO) return setGalatFoto("Ukuran foto maksimal 3 MB.");
+    setFoto(f);
+    setPratinjau(URL.createObjectURL(f));
+  }
+
+  function lokasiSaya() {
+    if (!navigator.geolocation) return setGps("gagal");
+    setGps("mencari");
+    navigator.geolocation.getCurrentPosition(
+      (p) => {
+        setTitik([p.coords.longitude, p.coords.latitude]);
+        setGps("diam");
+      },
+      () => setGps("gagal"),
+      { enableHighAccuracy: true, timeout: 10000 },
+    );
+  }
+
+  async function kirimLaporan() {
+    if (!titik || !jenis) return;
+    setMengirim(true);
+    setGalat(null);
+    const f = new FormData();
+    f.set("titik", JSON.stringify(titik));
+    f.set("jenis", jenis);
+    f.set("deskripsi", deskripsi.trim());
+    f.set("device_id", idPerangkat());
+    if (foto) f.set("foto", foto);
+    try {
+      const r = await kirim<CreateReportResponse>("/api/reports", f);
+      simpanKode(r.kode_lacak);
+      setHasil(r);
+      setLangkah(2);
+    } catch (e) {
+      setGalat(e instanceof GalatApi ? e : new GalatApi(0, "galat", "Laporan gagal dikirim."));
+    } finally {
+      setMengirim(false);
+    }
+  }
+
+  return (
+    <div className="flex flex-col gap-8">
+      <LangkahWizard langkah={LANGKAH} aktif={langkah} onPilih={hasil ? undefined : setLangkah} />
+
+      {langkah === 0 && (
+        <section aria-labelledby="judul-titik" className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+          <div className="flex flex-col gap-3">
+            <h2 id="judul-titik" className="text-h3 text-ink">
+              Di mana lokasinya?
+            </h2>
+            <PetaPilih titik={titik} onPilih={setTitik} />
+          </div>
+          <div className="flex flex-col gap-4 lg:pt-[52px]">
+            <button type="button" onClick={lokasiSaya} disabled={gps === "mencari"} className={cn(kelasSekunder, "w-fit")}>
+              <Ikon nama="map-pin" ukuran={16} />
+              {gps === "mencari" ? "Mencari lokasi…" : "Pakai lokasi saya"}
+            </button>
+            {gps === "gagal" && <p className="text-label-s text-[var(--color-status-verifikasi-fg)]">Lokasi tidak bisa dibaca. Pilih di peta saja.</p>}
+            {titik && (
+              <p className="flex flex-col gap-1 text-body-s text-ink-2">
+                Titik terpilih
+                <span className="font-mono text-data-m text-ink">{koordinat(titik)}</span>
+              </p>
+            )}
+            <PilButton type="button" disabled={!titik} onClick={() => setLangkah(1)} className="h-12 w-fit px-6">
+              Lanjut
+              <Ikon nama="arrow-right" ukuran={16} />
+            </PilButton>
+          </div>
+        </section>
+      )}
+
+      {langkah === 1 && (
+        <section aria-labelledby="judul-bukti" className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
+          <div className="flex flex-col gap-7">
+            <h2 id="judul-bukti" className="text-h3 text-ink">
+              Apa yang kamu lihat?
+            </h2>
+
+            <fieldset className="flex flex-col gap-2">
+              <legend className="mb-2 text-label-s text-ink-2">Jenis dugaan</legend>
+              <div className="flex flex-wrap gap-2">
+                {JENIS.map((j) => (
+                  <label
+                    key={j.nilai}
+                    className={cn(
+                      "cursor-pointer rounded-full border px-4 py-2 text-label-m transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-focus",
+                      jenis === j.nilai ? "border-transparent bg-inverse text-ink-inverse" : "border-line-strong text-ink hover:border-ink-3",
+                    )}
+                  >
+                    <input type="radio" name="jenis" value={j.nilai} className="sr-only" checked={jenis === j.nilai} onChange={() => setJenis(j.nilai)} />
+                    {j.label}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor={idDes} className="text-label-s text-ink-2">
+                Keterangan (opsional)
+              </label>
+              <textarea
+                id={idDes}
+                rows={4}
+                maxLength={BATAS_DESKRIPSI}
+                value={deskripsi}
+                onChange={(e) => setDeskripsi(e.target.value)}
+                placeholder="mis. Pondasi baru dicor tepat di bibir sungai sejak minggu lalu."
+                className="resize-none rounded-md border border-line-strong bg-surface px-3.5 py-3 text-body-m text-ink outline-none placeholder:text-ink-3 focus:border-focus focus:ring-1 focus:ring-focus"
+              />
+              <p className="text-right font-mono text-data-s text-ink-3">
+                {deskripsi.length}/{BATAS_DESKRIPSI}
+              </p>
+              <p className="text-label-s text-ink-3">Jangan tulis nama orang atau data pribadi.</p>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-2">
+              <p className="text-label-s text-ink-2">Foto (opsional)</p>
+              <button
+                type="button"
+                onClick={() => inputFoto.current?.click()}
+                className="group relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-[20px] border border-dashed border-line-strong text-ink-2 transition-colors hover:border-ink-3"
+              >
+                {pratinjau ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={pratinjau} alt="Pratinjau foto bukti" className="absolute inset-0 h-full w-full object-cover" />
+                ) : (
+                  <span className="flex flex-col items-center gap-2 text-label-m">
+                    <Ikon nama="camera" ukuran={24} />
+                    Ambil atau pilih foto
+                  </span>
+                )}
+              </button>
+              <input
+                ref={inputFoto}
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                capture="environment"
+                className="sr-only"
+                tabIndex={-1}
+                onChange={(e) => pilihFoto(e.target.files?.[0])}
+              />
+              {foto && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFoto(null);
+                    setPratinjau(null);
+                  }}
+                  className="w-fit text-label-s text-ink-3 underline underline-offset-2 hover:text-ink"
+                >
+                  Hapus foto
+                </button>
+              )}
+              {galatFoto && <p className="text-label-s text-[var(--color-status-pelanggaran-fg)]">{galatFoto}</p>}
+              <p className="text-label-s text-ink-3">Metadata lokasi di foto dihapus otomatis. Hindari memotret wajah dan pelat nomor.</p>
+            </div>
+
+            {galat && <KotakGalat galat={galat} />}
+            <div className="flex flex-wrap gap-2">
+              <button type="button" onClick={() => setLangkah(0)} className={kelasSekunder}>
+                <Ikon nama="arrow-left" ukuran={16} />
+                Titik
+              </button>
+              <PilButton type="button" disabled={!jenis || mengirim} onClick={kirimLaporan} className="h-11 px-5">
+                {mengirim ? "Mengirim…" : "Kirim laporan"}
+              </PilButton>
+            </div>
+            <p className="text-label-s text-ink-3">Tanpa akun. Batas {BATAS_LAPORAN_HARIAN} laporan per perangkat per hari.</p>
+          </div>
+        </section>
+      )}
+
+      {langkah === 2 && hasil && <KodeLacak hasil={hasil} />}
+    </div>
+  );
+}
+
+function KodeLacak({ hasil }: { hasil: CreateReportResponse }) {
+  const [tersalin, setTersalin] = useState(false);
+  return (
+    <section aria-labelledby="judul-kode" className="flex max-w-[640px] animate-[naik_600ms_var(--ease-out)_both] flex-col gap-6">
+      <div className="flex flex-col gap-2">
+        <h2 id="judul-kode" className="text-h3 text-ink">
+          Laporan tercatat di log publik.
+        </h2>
+        <p className="text-body-m text-ink-2">Simpan kode ini untuk melacak statusnya. Tanpa akun, kode ini satu-satunya kunci.</p>
+      </div>
+      <div className="bingkai-aurora rounded-[24px] p-[1.5px]">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-[23px] bg-surface px-6 py-5">
+          <span className="font-mono text-[32px] leading-none font-medium tracking-[0.04em] text-ink sm:text-[40px]">{hasil.kode_lacak}</span>
+          <button
+            type="button"
+            onClick={() => {
+              navigator.clipboard?.writeText(hasil.kode_lacak).then(() => setTersalin(true));
+            }}
+            className={kelasSekunder}
+          >
+            <Ikon nama={tersalin ? "check" : "copy"} ukuran={16} />
+            {tersalin ? "Tersalin" : "Salin"}
+          </button>
+        </div>
+      </div>
+      <div className="flex items-center gap-3 text-body-s text-ink-2">
+        Status sekarang <ChipKasus status={hasil.status} />
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <PilButton asChild className="h-11 px-5">
+          <Link href={`/lacak/${hasil.kode_lacak}`}>
+            Lacak laporan
+            <Ikon nama="arrow-right" ukuran={16} />
+          </Link>
+        </PilButton>
+        <Link href="/peta" className={kelasSekunder}>
+          Kembali ke peta
+        </Link>
+      </div>
+    </section>
+  );
+}
