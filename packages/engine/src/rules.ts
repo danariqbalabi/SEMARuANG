@@ -13,8 +13,10 @@ export const DASAR = {
     status_verifikasi: "cek",
   },
   lereng: {
-    rujukan: "Keppres 32/1990 dan Perda RTRW Kota Semarang: lereng > 40% sebagai kriteria kawasan lindung",
-    status_verifikasi: "cek",
+    rujukan:
+      "Perda Kota Semarang 14/2011 tentang RTRW Pasal 59 ayat (1): kawasan berkelerengan di atas 40% berfungsi lindung (resapan air); Keppres 32/1990 Pasal 8 huruf b: lereng lapangan 40% atau lebih sebagai kriteria hutan lindung",
+    url: "https://peraturan.bpk.go.id/Download/333246/Kota%20Semarang%20Perda%2014%202011.pdf",
+    status_verifikasi: "terverifikasi",
   },
   kdb: {
     rujukan: "Ketentuan intensitas pemanfaatan ruang RDTR Kota Semarang (KDB maksimum per zona)",
@@ -25,12 +27,16 @@ export const DASAR = {
     status_verifikasi: "cek",
   },
   pbg: {
-    rujukan: "PP 16/2021 tentang Peraturan Pelaksanaan UU 28/2002 tentang Bangunan Gedung, dan ketentuan SIMBG",
+    rujukan:
+      "PP 16/2021 Pasal 253: alur pendaftaran SIMBG, pemeriksaan standar teknis, pernyataan pemenuhan standar teknis (konsultasi tanpa biaya), dokumen rencana teknis (arsitektur, struktur, utilitas). Dokumen KKPR, NIB, dan dokumen lingkungan di checklist belum dicocokkan ke pasal",
+    url: "https://peraturan.bpk.go.id/Details/161846/pp-no-16-tahun-2021",
     status_verifikasi: "cek",
   },
   retribusi: {
-    rujukan: "Perda Pajak Daerah dan Retribusi Daerah Kota Semarang (turunan PP 16/2021), nomor dan indeks belum dicek",
-    status_verifikasi: "cek",
+    rujukan:
+      "Perda Kota Semarang 10/2023 tentang Pajak Daerah dan Retribusi Daerah sebagaimana diubah Perda 4/2025 (diundangkan 18 Juni 2025), Lampiran III angka 1 (Pelayanan Persetujuan Bangunan Gedung)",
+    url: "https://peraturan.bpk.go.id/Details/322467/perda-kota-semarang-no-4-tahun-2025",
+    status_verifikasi: "terverifikasi",
   },
 } as const satisfies Record<string, DasarHukum>;
 
@@ -89,3 +95,40 @@ export const HIDRO = {
    */
   batas_luas_rasional_km2: 2.5,
 } as const;
+
+/**
+ * Retribusi PBG Kota Semarang. Sumber: Perda Kota Semarang 4/2025 (mengubah Perda 10/2023), Lampiran III angka 1; angka sama dengan versi 2023
+ * (SHST huruf B, Ilo huruf C, tabel It huruf D, tabel Ibg huruf E, koefisien lantai huruf F).
+ * Rumus: Nr = LLt × (Ilo × SHST) × It × Ibg;  It = If × Σ(bp × Ip) × Fm.
+ */
+export const RETRIBUSI_PBG = {
+  shst_rp_m2: 6_020_000,
+  indeks_lokalitas: 0.005,
+  indeks_bg_terbangun_baru: 1,
+  /** Bobot parameter (bp) */
+  bobot: { kompleksitas: 0.3, permanensi: 0.2, ketinggian: 0.5 },
+  /** Indeks parameter (Ip): sederhana 1 / tidak sederhana 2; non-permanen 1 / permanen 2 */
+  indeks_kompleksitas: { sederhana: 1, tidak_sederhana: 2 },
+  indeks_permanensi: { non_permanen: 1, permanen: 2 },
+  /** Faktor kepemilikan Fm: perorangan atau badan usaha = 1 (negara = 0, tidak dipakai di simulasi) */
+  fm_swasta: 1,
+  /** Indeks fungsi (If). Hunian: LLt < 100 m² = 0,15, di atasnya 0,17. Campuran: LLt < 500 m² = 0,6, di atasnya 0,8. */
+  indeks_fungsi: {
+    hunian: { kecil: 0.15, besar: 0.17, batas_m2: 100 },
+    usaha: 0.7,
+    campuran: { kecil: 0.6, besar: 0.8, batas_m2: 500 },
+  },
+  /** Koefisien jumlah lantai (KL), indeks 0 = lantai 1. Lantai > 60: 1,862 + 0,003 × (n − 60). */
+  koefisien_lantai: [
+    1, 1.09, 1.12, 1.135, 1.162, 1.197, 1.236, 1.265, 1.299, 1.333, 1.364, 1.393, 1.42, 1.445, 1.468, 1.489, 1.508, 1.525, 1.541, 1.556,
+    1.57, 1.584, 1.597, 1.61, 1.622, 1.634, 1.645, 1.656, 1.666, 1.676, 1.686, 1.695, 1.704, 1.713, 1.722, 1.73, 1.738, 1.746, 1.754,
+    1.761, 1.768, 1.775, 1.782, 1.789, 1.795, 1.801, 1.807, 1.813, 1.818, 1.823, 1.828, 1.833, 1.837, 1.841, 1.845, 1.849, 1.853,
+    1.856, 1.859, 1.862,
+  ],
+} as const;
+
+export function koefisienLantai(n: number): number {
+  const lantai = Math.max(1, Math.floor(n));
+  if (lantai <= 60) return RETRIBUSI_PBG.koefisien_lantai[lantai - 1]!;
+  return 1.862 + 0.003 * (lantai - 60);
+}

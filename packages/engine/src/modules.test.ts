@@ -3,7 +3,7 @@ import { buatEvent, buatKunciBaru, jcs, kunciPublik, tandatanganiCheckpoint, ver
 import { DATA_UJI, ORIGIN } from "./fixtures";
 import { geserTitik } from "./geo";
 import { debitRasional, intensitasHujan, kapasitasSaluran, koefLimpasan, simulasi, waktuKonsentrasi } from "./hydro";
-import { praCekPBG } from "./precheck";
+import { estimasiRetribusi, praCekPBG } from "./precheck";
 import { buatKodeLacak, sinyalAnomali, tenggatSLA } from "./reports";
 import { lerengDariElevasi, lerengDariTile, tileIdFor } from "./slope";
 import type { Checkpoint, StatusEvent } from "../types";
@@ -55,8 +55,16 @@ describe("pra-cek PBG", () => {
     expect(r.potensi_penolakan.some((p) => p.cara_perbaikan.includes("Geser tapak"))).toBe(true);
     expect(r.potensi_penolakan.some((p) => p.cara_perbaikan.includes("80 m²"))).toBe(true);
     expect(r.checklist.every((c) => c.dasar_hukum.rujukan.length > 0)).toBe(true);
-    expect(r.retribusi.total_rp).toBe(Math.round(300 * 0.005 * 5_000_000 * 0.5 * 1 * 1));
-    expect(r.retribusi.parameter.every((p) => p.nilai_contoh)).toBe(true);
+    // 300 m² LLt (hunian ≥ 100 m²: If 0,17), 2 lantai (KL 1,09): Σbp·Ip = 0,3·1 + 0,2·2 + 0,5·1,09 = 1,245
+    expect(r.retribusi.total_rp).toBe(Math.round(300 * 0.005 * 6_020_000 * 0.17 * 1.245));
+    expect(r.retribusi.parameter.every((p) => !p.nilai_contoh)).toBe(true);
+  });
+  it("retribusi mereproduksi contoh di Lampiran Perda Semarang 10/2023 (dengan SHST contoh Rp 5.340.000)", () => {
+    const skala = 5_340_000 / 6_020_000;
+    const rumah = estimasiRetribusi({ titik: ORIGIN, fungsi: "hunian", luas_lahan_m2: 100, luas_lantai_dasar_m2: 36, jumlah_lantai: 1 });
+    expect(Math.round(rumah.total_rp * skala)).toBe(173_016);
+    const restoran = estimasiRetribusi({ titik: ORIGIN, fungsi: "usaha", luas_lahan_m2: 400, luas_lantai_dasar_m2: 246, jumlah_lantai: 3, kompleksitas: "tidak_sederhana" });
+    expect(Math.abs(Math.round(restoran.total_rp * skala) - 21_517_423)).toBeLessThanOrEqual(2);
   });
   it("rencana jauh dari sungai, KDB dalam batas → layak", () => {
     const titik = geserTitik(ORIGIN, 1400, 300);
