@@ -30,9 +30,32 @@ export const DASAR = {
   },
   pbg: {
     rujukan:
-      "PP 16/2021 Pasal 253: ayat (7) pendaftaran, pemeriksaan pemenuhan standar teknis, pernyataan pemenuhan standar teknis; ayat (8) konsultasi tanpa biaya; ayat (9)-(10) pendaftaran lewat SIMBG dengan data pemohon/pemilik, data bangunan gedung, dan dokumen rencana teknis. Pasal 19: peruntukan dan intensitas dimuat dalam KRK berdasarkan RDTR. KKPR, NIB, dan dokumen lingkungan tidak diatur PP 16/2021 (berasal dari regulasi tata ruang, perizinan berusaha, dan lingkungan hidup)",
+      "PP 16/2021 Pasal 253 ayat (7)-(10): pendaftaran lewat SIMBG (data pemohon/pemilik, data bangunan gedung, dokumen rencana teknis), pemeriksaan pemenuhan standar teknis, pernyataan pemenuhan standar teknis; konsultasi tanpa biaya (ayat 8). Pasal 255 ayat (1): pemeriksaan dokumen arsitektur, lalu struktur, mekanikal, elektrikal, plambing",
     url: "https://peraturan.bpk.go.id/Details/161846/pp-no-16-tahun-2021",
-    status_verifikasi: "cek",
+    status_verifikasi: "terverifikasi",
+  },
+  konsultasi_pbg: {
+    rujukan:
+      "PP 16/2021 Pasal 254 ayat (8): pemeriksaan oleh TPA paling banyak 5 kali dalam paling lama 28 hari kerja; Pasal 257 ayat (1): rumah tinggal tunggal 1 lantai ≤ 72 m² atau 2 lantai ≤ 90 m² (diperiksa TPT) paling lama 5 hari kerja",
+    url: "https://peraturan.bpk.go.id/Details/161846/pp-no-16-tahun-2021",
+    status_verifikasi: "terverifikasi",
+  },
+  kkpr: {
+    rujukan:
+      "PP 21/2021 Pasal 116-118: KKPR kegiatan nonberusaha lewat konfirmasi atau persetujuan KKPR, konfirmasi berdasarkan RDTR; PP 28/2025 Pasal 12 ayat (1) huruf a: KKPR persyaratan dasar perizinan berusaha",
+    url: "https://peraturan.go.id/files3/pp-no-21-tahun-2021_asli.pdf",
+    status_verifikasi: "terverifikasi",
+  },
+  nib: {
+    rujukan: "PP 28/2025 Pasal 206 ayat (1) dan (4): NIB wajib dimiliki setiap pelaku usaha sebagai identitas registrasi kegiatan usaha",
+    url: "https://jdih.kemenkeu.go.id/api/download/b71d04f2-c2be-4eaa-9637-c944ae584f46/2025PP028.pdf",
+    status_verifikasi: "terverifikasi",
+  },
+  lingkungan: {
+    rujukan:
+      "PP 28/2025 Pasal 12 ayat (1) huruf b dan Pasal 78 ayat (2)-(3): persetujuan lingkungan berdasarkan Amdal, UKL-UPL, atau SPPL sesuai dampak usaha/kegiatan",
+    url: "https://jdih.kemenkeu.go.id/api/download/b71d04f2-c2be-4eaa-9637-c944ae584f46/2025PP028.pdf",
+    status_verifikasi: "terverifikasi",
   },
   retribusi: {
     rujukan:

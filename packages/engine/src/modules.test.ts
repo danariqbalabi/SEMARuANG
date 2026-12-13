@@ -71,6 +71,15 @@ describe("pra-cek PBG", () => {
     const r = praCekPBG({ titik, fungsi: "usaha", luas_lahan_m2: 500, luas_lantai_dasar_m2: 250, jumlah_lantai: 3 }, DATA_UJI, null);
     expect(r.kelayakan_awal).toBe("layak");
     expect(r.checklist.some((c) => c.dokumen.includes("NIB"))).toBe(true);
+    expect(r.checklist.every((c) => c.dasar_hukum.status_verifikasi === "terverifikasi")).toBe(true);
+    expect(r.tahapan.find((t) => t.nama.includes("Konsultasi"))?.estimasi_hari_kerja).toBe(28);
+  });
+  it("rumah tinggal kecil (1 lantai ≤ 72 m²) → konsultasi TPT maksimal 5 hari kerja", () => {
+    const titik = geserTitik(ORIGIN, 1400, 300);
+    const r = praCekPBG({ titik, fungsi: "hunian", luas_lahan_m2: 120, luas_lantai_dasar_m2: 60, jumlah_lantai: 1 }, DATA_UJI, null);
+    const k = r.tahapan.find((t) => t.nama.includes("Konsultasi"));
+    expect(k?.nama).toContain("TPT");
+    expect(k?.estimasi_hari_kerja).toBe(5);
   });
 });
 

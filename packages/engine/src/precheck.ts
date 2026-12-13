@@ -1,5 +1,5 @@
 // Pra-cek PBG (M3): kelayakan awal, potensi penolakan, checklist, tahapan, estimasi retribusi.
-// Retribusi mengikuti Perda Kota Semarang 10/2023 jo. 4/2025 Lampiran III angka 1 (terverifikasi); checklist dokumen masih [cek].
+// Retribusi mengikuti Perda Kota Semarang 10/2023 jo. 4/2025 Lampiran III angka 1 (terverifikasi). Checklist dan tahapan: PP 16/2021, PP 21/2021, PP 28/2025.
 import type {
   CheckItem,
   DasarHukum,
@@ -18,8 +18,8 @@ import { AMBANG_SKOR, DASAR, LERENG, RETRIBUSI_PBG, koefisienLantai } from "./ru
 const PBG: DasarHukum = DASAR.pbg;
 
 const CHECKLIST_UMUM = [
-  { dokumen: "Data pemohon dan bukti kepemilikan / hak atas tanah", dasar_hukum: PBG },
-  { dokumen: "Konfirmasi KKPR (Kesesuaian Kegiatan Pemanfaatan Ruang)", dasar_hukum: PBG },
+  { dokumen: "Data pemohon/pemilik dan data bangunan gedung (termasuk bukti hak atas tanah)", dasar_hukum: PBG },
+  { dokumen: "Konfirmasi KKPR (Kesesuaian Kegiatan Pemanfaatan Ruang)", dasar_hukum: DASAR.kkpr },
   { dokumen: "Gambar situasi / rencana tapak (site plan)", dasar_hukum: PBG },
   { dokumen: "Dokumen rencana arsitektur", dasar_hukum: PBG },
   { dokumen: "Dokumen rencana struktur", dasar_hukum: PBG },
@@ -29,22 +29,35 @@ const CHECKLIST_UMUM = [
 const CHECKLIST_FUNGSI: Record<FungsiBangunan, typeof CHECKLIST_UMUM> = {
   hunian: [],
   usaha: [
-    { dokumen: "Nomor Induk Berusaha (NIB)", dasar_hukum: PBG },
-    { dokumen: "Dokumen lingkungan sesuai skala (SPPL / UKL-UPL / Amdal)", dasar_hukum: PBG },
+    { dokumen: "Nomor Induk Berusaha (NIB)", dasar_hukum: DASAR.nib },
+    { dokumen: "Persetujuan lingkungan sesuai dampak (SPPL / UKL-UPL / Amdal)", dasar_hukum: DASAR.lingkungan },
   ],
   campuran: [
-    { dokumen: "Nomor Induk Berusaha (NIB) untuk bagian usaha", dasar_hukum: PBG },
-    { dokumen: "Dokumen lingkungan sesuai skala (SPPL / UKL-UPL / Amdal)", dasar_hukum: PBG },
+    { dokumen: "Nomor Induk Berusaha (NIB) untuk bagian usaha", dasar_hukum: DASAR.nib },
+    { dokumen: "Persetujuan lingkungan sesuai dampak (SPPL / UKL-UPL / Amdal)", dasar_hukum: DASAR.lingkungan },
   ],
 };
 
-const TAHAPAN: PreCheckResult["tahapan"] = [
-  { nama: "Pendaftaran dan unggah dokumen di SIMBG", estimasi_hari_kerja: null, dasar_hukum: PBG },
-  { nama: "Konsultasi perencanaan dengan TPA/TPT", estimasi_hari_kerja: null, dasar_hukum: PBG },
-  { nama: "Pernyataan pemenuhan standar teknis dan penetapan retribusi", estimasi_hari_kerja: null, dasar_hukum: PBG },
-  { nama: "Pembayaran retribusi", estimasi_hari_kerja: null, dasar_hukum: DASAR.retribusi },
-  { nama: "Penerbitan PBG", estimasi_hari_kerja: null, dasar_hukum: PBG },
-];
+/** Rumah tinggal tunggal kecil diperiksa TPT (PP 16/2021 Pasal 254 ayat 3, Pasal 257 ayat 1). */
+function rumahKecil(input: PreCheckInput): boolean {
+  if (input.fungsi !== "hunian") return false;
+  const total = input.luas_lantai_dasar_m2 * input.jumlah_lantai;
+  return (input.jumlah_lantai === 1 && total <= 72) || (input.jumlah_lantai === 2 && total <= 90);
+}
+
+function tahapan(input: PreCheckInput): PreCheckResult["tahapan"] {
+  return [
+    { nama: "Pendaftaran dan unggah dokumen di SIMBG", estimasi_hari_kerja: null, dasar_hukum: PBG },
+    {
+      nama: rumahKecil(input) ? "Konsultasi perencanaan dengan TPT (maksimal)" : "Konsultasi perencanaan dengan TPA (maksimal)",
+      estimasi_hari_kerja: rumahKecil(input) ? 5 : 28,
+      dasar_hukum: DASAR.konsultasi_pbg,
+    },
+    { nama: "Pernyataan pemenuhan standar teknis dan penetapan retribusi", estimasi_hari_kerja: null, dasar_hukum: PBG },
+    { nama: "Pembayaran retribusi", estimasi_hari_kerja: null, dasar_hukum: DASAR.retribusi },
+    { nama: "Penerbitan PBG", estimasi_hari_kerja: null, dasar_hukum: PBG },
+  ];
+}
 
 /** Retribusi PBG per Perda Kota Semarang 10/2023 jo. 4/2025 Lampiran III angka 1 (angka di RETRIBUSI_PBG, rules.ts). */
 export function estimasiRetribusi(input: PreCheckInput): PreCheckResult["retribusi"] {
@@ -161,7 +174,7 @@ export function praCekPBG(input: PreCheckInput, data: EngineData, lereng: SlopeR
     kdb_rencana: bulat(kdb_rencana),
     potensi_penolakan: potensiPenolakan(pemeriksaan.pemeriksaan, input),
     checklist,
-    tahapan: TAHAPAN,
+    tahapan: tahapan(input),
     retribusi: estimasiRetribusi(input),
   };
 }
