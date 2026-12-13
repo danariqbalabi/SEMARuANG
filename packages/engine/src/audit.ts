@@ -5,6 +5,13 @@ import type { Checkpoint, IntegrityResult, StatusEvent } from "../types";
 
 export const GENESIS_HASH = "0".repeat(64);
 
+/**
+ * Kunci publik checkpoint yang dipublikasikan di README dan riwayat git.
+ * Browser memverifikasi dengan kunci ini, bukan kunci yang dikirim server,
+ * supaya server yang dibobol tidak bisa mengganti kunci diam-diam.
+ */
+export const PUBKEY_CHECKPOINT = "ca1d8254b6e887dabf845a751192511efc9da162c8df4195c23a00f32c5e5191";
+
 /** Kanonikalisasi JSON (RFC 8785 / JCS) untuk nilai JSON biasa */
 export function jcs(value: unknown): string {
   if (value === null || typeof value === "boolean") return JSON.stringify(value);

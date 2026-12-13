@@ -39,6 +39,10 @@ const RINGKAS: Tautan[] = [
   { href: REPO, label: "Kode sumber", luar: true },
 ];
 
+/** Batasan wajib (README + kaki): ringkas, tapi selalu tampil */
+const BATASAN =
+  "Batasan: registri PBG adalah sandbox (SIMBG belum punya API publik). Status adalah indikasi yang perlu diverifikasi instansi, bukan putusan hukum. Simulator hidrologi bersifat edukatif. Log audit terlindungi anchor sampai checkpoint terakhir.";
+
 const kaca =
   "relative overflow-hidden border border-white/[0.08] bg-[#0d181b]/45 shadow-[inset_0_1px_0_rgb(255_255_255/0.06),0_30px_80px_-40px_rgb(0_0_0/0.9)] backdrop-blur-xl backdrop-saturate-150";
 
@@ -86,7 +90,9 @@ export function KakiSitus({ ringkas = false }: { ringkas?: boolean }) {
               ))}
             </ul>
           </nav>
+          <p className="relative text-[11px] leading-snug text-white/45 sm:hidden">{BATASAN}</p>
         </div>
+        <p className="mx-auto mt-2 hidden max-w-[1200px] px-5 text-[11px] leading-snug text-white/45 sm:block">{BATASAN}</p>
       </footer>
     );
 
@@ -115,6 +121,8 @@ export function KakiSitus({ ringkas = false }: { ringkas?: boolean }) {
             </nav>
           ))}
         </div>
+
+        <p className="relative mt-10 max-w-[760px] border-t border-white/[0.08] pt-5 text-[12px] leading-relaxed text-white/45">{BATASAN}</p>
 
         {/* wordmark besar yang tenggelam ke dasar panel */}
         <div

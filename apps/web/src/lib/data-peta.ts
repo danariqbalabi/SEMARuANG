@@ -53,9 +53,9 @@ export async function lerengDi(titik: LngLat): Promise<SlopeResult | null> {
   });
 }
 
-/** Proyek seed menyimpan lereng tetap (bukan hasil ukur); tandai sebagai "simulasi". */
+/** Lereng proyek seed sudah diambil dari grid DEMNAS saat build seed (scripts/build-seed.mts). */
 export const lerengProyek = (persen: number | null): SlopeResult | null =>
-  persen === null ? null : { persen, sumber: "simulasi", indikasi_kasar: false };
+  persen === null ? null : { persen, sumber: "demnas", indikasi_kasar: false };
 
 /** Batas kotak Kota Semarang, dipakai geocoder dan batas peta */
 export const KOTAK_SEMARANG = { barat: 110.27, selatan: -7.15, timur: 110.52, utara: -6.93 } as const;

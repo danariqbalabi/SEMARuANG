@@ -5,6 +5,7 @@ import {
   hitungHash,
   LABEL_STATUS_KASUS,
   LABEL_STATUS_KEPATUHAN,
+  PUBKEY_CHECKPOINT,
   verifikasiRantai,
   type AuditLogResponse,
   type CheckpointsResponse,
@@ -60,11 +61,32 @@ export function Integritas() {
   const [status, setStatus] = useState<Record<number, StatusBaris>>({});
   const [hasil, setHasil] = useState<IntegrityResult | null>(null);
   const [jalan, setJalan] = useState(false);
+  /** entri yang diubah di salinan lokal (simulasi pemalsuan; data asli tidak tersentuh) */
+  const [ubahan, setUbahan] = useState<StatusEvent | null>(null);
 
-  const events = log.data ? [...log.data.events].sort((a, b) => a.seq - b.seq) : [];
+  const asli = log.data ? [...log.data.events].sort((a, b) => a.seq - b.seq) : [];
+  const events = ubahan ? asli.map((e) => (e.seq === ubahan.seq ? ubahan : e)) : asli;
   const checkpoints = cp.data ? [...cp.data.checkpoints].sort((a, b) => a.seq - b.seq) : [];
+  const kunciBeda = !!cp.data?.pubkey && cp.data.pubkey !== PUBKEY_CHECKPOINT;
 
-  async function verifikasi() {
+  /** Ubah status satu entri yang sudah ter-anchor di salinan lokal, lalu verifikasi ulang */
+  function simulasiPemalsuan() {
+    const batas = checkpoints.at(-1)?.seq ?? Infinity;
+    const calon = asli.filter((e) => e.seq <= batas && e.to_status);
+    const target = calon[Math.floor(calon.length / 2)] ?? asli[0];
+    if (!target) return;
+    const palsu: StatusEvent["to_status"] = target.to_status === "selesai" ? "ditindaklanjuti" : "selesai";
+    const ganti = { ...target, to_status: palsu };
+    setUbahan(ganti);
+    void verifikasi(asli.map((e) => (e.seq === ganti.seq ? ganti : e)));
+  }
+
+  function kembalikan() {
+    setUbahan(null);
+    void verifikasi(asli);
+  }
+
+  async function verifikasi(events: StatusEvent[] = asli) {
     if (!log.data || !cp.data) return;
     setJalan(true);
     setHasil(null);
@@ -85,7 +107,7 @@ export function Integritas() {
       prev = e.hash;
       if (jeda) await new Promise((r) => setTimeout(r, jeda));
     }
-    setHasil(await verifikasiRantai(events, checkpoints, cp.data.pubkey));
+    setHasil(await verifikasiRantai(events, checkpoints, PUBKEY_CHECKPOINT));
     setJalan(false);
   }
 
@@ -130,14 +152,30 @@ export function Integritas() {
                 Rantai rusak di entri #{hasil.seq_rusak}
               </p>
               <p className="max-w-[560px] text-body-s text-ink-2">Penyebab: {ALASAN[hasil.alasan]}.</p>
+              {ubahan && (
+                <p className="max-w-[560px] text-body-s text-ink-3">
+                  Ini simulasi: status entri #{ubahan.seq} diubah di salinan lokal browser kamu, data asli tidak berubah.
+                </p>
+              )}
             </>
           )}
         </div>
         <div className="flex flex-wrap gap-2">
-          <PilButton type="button" onClick={verifikasi} disabled={!log.data || !cp.data || jalan} className="h-12 px-6">
+          <PilButton type="button" onClick={() => verifikasi(events)} disabled={!log.data || !cp.data || jalan} className="h-12 px-6">
             <Ikon nama="shield-check" ukuran={18} />
             {hasil ? "Verifikasi ulang" : "Verifikasi integritas"}
           </PilButton>
+          {log.data && asli.length > 0 && (
+            <button
+              type="button"
+              onClick={ubahan ? kembalikan : simulasiPemalsuan}
+              disabled={jalan || !cp.data}
+              className="inline-flex h-12 items-center gap-2 rounded-full border border-line-strong px-5 text-label-m text-ink hover:border-ink-3 disabled:opacity-50"
+            >
+              <Ikon nama={ubahan ? "shield-check" : "alert"} ukuran={16} />
+              {ubahan ? "Kembalikan data asli" : "Coba palsukan satu entri"}
+            </button>
+          )}
           {log.data && (
             <button
               type="button"
@@ -238,7 +276,12 @@ export function Integritas() {
           {cp.data?.pubkey && (
             <div className="flex flex-col gap-1.5">
               <p className="text-label-s text-ink-3">Kunci publik Ed25519</p>
-              <p className="rounded-[12px] bg-inset/60 px-3 py-2 tabular-nums text-data-s break-all text-ink-2">{cp.data.pubkey}</p>
+              <p className="rounded-[12px] bg-inset/60 px-3 py-2 tabular-nums text-data-s break-all text-ink-2">{PUBKEY_CHECKPOINT}</p>
+              <p className="text-label-s text-ink-3">
+                {kunciBeda
+                  ? "Peringatan: kunci dari server berbeda dengan kunci yang dipublikasikan di README. Verifikasi tetap memakai kunci README."
+                  : "Sama dengan kunci di README; browser memakai kunci ini, bukan kiriman server."}
+              </p>
             </div>
           )}
           {terakhir && (
