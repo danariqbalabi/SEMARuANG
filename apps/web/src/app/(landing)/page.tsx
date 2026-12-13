@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { Ikon } from "@/components/ikon";
-import { Logo } from "@/components/logo";
 import { LatarAurora } from "@/components/landing/aurora";
+import { KonturHero } from "@/components/landing/kontur-hero";
+import { LatarPola } from "@/components/landing/latar-pola";
+import { KakiSitus } from "@/components/app/kaki";
 import { CariLokasi } from "@/components/landing/cari-lokasi";
 import { KasusSampel } from "@/components/landing/sampel";
 import { Denah } from "@/components/landing/denah";
@@ -17,25 +19,6 @@ import { LiquidButton, PilButton } from "@/components/ui/liquid-glass-button";
 
 const SUMBER = ["RDTR Kota Semarang", "Permen PUPR 28/PRT/M/2015", "DEMNAS", "Registri PBG"];
 
-const KOLOM_FOOTER: { judul: string; tautan: { href: string; label: string; luar?: boolean }[] }[] = [
-  {
-    judul: "Aplikasi",
-    tautan: [
-      { href: "/peta", label: "Peta audit" },
-      { href: "/pra-cek", label: "Pra-cek PBG" },
-      { href: "/lapor", label: "Lapor" },
-      { href: "/izin-janggal", label: "Izin janggal" },
-      { href: "/integritas", label: "Integritas log" },
-    ],
-  },
-  {
-    judul: "Keterbukaan",
-    tautan: [
-      { href: "/data", label: "Data terbuka" },
-      { href: "https://github.com/danariqbalabi/SEMARuANG", label: "Kode sumber", luar: true },
-    ],
-  },
-];
 
 /** urutan muncul hero: blur → tajam sambil naik sedikit */
 function masuk(tunda: number): React.CSSProperties {
@@ -46,11 +29,14 @@ const judulBesar = "text-[40px] leading-[1.04] font-medium tracking-[-0.03em] te
 
 export default function Beranda() {
   return (
-    <main className="relative isolate overflow-x-clip text-white">
+    // -mt = tinggi header: hero (aurora + kontur) menembus ke belakang header kaca
+    <main className="relative isolate -mt-[68px] overflow-x-clip text-white">
       <LatarAurora />
+      <LatarPola />
 
       {/* hero */}
-      <section className="relative flex items-center px-5 pt-20 pb-16 md:pt-28 lg:min-h-[calc(100svh-260px)] lg:pt-16 lg:pb-12">
+      <section className="relative flex items-center px-5 pt-[148px] pb-16 md:pt-[180px] lg:min-h-[calc(100svh-192px)] lg:pt-[132px] lg:pb-12">
+        <KonturHero />
         <div className="relative z-10 mx-auto flex max-w-[760px] flex-col items-center text-center">
           <h1 className="text-[46px] leading-[1] font-medium tracking-[-0.035em] text-balance md:text-[76px]">
             {["Mau", "cek"].map((k, i) => (
@@ -143,7 +129,7 @@ export default function Beranda() {
       <section className="relative px-5 pb-28">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[520px] bg-[radial-gradient(55%_60%_at_50%_100%,rgb(108_203_207/0.18),transparent_70%)]"
+          className="pointer-events-none absolute inset-x-0 -bottom-40 -z-10 h-[720px] bg-[radial-gradient(45%_45%_at_50%_50%,rgb(108_203_207/0.14),transparent_100%)]"
         />
         <SaatTerlihat className="mx-auto flex max-w-[760px] flex-col items-center text-center">
           <h2 className={judulBesar} style={{ animation: "naik 700ms var(--ease-out) both" }}>
@@ -172,44 +158,7 @@ export default function Beranda() {
         </SaatTerlihat>
       </section>
 
-      <footer className="relative overflow-hidden border-t border-white/[0.06] px-5 pt-16">
-        <div className="mx-auto grid max-w-[1180px] grid-cols-[minmax(0,1fr)] gap-12 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
-          <div className="max-w-[360px]">
-            <Logo tinggi={56} />
-            <p className="mt-4 text-body-s text-white/55">
-              Audit publik perizinan bangunan dan tata ruang Kota Semarang.
-            </p>
-          </div>
-          {KOLOM_FOOTER.map((k) => (
-            <nav key={k.judul} aria-label={k.judul}>
-              <p className="text-label-s text-white/40">{k.judul}</p>
-              <ul className="mt-4 flex flex-col gap-2.5 text-body-s">
-                {k.tautan.map((t) => (
-                  <li key={t.href}>
-                    {t.luar ? (
-                      <a href={t.href} target="_blank" rel="noreferrer" className="rounded text-white/70 transition-colors hover:text-white">
-                        {t.label}
-                      </a>
-                    ) : (
-                      <Link href={t.href} className="rounded text-white/70 transition-colors hover:text-white">
-                        {t.label}
-                      </Link>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
-        </div>
-
-        {/* wordmark raksasa, terpotong di bawah */}
-        <div
-          aria-hidden
-          className="pointer-events-none mt-10 -mb-[4vw] flex justify-center opacity-[0.13] [mask-image:linear-gradient(to_bottom,black_20%,transparent_85%)] select-none"
-        >
-          <Logo tinggi="auto" className="w-[88vw] max-w-[1400px] grayscale" />
-        </div>
-      </footer>
+      <KakiSitus />
     </main>
   );
 }

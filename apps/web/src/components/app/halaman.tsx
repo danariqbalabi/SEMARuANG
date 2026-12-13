@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { KakiSitus } from "./kaki";
 
 // Kerangka halaman layar kerja (selain peta yang layar penuh): nama fitur + penjelasan singkat,
-// isi, lalu kaki berisi tautan.
+// isi, lalu kaki situs versi ringkas.
 
 export function Halaman({
   children,
@@ -70,24 +70,7 @@ function KataBerurut({ teks }: { teks: string }) {
 }
 
 export function KakiAplikasi() {
-  return (
-    <footer className="border-t border-line print:hidden">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-4 pt-8 pb-32 sm:px-6">
-        <div className="muncul-gulir-kecil flex flex-wrap items-center gap-x-5 gap-y-2 text-label-s text-ink-3">
-          <span>SEMARuANG</span>
-          <Link href="/data" className="hover:text-ink">
-            Data terbuka & sumber aturan
-          </Link>
-          <Link href="/instansi" className="hover:text-ink">
-            Kinerja instansi
-          </Link>
-          <a href="https://github.com/danariqbalabi/SEMARuANG" target="_blank" rel="noreferrer" className="hover:text-ink">
-            Kode sumber
-          </a>
-        </div>
-      </div>
-    </footer>
-  );
+  return <KakiSitus ringkas />;
 }
 
 /** Kotak kaca standar untuk satu kelompok isi */
