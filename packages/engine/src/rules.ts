@@ -19,7 +19,9 @@ export const DASAR = {
     status_verifikasi: "terverifikasi",
   },
   kdb: {
-    rujukan: "Ketentuan intensitas pemanfaatan ruang RDTR Kota Semarang (KDB maksimum per zona)",
+    rujukan:
+      "Ketentuan intensitas pemanfaatan ruang RDTR Kota Semarang (KDB maksimum per zona). Pembanding resmi: Perwal Kota Semarang 2/2024 RDTR Kecamatan Tugu Pasal 39 dan lampiran KDB (K-1 60%, R-1 60%, BA 0%). RDTR Banyumanik/Tembalang belum ditemukan berlaku; zona demo tetap SIMULASI",
+    url: "https://jdih.semarangkota.go.id/assets/public/data_dokumen/2024perwal333_002.pdf",
     status_verifikasi: "cek",
   },
   hidrologi: {
@@ -28,7 +30,7 @@ export const DASAR = {
   },
   pbg: {
     rujukan:
-      "PP 16/2021 Pasal 253: alur pendaftaran SIMBG, pemeriksaan standar teknis, pernyataan pemenuhan standar teknis (konsultasi tanpa biaya), dokumen rencana teknis (arsitektur, struktur, utilitas). Dokumen KKPR, NIB, dan dokumen lingkungan di checklist belum dicocokkan ke pasal",
+      "PP 16/2021 Pasal 253: ayat (7) pendaftaran, pemeriksaan pemenuhan standar teknis, pernyataan pemenuhan standar teknis; ayat (8) konsultasi tanpa biaya; ayat (9)-(10) pendaftaran lewat SIMBG dengan data pemohon/pemilik, data bangunan gedung, dan dokumen rencana teknis. Pasal 19: peruntukan dan intensitas dimuat dalam KRK berdasarkan RDTR. KKPR, NIB, dan dokumen lingkungan tidak diatur PP 16/2021 (berasal dari regulasi tata ruang, perizinan berusaha, dan lingkungan hidup)",
     url: "https://peraturan.bpk.go.id/Details/161846/pp-no-16-tahun-2021",
     status_verifikasi: "cek",
   },
