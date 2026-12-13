@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
 import { Ikon } from "../ikon";
-import { MetalButton } from "../ui/liquid-glass-button";
+import { PilButton } from "../ui/liquid-glass-button";
 
 // Satu pertanyaan, satu isian besar. Enter = lanjut ke peta.
 export function CariLokasi() {
@@ -48,10 +48,10 @@ export function CariLokasi() {
           aria-describedby={galat ? `${id}-galat` : undefined}
           className="min-w-0 flex-1 bg-transparent text-[18px] leading-7 text-ink caret-accent outline-none placeholder:text-ink-3 sm:text-[20px]"
         />
-        <MetalButton type="submit" className="h-11 px-5 sm:px-6">
+        <PilButton type="submit" className="h-11 px-5 sm:px-6">
           <span className="hidden sm:inline">Cek lokasi</span>
           <Ikon nama="arrow-right" ukuran={18} className="sm:hidden" label="Cek lokasi" />
-        </MetalButton>
+        </PilButton>
       </div>
       {galat && (
         <p id={`${id}-galat`} role="alert" className="mt-2 pl-5 text-body-s text-[var(--color-status-pelanggaran-fg)]">

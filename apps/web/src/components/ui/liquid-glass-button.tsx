@@ -2,11 +2,11 @@ import { Slot, Slottable } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-// Diadaptasi dari "liquid glass button" + "metal button" di 21st.dev (komponen komunitas).
+// Tombol kaca diadaptasi dari "liquid glass button" di 21st.dev (komponen komunitas).
 // Perubahan: warna ikut token SEMARuANG, cuma varian yang dipakai yang disimpan,
 // asChild beneran jalan (pakai Slottable, jadi bisa membungkus <Link>),
-// filter SVG dipasang sekali di layout (bukan per tombol), dan tombol logam
-// cukup pakai CSS (hover/tekan) tanpa state React.
+// dan filter SVG dipasang sekali di layout (bukan per tombol).
+// Tombol pil utama dibuat sendiri.
 
 /* ---------- liquid glass ---------- */
 
@@ -73,57 +73,42 @@ export function LiquidButton({
   );
 }
 
-/* ---------- logam ---------- */
+/* ---------- pil utama ---------- */
 
-const warnaLogam = {
-  hijau: {
-    luar: "bg-gradient-to-b from-[#0d3524] to-[#8fc89a]",
-    dalam: "bg-gradient-to-b from-[#e8f6ea] via-[#123a2a] to-[#d4eed8]",
-    tombol: "bg-gradient-to-b from-[#a8dbb0] to-[#4b8a58] text-[#f6fcf4] [text-shadow:0_-1px_0_rgb(18_66_38)]",
-  },
-  netral: {
-    luar: "bg-gradient-to-b from-[#000] to-[#a0a0a0]",
-    dalam: "bg-gradient-to-b from-[#fafafa] via-[#3e3e3e] to-[#e5e5e5]",
-    tombol: "bg-gradient-to-b from-[#b9b9b9] to-[#969696] text-white [text-shadow:0_-1px_0_rgb(80_80_80)]",
-  },
-} as const;
+/**
+ * Kelas tombol utama: pil terang di tema gelap, pil gelap di tema terang
+ * (bg-inverse ikut token). Kilau tipis di tepi atas, cahaya aurora lembut saat hover.
+ * Dipakai juga oleh components/tombol.tsx biar landing dan aplikasi seragam.
+ */
+export const kelasPil = cn(
+  "relative isolate inline-flex cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full whitespace-nowrap select-none",
+  "bg-inverse text-ink-inverse font-semibold",
+  "shadow-[inset_0_1px_0_rgb(255_255_255/0.6),inset_0_-1px_0_rgb(0_0_0/0.08),0_1px_2px_rgb(0_0_0/0.25)]",
+  "light:shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_1px_2px_rgb(0_0_0/0.2)]",
+  "transition-[scale,box-shadow,background-color] duration-300 ease-out",
+  "hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.6),0_0_0_1px_rgb(163_208_168/0.35),0_8px_28px_-6px_rgb(108_203_207/0.45)]",
+  "light:hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_0_0_1px_rgb(44_94_55/0.3),0_8px_24px_-8px_rgb(44_94_55/0.45)]",
+  "active:scale-[0.97] active:duration-100",
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus",
+  "disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0",
+  // kilau: garis cahaya tipis yang menyapu sekali saat hover
+  "before:pointer-events-none before:absolute before:inset-y-0 before:-left-1/2 before:w-1/3 before:-skew-x-12",
+  "before:bg-gradient-to-r before:from-transparent before:via-white/50 before:to-transparent before:opacity-0",
+  "light:before:via-white/15",
+  "hover:before:animate-[kilau-lewat_0.9s_ease-out_both] hover:before:opacity-100",
+);
 
-export function MetalButton({
+export function PilButton({
   className,
-  warna = "hijau",
+  ukuran,
   asChild = false,
   children,
   ...props
-}: React.ComponentProps<"button"> & { warna?: keyof typeof warnaLogam; asChild?: boolean }) {
+}: React.ComponentProps<"button"> & VariantProps<typeof ukuranCair> & { asChild?: boolean }) {
   const Comp = asChild ? Slot : "button";
-  const w = warnaLogam[warna];
   return (
-    <span
-      className={cn(
-        "group/logam relative inline-flex rounded-full p-[1.25px] shadow-[0_3px_8px_rgb(0_0_0/0.3)]",
-        "transition-[translate,box-shadow] duration-[250ms] ease-[cubic-bezier(0.1,0.4,0.2,1)]",
-        "hover:shadow-[0_6px_18px_rgb(0_0_0/0.35),0_0_24px_-6px_rgb(127_182_133/0.5)] has-[:active]:translate-y-[2px] has-[:active]:shadow-[0_1px_2px_rgb(0_0_0/0.3)]",
-        w.luar,
-      )}
-    >
-      <span aria-hidden className={cn("absolute inset-px rounded-full", w.dalam)} />
-      <Comp
-        className={cn(
-          "relative z-10 m-px inline-flex h-11 cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full px-6 text-label-m font-semibold whitespace-nowrap",
-          "transition-[scale,filter] duration-[250ms] ease-[cubic-bezier(0.1,0.4,0.2,1)] group-hover/logam:brightness-105 active:scale-[0.97]",
-          "disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0",
-          w.tombol,
-          className,
-        )}
-        {...props}
-      >
-        {/* kilau tipis di atas, makin terang saat hover */}
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-1/2 bg-gradient-to-b from-white/25 to-transparent opacity-60 transition-opacity duration-300 group-hover/logam:opacity-100"
-        />
-        <Slottable>{children}</Slottable>
-      </Comp>
-    </span>
+    <Comp className={cn(kelasPil, ukuranCair({ ukuran }), className)} {...props}>
+      <Slottable>{children}</Slottable>
+    </Comp>
   );
 }

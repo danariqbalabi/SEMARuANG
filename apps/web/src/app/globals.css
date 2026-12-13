@@ -375,6 +375,15 @@
     opacity: 0;
   }
 }
+/* kilau yang lewat sekali di tombol pil saat hover */
+@keyframes kilau-lewat {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 450% 0;
+  }
+}
 
 @layer base {
   html {

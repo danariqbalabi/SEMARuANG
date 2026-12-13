@@ -1,23 +1,22 @@
 import Link from "next/link";
 import type { ComponentProps } from "react";
 import { Ikon, type NamaIkon } from "./ikon";
+import { kelasPil } from "./ui/liquid-glass-button";
 
-// Tombol (Figma: Button, tinggi 44 px). Tekan = scale 0.97 tanpa bounce;
-// Primary pakai kilau + bayangan aksen, secondary pakai kaca (keputusan 13 Des, di luar Figma).
+// Tombol (Figma: Button, tinggi 44 px). Tekan = scale 0.97 tanpa bounce.
+// Primary = pil yang sama dengan landing (terang di tema gelap, gelap di tema terang);
+// secondary = pil kaca; ghost = teks saja.
 
 type Varian = "primary" | "secondary" | "ghost";
 
 const dasar =
-  "inline-flex h-11 items-center gap-2 rounded-md text-label-m whitespace-nowrap select-none " +
+  "inline-flex h-11 items-center justify-center gap-2 rounded-full text-label-m whitespace-nowrap select-none " +
   "transition-[background-color,border-color,color,scale,box-shadow] duration-fast ease-out " +
   "active:scale-[0.97] active:duration-instant disabled:pointer-events-none disabled:opacity-50";
 
 const gaya: Record<Varian, string> = {
-  // kilau atas + bayangan berwarna aksen biar tombol utama "timbul"
-  primary:
-    "px-[18px] text-on-accent bg-[linear-gradient(180deg,color-mix(in_oklab,var(--color-accent-default),white_16%),var(--color-accent-default))] " +
-    "shadow-[inset_0_1px_0_rgb(255_255_255/0.28),0_10px_24px_-10px_var(--color-accent-default)] hover:bg-accent-hover hover:bg-none",
-  secondary: "kaca px-[18px] text-ink hover:border-ink-3",
+  primary: `${kelasPil} px-5`,
+  secondary: "kaca px-5 text-ink hover:border-ink-3",
   ghost: "px-3 text-accent-ink hover:text-ink",
 };
 

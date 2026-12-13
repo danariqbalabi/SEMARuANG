@@ -10,7 +10,7 @@ import { DemoLacak, DemoLog } from "@/components/landing/demo";
 import { SaatTerlihat } from "@/components/landing/saat-terlihat";
 import { BagianPerangkat } from "@/components/landing/bagian-perangkat";
 import { Sorot } from "@/components/landing/sorot";
-import { LiquidButton, MetalButton } from "@/components/ui/liquid-glass-button";
+import { LiquidButton, PilButton } from "@/components/ui/liquid-glass-button";
 
 // Halaman depan. Referensi gaya: section fitur Plasmic + komponen 21st.dev (lihat README);
 // isi, ilustrasi, dan adegan 3D-nya buatan sendiri. Teks dipangkas; detail muncul saat hover/fokus.
@@ -174,12 +174,12 @@ export default function Beranda() {
             className="mt-9 flex flex-wrap items-center justify-center gap-4"
             style={{ animation: "naik 700ms var(--ease-out) 200ms both" }}
           >
-            <MetalButton asChild className="h-12 px-7">
+            <PilButton asChild className="h-12 px-7">
               <Link href="/peta">
                 Buka peta audit
                 <Ikon nama="arrow-right" ukuran={18} />
               </Link>
-            </MetalButton>
+            </PilButton>
             <LiquidButton asChild ukuran="lg">
               <Link href="/data">Lihat data terbuka</Link>
             </LiquidButton>

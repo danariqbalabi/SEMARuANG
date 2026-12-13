@@ -5,7 +5,7 @@ import { useState } from "react";
 import { useMotionValueEvent, useScroll } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Logo } from "../logo";
-import { MetalButton } from "../ui/liquid-glass-button";
+import { PilButton } from "../ui/liquid-glass-button";
 
 const TAUTAN = [
   { href: "/peta", label: "Peta audit" },
@@ -53,9 +53,9 @@ export function HeaderLanding() {
             </Link>
           ))}
         </nav>
-        <MetalButton asChild className="h-10 px-5">
+        <PilButton asChild className="h-10 px-5">
           <Link href="/peta">Buka peta</Link>
-        </MetalButton>
+        </PilButton>
       </div>
     </header>
   );
