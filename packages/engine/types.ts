@@ -211,6 +211,10 @@ export interface PreCheckInput {
   luas_lahan_m2: number;
   luas_lantai_dasar_m2: number;
   jumlah_lantai: number;
+  /** Default "sederhana" */
+  kompleksitas?: "sederhana" | "tidak_sederhana";
+  /** Default true (permanen) */
+  permanen?: boolean;
 }
 
 export interface ParameterRetribusi {
