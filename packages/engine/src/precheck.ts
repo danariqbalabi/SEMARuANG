@@ -1,5 +1,5 @@
 // Pra-cek PBG (M3): kelayakan awal, potensi penolakan, checklist, tahapan, estimasi retribusi.
-// Semua syarat dan parameter retribusi berstatus [cek] sampai task 2.5; angka retribusi adalah contoh berlabel.
+// Retribusi mengikuti Perda Kota Semarang 10/2023 Lampiran I.1 (terverifikasi); checklist dokumen masih [cek].
 import type {
   CheckItem,
   DasarHukum,
@@ -13,7 +13,7 @@ import type {
 } from "../types";
 import { cekKepatuhan } from "./check";
 import { bulat } from "./geo";
-import { AMBANG_SKOR, DASAR, LERENG } from "./rules";
+import { AMBANG_SKOR, DASAR, LERENG, RETRIBUSI_PBG, koefisienLantai } from "./rules";
 
 const PBG: DasarHukum = DASAR.pbg;
 
@@ -46,37 +46,41 @@ const TAHAPAN: PreCheckResult["tahapan"] = [
   { nama: "Penerbitan PBG", estimasi_hari_kerja: null, dasar_hukum: PBG },
 ];
 
-/**
- * Parameter retribusi CONTOH untuk demo. Struktur rumus mengikuti PP 16/2021
- * (luas lantai × indeks lokalitas × SHST × indeks terintegrasi × indeks BG terbangun);
- * semua nilai wajib diganti dengan Perda Kota Semarang yang berlaku (task 2.5).
- */
-export const PARAMETER_RETRIBUSI_CONTOH = {
-  shst_rp_m2: 5_000_000,
-  indeks_lokalitas: 0.005,
-  indeks_bg_terbangun: 1,
-  indeks_fungsi: { hunian: 0.5, usaha: 0.7, campuran: 0.6 } satisfies Record<FungsiBangunan, number>,
-  /** Indeks ketinggian per jumlah lantai: 1–2, 3–4, ≥ 5 */
-  indeks_ketinggian: [1, 1.1, 1.2] as const,
-};
-
-export function estimasiRetribusi(input: PreCheckInput, p = PARAMETER_RETRIBUSI_CONTOH): PreCheckResult["retribusi"] {
+/** Retribusi PBG per Perda Kota Semarang 10/2023 Lampiran I.1 (angka di RETRIBUSI_PBG, rules.ts). */
+export function estimasiRetribusi(input: PreCheckInput): PreCheckResult["retribusi"] {
+  const R = RETRIBUSI_PBG;
   const llt = input.luas_lantai_dasar_m2 * input.jumlah_lantai;
-  const iFungsi = p.indeks_fungsi[input.fungsi];
-  const iTinggi = input.jumlah_lantai <= 2 ? p.indeks_ketinggian[0] : input.jumlah_lantai <= 4 ? p.indeks_ketinggian[1] : p.indeks_ketinggian[2];
-  const it = iFungsi * iTinggi;
-  const total = llt * p.indeks_lokalitas * p.shst_rp_m2 * it * p.indeks_bg_terbangun;
-  const param = (nama: string, nilai: number): ParameterRetribusi => ({ nama, nilai, sumber: DASAR.retribusi, nilai_contoh: true });
+  const kompleksitas = input.kompleksitas ?? "sederhana";
+  const permanen = input.permanen ?? true;
+  const kl = koefisienLantai(input.jumlah_lantai);
+  const ikom = R.indeks_kompleksitas[kompleksitas];
+  const iperm = permanen ? R.indeks_permanensi.permanen : R.indeks_permanensi.non_permanen;
+  const sigma = R.bobot.kompleksitas * ikom + R.bobot.permanensi * iperm + R.bobot.ketinggian * kl;
+  const f = R.indeks_fungsi;
+  const iFungsi =
+    input.fungsi === "usaha"
+      ? f.usaha
+      : input.fungsi === "hunian"
+        ? llt < f.hunian.batas_m2
+          ? f.hunian.kecil
+          : f.hunian.besar
+        : llt < f.campuran.batas_m2
+          ? f.campuran.kecil
+          : f.campuran.besar;
+  const it = iFungsi * sigma * R.fm_swasta;
+  const total = llt * (R.indeks_lokalitas * R.shst_rp_m2) * it * R.indeks_bg_terbangun_baru;
+  const param = (nama: string, nilai: number): ParameterRetribusi => ({ nama, nilai: Math.round(nilai * 1e6) / 1e6, sumber: DASAR.retribusi, nilai_contoh: false });
   return {
     total_rp: Math.round(total),
-    rumus: "Retribusi = LLt × ILo × SHST × It × Ibg, dengan It = indeks fungsi × indeks ketinggian",
+    rumus: "Retribusi = LLt × (Ilo × SHST) × It × Ibg, dengan It = If × Σ(bp × Ip) × Fm",
     parameter: [
       param("LLt, luas total lantai (m²)", llt),
-      param("ILo, indeks lokalitas", p.indeks_lokalitas),
-      param("SHST, standar harga satuan tertinggi (Rp/m²)", p.shst_rp_m2),
-      param(`Indeks fungsi (${input.fungsi})`, iFungsi),
-      param(`Indeks ketinggian (${input.jumlah_lantai} lantai)`, iTinggi),
-      param("Ibg, indeks bangunan gedung terbangun", p.indeks_bg_terbangun),
+      param("Ilo, indeks lokalitas", R.indeks_lokalitas),
+      param("SHST, standar harga satuan tertinggi (Rp/m²)", R.shst_rp_m2),
+      param(`If, indeks fungsi (${input.fungsi})`, iFungsi),
+      param(`Σ(bp × Ip): kompleksitas ${kompleksitas}, ${permanen ? "permanen" : "non-permanen"}, ${input.jumlah_lantai} lantai (KL ${kl})`, sigma),
+      param("Fm, faktor kepemilikan (perorangan/badan usaha)", R.fm_swasta),
+      param("Ibg, indeks bangunan gedung terbangun (baru)", R.indeks_bg_terbangun_baru),
     ],
   };
 }
