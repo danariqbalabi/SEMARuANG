@@ -44,4 +44,4 @@ Semua route ada di `apps/web/src/app/api/**` dan hanya membungkus handler `packa
 - `POST /api/reports`: multipart dengan field `titik` (JSON `[lng,lat]`), `jenis`, `deskripsi`, `device_id`, `foto?`.
 - `POST /api/replies`: multipart dengan field `project_id`, `peran`, `jenis_dokumen`, `ringkasan`, `dokumen?`, plus header `x-demo-role`.
 - `POST /api/reports/[id]/claim` dan `/verify`: segmen `[id]` berisi **id laporan** (uuid), bukan kode lacak. `GET /api/reports/[kode]` memakai kode lacak.
-- `GET /api/audit/checkpoint`: dipanggil Vercel Cron (`vercel.json`, tiap hari 00.00 UTC) dengan header `Authorization: Bearer $CRON_SECRET`. Tanpa token valid dibalas 401.
+- `GET /api/audit/checkpoint`: dipanggil Vercel Cron (`apps/web/vercel.json`, tiap hari 00.00 UTC) dengan header `Authorization: Bearer $CRON_SECRET`. Tanpa token valid dibalas 401.
