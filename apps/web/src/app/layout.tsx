@@ -30,14 +30,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0f1a1e" },
-    { media: "(prefers-color-scheme: light)", color: "#f6f5ef" },
-  ],
+  themeColor: "#0f1a1e",
 };
-
-// dipasang sebelum paint biar nggak kedip waktu tema terang disimpan
-const themeScript = `try{var t=localStorage.getItem("tema");if(t==="light")document.documentElement.dataset.theme="light"}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -46,9 +40,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${sans.variable} ${serif.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
       <body>
         <PeranProvider>{children}</PeranProvider>
       </body>

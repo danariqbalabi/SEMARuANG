@@ -1,5 +1,5 @@
 // Latar layar kerja: versi tenang dari aurora landing. Grid koordinat samar + satu berkas cahaya
-// di kiri atas + grain. Fixed di belakang konten; di tema terang semuanya jauh lebih lembut.
+// di kiri atas + grain. Fixed di belakang konten.
 
 const pudarGrid = "radial-gradient(80% 70% at 30% 0%, #000 15%, transparent 70%)";
 

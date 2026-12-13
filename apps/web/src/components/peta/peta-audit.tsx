@@ -18,7 +18,6 @@ import { usePermintaan } from "@/lib/klien";
 import { cn } from "@/lib/utils";
 import { Ikon } from "../ikon";
 import { usePeran } from "../peran";
-import { useTema } from "../tema";
 import { cariPhoton, type HasilTempat } from "./cari-tempat";
 import { PanelAwal, PanelProyek, PanelTitik, type KeadaanGambar } from "./panel-peta";
 import { WARNA_ZONA, type AksiPeta, type Basemap, type Lapisan } from "./peta-tipe";
@@ -47,7 +46,6 @@ const kelasKontrol =
 export function PetaAudit() {
   const sp = useSearchParams();
   const router = useRouter();
-  const tema = useTema();
   const { peran } = usePeran();
 
   const daftar = usePermintaan<Project[]>("/api/projects");
@@ -225,7 +223,6 @@ export function PetaAudit() {
       <h1 className="sr-only">Peta audit tata ruang Kota Semarang</h1>
       <div className="absolute inset-0">
         <PetaLeaflet
-          tema={tema}
           basemap={basemap}
           lapisan={lapisan}
           zona={data?.zona ?? null}

@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import { muatDataEngine } from "@/lib/data-peta";
 import { cn } from "@/lib/utils";
 import { Ikon } from "../ikon";
-import { useTema } from "../tema";
 import { CariTempat } from "./cari-tempat";
 import type { AksiPeta, Basemap } from "./peta-tipe";
 
@@ -29,7 +28,6 @@ export function PetaPilih({
   className?: string;
   tinggi?: string;
 }) {
-  const tema = useTema();
   const [data, setData] = useState<EngineData | null>(null);
   const [basemap, setBasemap] = useState<Basemap>("jalan");
   const [aksi, setAksi] = useState<AksiPeta>(() => (titik ? { ke: titik, zoom: 16, id: 0 } : null));
@@ -50,7 +48,6 @@ export function PetaPilih({
       />
       <div className={cn("relative isolate overflow-hidden rounded-[20px] border border-line", tinggi)}>
         <PetaLeaflet
-          tema={tema}
           basemap={basemap}
           lapisan={{ zona: true, sempadan: true, proyek: false, kecamatan: true }}
           zona={data?.zona ?? null}

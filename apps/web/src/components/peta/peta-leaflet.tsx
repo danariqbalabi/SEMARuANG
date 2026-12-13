@@ -17,7 +17,6 @@ import { WARNA_ZONA, type AksiPeta, type Basemap, type Lapisan } from "./peta-ti
 const ll = ([lng, lat]: LngLat): [number, number] => [lat, lng];
 
 type Props = {
-  tema: "dark" | "light";
   basemap: Basemap;
   lapisan: Lapisan;
   zona: ZoneCollection | null;
@@ -69,7 +68,7 @@ function Pengendali({
 }
 
 export default function PetaLeaflet(props: Props) {
-  const { tema, basemap, lapisan, zona, sungai, kecamatan, proyek, proyekPilih, titik, tapak, simpulGambar, aksi, onKlik, onPilihProyek, zoomRef } = props;
+  const { basemap, lapisan, zona, sungai, kecamatan, proyek, proyekPilih, titik, tapak, simpulGambar, aksi, onKlik, onPilihProyek, zoomRef } = props;
 
   // koridor sempadan = buffer garis tengah sebesar offset + GS (d_eff < GS ⇔ d_garis < offset + GS);
   // garis putus-putus = batas pita peringatan 1,5·GS
@@ -92,21 +91,21 @@ export default function PetaLeaflet(props: Props) {
     };
   }, [sungai]);
 
-  // Basemap tanpa API key: Esri Canvas (abu gelap/terang, data asli s.d. zoom 16) + lapisan labelnya,
+  // Basemap tanpa API key: Esri Canvas (abu gelap, data asli s.d. zoom 16) + lapisan labelnya,
   // atau citra satelit Esri. (CARTO sekarang minta API key.)
   const esri = (layanan: string) => `https://server.arcgisonline.com/ArcGIS/rest/services/${layanan}/MapServer/tile/{z}/{y}/{x}`;
   const ubin =
     basemap === "satelit"
       ? { url: esri("World_Imagery"), label: null, attr: "Citra © Esri, Maxar, Earthstar Geographics", maks: 19 }
       : {
-          url: esri(`Canvas/World_${tema === "dark" ? "Dark" : "Light"}_Gray_Base`),
-          label: esri(`Canvas/World_${tema === "dark" ? "Dark" : "Light"}_Gray_Reference`),
+          url: esri("Canvas/World_Dark_Gray_Base"),
+          label: esri("Canvas/World_Dark_Gray_Reference"),
           attr: "© Esri, HERE, Garmin, © OpenStreetMap contributors",
           maks: 16,
         };
 
-  const garisAir = tema === "dark" || basemap === "satelit" ? "#6ccbcf" : "#17767c";
-  const garisTapak = tema === "dark" || basemap === "satelit" ? "#eef0ea" : "#0f1a1e";
+  const garisAir = "#6ccbcf";
+  const garisTapak = "#eef0ea";
 
   const ikonTitik = useMemo(() => L.divIcon({ className: "pin-ikon", html: '<span class="titik-cek"></span>', iconSize: [0, 0] }), []);
   const ikonSimpul = useMemo(() => L.divIcon({ className: "pin-ikon", html: '<span class="simpul-tapak"></span>', iconSize: [0, 0] }), []);
@@ -130,10 +129,9 @@ export default function PetaLeaflet(props: Props) {
 
       {lapisan.kecamatan && kecamatan && (
         <GeoJSON
-          key={`kec-${tema}`}
           data={kecamatan as unknown as GeoJSON.FeatureCollection}
           interactive={false}
-          style={{ color: tema === "dark" ? "#eef0ea" : "#0f1a1e", weight: 1, opacity: 0.35, dashArray: "4 6", fill: false }}
+          style={{ color: "#eef0ea", weight: 1, opacity: 0.35, dashArray: "4 6", fill: false }}
         />
       )}
 
@@ -152,19 +150,16 @@ export default function PetaLeaflet(props: Props) {
       {lapisan.sempadan && koridor && sungai && (
         <>
           <GeoJSON
-            key={`pita-${tema}`}
             data={koridor.pita}
             interactive={false}
             style={{ color: garisAir, weight: 1, opacity: 0.55, dashArray: "3 5", fill: false }}
           />
           <GeoJSON
-            key={`koridor-${tema}`}
             data={koridor.inti}
             interactive={false}
             style={{ stroke: false, fillColor: garisAir, fillOpacity: 0.2 }}
           />
           <GeoJSON
-            key={`sungai-${tema}`}
             data={sungai as unknown as GeoJSON.FeatureCollection}
             interactive={false}
             style={{ color: garisAir, weight: 2, opacity: 0.95 }}

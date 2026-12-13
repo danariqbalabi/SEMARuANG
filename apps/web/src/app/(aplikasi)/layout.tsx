@@ -2,7 +2,7 @@ import { LatarAplikasi } from "@/components/latar";
 import { KepalaAplikasi, TabBarMobile } from "@/components/navigasi";
 
 // Shell layar kerja (peta, pra-cek, simulator, izin janggal, lapor, integritas, data, portal).
-// Gelap default dengan aksen aurora; bisa diganti terang lewat tombol tema.
+// Selalu gelap dengan aksen aurora, senada landing.
 export default function ShellAplikasi({ children }: { children: React.ReactNode }) {
   return (
     <div className="relative isolate min-h-dvh">

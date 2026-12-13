@@ -7,7 +7,6 @@ import { cn } from "@/lib/utils";
 import { Ikon, type NamaIkon } from "./ikon";
 import { Logo } from "./logo";
 import { DAFTAR_PERAN, labelPeran, usePeran } from "./peran";
-import { TombolTema } from "./tema";
 import { PilButton } from "./ui/liquid-glass-button";
 
 // Kepala layar kerja: pil kaca melayang (sama dengan landing), banner simulasi di atasnya.
@@ -126,7 +125,6 @@ export function KepalaAplikasi() {
             <div className="hidden xl:block">
               <PilihPeran />
             </div>
-            <TombolTema className="hidden xl:inline-flex" />
             <PilButton asChild className="hidden h-10 px-5 xl:inline-flex">
               <Link href="/lapor">
                 <Ikon nama="camera" ukuran={16} />
@@ -168,10 +166,6 @@ export function KepalaAplikasi() {
                 <Ikon nama="chevron-right" ukuran={16} className="text-ink-3" />
               </Link>
             ))}
-            <div className="mt-1 flex items-center justify-between border-t border-line px-3.5 pt-3 pb-1">
-              <span className="text-label-m text-ink-2">Tema</span>
-              <TombolTema />
-            </div>
           </div>
         )}
       </div>

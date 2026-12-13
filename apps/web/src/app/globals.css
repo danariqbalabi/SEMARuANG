@@ -3,7 +3,8 @@
 /*
   Token diambil dari Figma (koleksi Primitives, Color · Light, Color · Dark,
   Spacing & Radius, dan halaman "Motion — spesifikasi").
-  Tema gelap jadi default; tema terang lewat data-theme="light" di <html>.
+  App selalu gelap. Token terang (data-theme="light") hanya dipasang sementara
+  saat mencetak hasil pra-cek, biar kertasnya putih.
 */
 
 @custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
