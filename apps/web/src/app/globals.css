@@ -354,6 +354,11 @@
     background-position: 100% 50%;
   }
 }
+@keyframes naik-penuh {
+  from {
+    translate: 0 100%;
+  }
+}
 @keyframes sapu {
   from {
     translate: 0 -100%;

@@ -1,5 +1,6 @@
 import { HeaderLanding } from "@/components/landing/header";
 import { SimBanner } from "@/components/navigasi";
+import { FilterKacaCair } from "@/components/ui/liquid-glass-button";
 
 // Landing selalu gelap (latar malam + aurora), lepas dari pilihan tema di layar kerja.
 export default function LayoutLanding({ children }: { children: React.ReactNode }) {
@@ -8,6 +9,7 @@ export default function LayoutLanding({ children }: { children: React.ReactNode 
       <SimBanner />
       <HeaderLanding />
       {children}
+      <FilterKacaCair />
     </div>
   );
 }
