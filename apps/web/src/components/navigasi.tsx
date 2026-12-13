@@ -25,7 +25,7 @@ export function PilihPeran({ ringkas = false }: { ringkas?: boolean }) {
       <span>{labelPeran(peran)}</span>
       <Ikon nama="chevron-down" ukuran={14} className="text-ink-3" />
       <select
-        aria-label="Ganti peran demo"
+        aria-label="Ganti peran"
         value={peran}
         onChange={(e) => setPeran(e.target.value as typeof peran)}
         className="absolute inset-0 cursor-pointer opacity-0"

@@ -58,9 +58,8 @@ export function PanelAwal({
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
-        <h2 className="text-[22px] leading-[1.2] font-medium tracking-[-0.02em] text-ink">
-          Klik titik mana pun di peta <span className="text-ink-3">untuk mengecek zona, sempadan, lereng, dan KDB-nya.</span>
-        </h2>
+        <h2 className="text-[26px] leading-[1.1] font-medium tracking-[-0.025em] text-ink">Peta audit</h2>
+        <p className="text-body-m text-pretty text-ink-2">Klik titik mana pun di peta untuk mengecek zona, sempadan sungai, lereng, dan KDB-nya.</p>
       </div>
       <CariTempat awal={cariAwal} onPilih={onCari} />
       {ada && (
@@ -302,7 +301,7 @@ export function PanelProyek({
                   </dd>
                 </dl>
               ) : (
-                <p className="text-body-s text-ink-2">Tidak ditemukan di registri PBG (sandbox).</p>
+                <p className="text-body-s text-ink-2">Tidak ditemukan di registri PBG.</p>
               )}
             </section>
           )}

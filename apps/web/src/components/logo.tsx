@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import tanda from "../../public/logo/tanda.png";
 import wordmark from "../../public/logo/semaruang.png";
 
 // Logo SEMARuANG: wordmark dengan siluet gedung tua, atap rumah di "A", "u" toska, dan gelombang
@@ -24,9 +23,4 @@ export function Logo({ tinggi = 44, className = "", prioritas = false }: LogoPro
       draggable={false}
     />
   );
-}
-
-/** Tanda ringkas (S + menara + gelombang) untuk ruang sempit */
-export function LogoTanda({ tinggi = 24, className = "" }: { tinggi?: number; className?: string }) {
-  return <Image src={tanda} alt="" aria-hidden className={`w-auto select-none ${className}`} style={{ height: tinggi }} draggable={false} />;
 }

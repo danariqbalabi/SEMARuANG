@@ -310,11 +310,6 @@
     filter: blur(10px);
   }
 }
-@keyframes melayang {
-  to {
-    translate: 0 -10px;
-  }
-}
 @keyframes ayun {
   from {
     rotate: -4deg;

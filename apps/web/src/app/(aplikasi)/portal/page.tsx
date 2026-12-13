@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Portal instansi & pengembang · SEMA
 export default function HalamanPortal() {
   return (
     <Halaman>
-      <KepalaHalaman judul="Portal verifikasi" lanjutan="dan hak jawab. Setiap aksi tercatat di log yang bisa dicek publik." />
+      <KepalaHalaman judul="Portal instansi & pengembang" deskripsi="Tempat Dinas memverifikasi laporan dan pengembang memberi hak jawab. Setiap aksi tercatat di log publik." />
       <Suspense>
         <Portal />
       </Suspense>

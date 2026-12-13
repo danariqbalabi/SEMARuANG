@@ -22,8 +22,8 @@ export function Portal() {
       <div className="flex max-w-[640px] flex-col gap-6">
         <p className="text-body-l text-ink-2">
           Portal ini untuk peran <strong className="font-medium text-ink">Dinas</strong> (memverifikasi laporan) dan{" "}
-          <strong className="font-medium text-ink">Pengembang</strong> (memberi hak jawab). Di demo tidak perlu login; pilih peran di bawah atau di
-          kepala halaman.
+          <strong className="font-medium text-ink">Pengembang</strong> (memberi hak jawab). Tidak perlu login; pilih peran di bawah atau di kepala
+          halaman.
         </p>
         <div className="flex flex-wrap gap-2">
           <PilButton type="button" onClick={() => setPeran("dinas")} className="h-11 px-5">

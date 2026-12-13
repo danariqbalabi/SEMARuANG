@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Izin janggal · SEMARuANG" };
 export default function IzinJanggal() {
   return (
     <Halaman lebar="max-w-[1040px]">
-      <KepalaHalaman judul="Izinnya terbit," lanjutan="tapi lokasinya bertentangan dengan aturan." />
+      <KepalaHalaman judul="Izin janggal" deskripsi="Izin yang sudah terbit, tapi lokasinya terindikasi tidak sesuai aturan tata ruang dan perlu diverifikasi instansi." />
       <DaftarIzinJanggal />
     </Halaman>
   );

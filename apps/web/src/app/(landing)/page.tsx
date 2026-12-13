@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Ikon, type NamaIkon } from "@/components/ikon";
 import { Logo } from "@/components/logo";
 import { LatarAurora } from "@/components/landing/aurora";
-import { FragmenHero } from "@/components/landing/fragmen";
 import { CariLokasi } from "@/components/landing/cari-lokasi";
 import { KasusSampel } from "@/components/landing/sampel";
 import { Denah } from "@/components/landing/denah";
@@ -19,17 +18,10 @@ const ATURAN: { nama: string; ikon: NamaIkon; isi: string; dasar: string }[] = [
   { nama: "Zona", ikon: "layers", isi: "Peruntukan lahan di titik itu.", dasar: "RDTR Kota Semarang" },
   { nama: "Sempadan", ikon: "waves", isi: "Jarak bangunan ke tepi sungai, per ruas.", dasar: "Permen PUPR 28/PRT/M/2015" },
   { nama: "Lereng", ikon: "satellite", isi: "Kemiringan tapak dari grid DEMNAS.", dasar: "Keppres 32/1990 (masih diverifikasi)" },
-  { nama: "KDB", ikon: "calc", isi: "Luas tapak dibanding luas lahan.", dasar: "RDTR, nilai contoh di demo" },
+  { nama: "KDB", ikon: "calc", isi: "Luas tapak dibanding luas lahan.", dasar: "RDTR Kota Semarang (nilai contoh)" },
 ];
 
-const SUMBER = ["RDTR Kota Semarang", "Permen PUPR 28/PRT/M/2015", "DEMNAS", "Registri PBG (sandbox)"];
-
-const BATASAN = [
-  "Registri PBG adalah sandbox; SIMBG belum punya API publik.",
-  "Status adalah indikasi, bukan putusan hukum.",
-  "Simulator hidrologi bersifat edukatif.",
-  "Log terlindungi anchor sampai checkpoint terakhir.",
-];
+const SUMBER = ["RDTR Kota Semarang", "Permen PUPR 28/PRT/M/2015", "DEMNAS", "Registri PBG"];
 
 const KOLOM_FOOTER: { judul: string; tautan: { href: string; label: string; luar?: boolean }[] }[] = [
   {
@@ -64,8 +56,7 @@ export default function Beranda() {
       <LatarAurora />
 
       {/* hero */}
-      <section className="relative px-5 pt-20 pb-16 md:pt-28 lg:min-h-[800px] lg:pb-0">
-        <FragmenHero />
+      <section className="relative flex items-center px-5 pt-20 pb-16 md:pt-28 lg:min-h-[calc(100svh-260px)] lg:pt-16 lg:pb-12">
         <div className="relative z-10 mx-auto flex max-w-[760px] flex-col items-center text-center">
           <h1 className="text-[46px] leading-[1] font-medium tracking-[-0.035em] text-balance md:text-[76px]">
             {["Mau", "cek"].map((k, i) => (
@@ -93,7 +84,7 @@ export default function Beranda() {
       </section>
 
       {/* sumber aturan & data */}
-      <section aria-label="Sumber aturan dan data" className="px-5 pt-8 pb-4 lg:-mt-16">
+      <section aria-label="Sumber aturan dan data" className="px-5 pt-8 pb-4">
         <p className="text-center text-label-s text-white/40">Dihitung dari aturan dan data terbuka</p>
         <ul className="mx-auto mt-5 flex max-w-[900px] flex-wrap items-center justify-center gap-x-10 gap-y-3 text-white/55">
           {SUMBER.map((s, i) => (
@@ -192,7 +183,7 @@ export default function Beranda() {
           <div className="max-w-[360px]">
             <Logo tinggi={56} />
             <p className="mt-4 text-body-s text-white/55">
-              Audit publik perizinan bangunan dan tata ruang Kota Semarang. Karya untuk Techcomfest 2027.
+              Audit publik perizinan bangunan dan tata ruang Kota Semarang.
             </p>
           </div>
           {KOLOM_FOOTER.map((k) => (
@@ -216,15 +207,6 @@ export default function Beranda() {
             </nav>
           ))}
         </div>
-
-        <ul className="mx-auto mt-14 grid max-w-[1180px] grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-3 border-t border-white/[0.06] pt-8 text-[13px] leading-snug text-white/45 sm:grid-cols-2 lg:grid-cols-4">
-          {BATASAN.map((b) => (
-            <li key={b} className="flex gap-2">
-              <Ikon nama="info" ukuran={14} className="mt-0.5 shrink-0 text-white/30" />
-              {b}
-            </li>
-          ))}
-        </ul>
 
         {/* wordmark raksasa, terpotong di bawah */}
         <div

@@ -45,7 +45,7 @@ const ATURAN: { aturan: string; nilai: string; dasar: DasarHukum }[] = [
     dasar: DASAR.sempadan,
   },
   { aturan: "Lereng kawasan lindung", nilai: `≥ ${LERENG.lindung}% (mulai menambah skor ${LERENG.mulai}%)`, dasar: DASAR.lereng },
-  { aturan: "Zona RDTR dan KDB maksimum", nilai: "per poligon zona; nilai contoh demo", dasar: DASAR.zona },
+  { aturan: "Zona RDTR dan KDB maksimum", nilai: "per poligon zona; nilai contoh", dasar: DASAR.zona },
   { aturan: "Toleransi KDB izin vs terukur", nilai: `${TOLERANSI_KDB} poin persen`, dasar: DASAR.kdb },
   { aturan: "Koefisien limpasan", nilai: `kedap ${String(HIDRO.c_kedap).replace(".", ",")}, lolos air ${String(HIDRO.c_lolos).replace(".", ",")}`, dasar: DASAR.hidrologi },
   { aturan: "Hujan rencana R24", nilai: Object.entries(HUJAN_RENCANA.r24_mm).map(([t, mm]) => `${t} th ${mm} mm`).join(", "), dasar: { rujukan: HUJAN_RENCANA.label, status_verifikasi: "cek" } },
@@ -63,7 +63,7 @@ const KEBIJAKAN = [
 export default function DataTerbuka() {
   return (
     <Halaman>
-      <KepalaHalaman judul="Data terbuka" lanjutan="dan aturan yang dipakai menghitung. Unduh, cek, pakai ulang dengan lisensi CC BY 4.0." />
+      <KepalaHalaman judul="Data terbuka" deskripsi="Unduh data dan aturan yang dipakai menghitung status. Boleh dicek dan dipakai ulang dengan lisensi CC BY 4.0." />
 
       <div className="flex flex-col gap-14">
         <section aria-labelledby="judul-unduh" className="flex flex-col gap-5">
@@ -168,7 +168,7 @@ export default function DataTerbuka() {
             <a href={`${REPO}/blob/main/docs/SUMBER-ATURAN.md`} target="_blank" rel="noreferrer" className="text-accent-ink hover:underline">
               docs/SUMBER-ATURAN.md
             </a>
-            . Kebijakan di atas adalah keputusan desain sistem demo, bukan angka regulasi.
+            . Kebijakan di atas adalah keputusan desain sistem, bukan angka regulasi.
           </p>
         </section>
 

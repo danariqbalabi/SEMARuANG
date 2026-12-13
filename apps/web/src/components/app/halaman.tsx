@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { Ikon } from "../ikon";
 
-// Kerangka halaman layar kerja (selain peta yang layar penuh): judul dua nada ala landing,
-// isi, lalu kaki berisi batasan yang wajib tertulis.
+// Kerangka halaman layar kerja (selain peta yang layar penuh): nama fitur + penjelasan singkat,
+// isi, lalu kaki berisi tautan.
 
 export function Halaman({
   children,
@@ -26,31 +25,26 @@ export function Halaman({
 
 export function KepalaHalaman({
   judul,
-  lanjutan,
+  deskripsi,
   aksi,
   children,
 }: {
+  /** nama fitur, sama dengan label di dock */
   judul: string;
-  /** kalimat penjelas yang menyambung redup */
-  lanjutan?: string;
+  /** satu-dua kalimat: halaman ini untuk apa */
+  deskripsi?: string;
   aksi?: React.ReactNode;
   children?: React.ReactNode;
 }) {
   return (
     <div className="mb-10 flex flex-col gap-6 lg:mb-12 lg:flex-row lg:items-end lg:justify-between">
       <div className="max-w-[720px]">
-        <h1
-          aria-label={lanjutan ? `${judul} ${lanjutan}` : judul}
-          className="text-[34px] leading-[1.08] font-medium tracking-[-0.03em] text-balance text-ink md:text-[46px]"
-        >
+        <h1 aria-label={judul} className="text-[38px] leading-[1.05] font-medium tracking-[-0.03em] text-balance text-ink md:text-[52px]">
           <KataBerurut teks={judul} />
-          {lanjutan && (
-            <>
-              {" "}
-              <KataBerurut teks={lanjutan} mulai={judul.split(" ").length} className="text-ink-3" />
-            </>
-          )}
         </h1>
+        {deskripsi && (
+          <p className="mt-4 max-w-[600px] animate-[naik_600ms_200ms_var(--ease-out)_both] text-body-l text-pretty text-ink-2">{deskripsi}</p>
+        )}
         {children && <div className="animate-[naik_600ms_300ms_var(--ease-out)_both]">{children}</div>}
       </div>
       {aksi && <div className="flex shrink-0 animate-[naik_600ms_250ms_var(--ease-out)_both] flex-wrap items-center gap-2">{aksi}</div>}
@@ -59,13 +53,13 @@ export function KepalaHalaman({
 }
 
 /** Judul dipecah per kata; tiap kata muncul berurutan (CSS .kata-judul) */
-function KataBerurut({ teks, mulai = 0, className }: { teks: string; mulai?: number; className?: string }) {
+function KataBerurut({ teks }: { teks: string }) {
   const kata = teks.split(" ");
   return (
-    <span aria-hidden className={className}>
+    <span aria-hidden>
       {kata.map((k, i) => (
         <span key={i}>
-          <span className="kata-judul" style={{ "--i": mulai + i } as React.CSSProperties}>
+          <span className="kata-judul" style={{ "--i": i } as React.CSSProperties}>
             {k}
           </span>
           {i < kata.length - 1 ? " " : null}
@@ -75,27 +69,12 @@ function KataBerurut({ teks, mulai = 0, className }: { teks: string; mulai?: num
   );
 }
 
-const BATASAN = [
-  "Registri PBG adalah sandbox; SIMBG belum punya API publik.",
-  "Status adalah indikasi yang perlu diverifikasi instansi, bukan putusan hukum.",
-  "Simulator hidrologi bersifat edukatif, untuk tangkapan kecil.",
-  "Log terlindungi anchor sampai checkpoint terakhir.",
-];
-
 export function KakiAplikasi() {
   return (
     <footer className="border-t border-line print:hidden">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-4 pt-8 pb-32 sm:px-6">
-        <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
-          {BATASAN.map((b) => (
-            <li key={b} className="muncul-gulir-kecil flex gap-2 text-body-s text-ink-3">
-              <Ikon nama="info" ukuran={14} className="mt-[3px] shrink-0" />
-              {b}
-            </li>
-          ))}
-        </ul>
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-label-s text-ink-3">
-          <span>SEMARuANG · Techcomfest 2027</span>
+        <div className="muncul-gulir-kecil flex flex-wrap items-center gap-x-5 gap-y-2 text-label-s text-ink-3">
+          <span>SEMARuANG</span>
           <Link href="/data" className="hover:text-ink">
             Data terbuka & sumber aturan
           </Link>

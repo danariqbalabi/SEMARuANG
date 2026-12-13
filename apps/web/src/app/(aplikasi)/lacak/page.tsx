@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Lacak laporan · SEMARuANG" };
 export default function Lacak() {
   return (
     <Halaman lebar="max-w-[1040px]">
-      <KepalaHalaman judul="Lacak laporan" lanjutan="dengan kode yang kamu terima saat mengirim." />
+      <KepalaHalaman judul="Lacak laporan" deskripsi="Masukkan kode lacak yang kamu terima saat mengirim laporan untuk melihat statusnya." />
       <CariKode />
     </Halaman>
   );

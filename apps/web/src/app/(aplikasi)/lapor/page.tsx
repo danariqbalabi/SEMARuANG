@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Lapor · SEMARuANG" };
 export default function Lapor() {
   return (
     <Halaman>
-      <KepalaHalaman judul="Lihat yang janggal?" lanjutan="Laporkan dalam tiga langkah, tanpa akun. Statusnya bisa dilacak siapa saja." />
+      <KepalaHalaman judul="Lapor" deskripsi="Lihat bangunan yang janggal? Laporkan dalam tiga langkah tanpa akun, lalu pantau statusnya dengan kode lacak." />
       <Suspense>
         <FormLapor />
       </Suspense>

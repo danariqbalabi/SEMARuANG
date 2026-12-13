@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Pra-cek PBG · SEMARuANG" };
 export default function PraCek() {
   return (
     <Halaman>
-      <KepalaHalaman judul="Pra-cek PBG" lanjutan="sebelum mengajukan. Tahu syarat, risiko penolakan, dan retribusi resminya." />
+      <KepalaHalaman judul="Pra-cek PBG" deskripsi="Sebelum mengajukan PBG, ketahui syarat, risiko penolakan, dan perkiraan retribusi resminya." />
       <Suspense>
         <WizardPraCek />
       </Suspense>
