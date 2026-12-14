@@ -18,6 +18,28 @@
   color: var(--color-text-secondary);
 }
 
+/* kursor peta: patok survei untuk mengecek titik, sudut untuk menggambar tapak (lihat globals.css) */
+@media (pointer: fine) {
+  .peta-audit.leaflet-grab,
+  .peta-audit .leaflet-grab {
+    cursor: var(--k-patok), crosshair;
+  }
+  /* Leaflet memasang .leaflet-dragging di <body> selama peta digeser */
+  .leaflet-dragging .peta-audit.leaflet-grab,
+  .leaflet-dragging .peta-audit .leaflet-grab,
+  .leaflet-dragging .peta-audit .leaflet-interactive {
+    cursor: grabbing;
+  }
+  .peta-audit .leaflet-interactive,
+  .peta-audit .leaflet-marker-icon {
+    cursor: var(--k-pin), pointer;
+  }
+  .peta-audit.mode-gambar,
+  .peta-audit.mode-gambar .leaflet-grab,
+  .peta-audit.mode-gambar .leaflet-interactive {
+    cursor: var(--k-sudut), crosshair;
+  }
+}
 .peta-audit.mode-gambar,
 .peta-audit.mode-gambar .leaflet-interactive {
   cursor: crosshair;

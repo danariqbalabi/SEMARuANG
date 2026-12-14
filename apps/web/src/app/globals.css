@@ -870,3 +870,31 @@
     filter: none !important;
   }
 }
+
+/* ------------------------------------------------------------------
+   Kursor bertema peta (public/kursor). Hanya untuk perangkat ber-mouse;
+   setiap kursor punya cadangan kata kunci bawaan bila SVG gagal dimuat.
+   panah = penunjuk biasa · pin = bisa diklik · patok = klik titik di peta
+   sudut = menggambar tapak bangunan
+------------------------------------------------------------------ */
+:root {
+  --k-panah: url("/kursor/panah.svg") 5 4;
+  --k-pin: url("/kursor/pin.svg") 16 29;
+  --k-patok: url("/kursor/patok.svg") 16 16;
+  --k-sudut: url("/kursor/sudut.svg") 16 16;
+}
+@media (pointer: fine) {
+  html {
+    cursor: var(--k-panah), auto;
+  }
+  :is(a[href], button, [role="button"], [role="option"], [role="tab"], summary, select, label:has(input[type="checkbox"], input[type="radio"]), input:is([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="submit"], [type="button"]), .cursor-pointer, .slider):not(:disabled, [aria-disabled="true"]) {
+    cursor: var(--k-pin), pointer;
+  }
+  :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="submit"], [type="button"]), textarea, [contenteditable="true"]) {
+    cursor: text;
+  }
+  :is(button, input, select, textarea):disabled,
+  [aria-disabled="true"] {
+    cursor: var(--k-panah), not-allowed;
+  }
+}
