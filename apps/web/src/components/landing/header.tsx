@@ -1,18 +1,35 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { motion, useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
+import { useEffect, useId, useRef, useState } from "react";
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { Ikon } from "../ikon";
+import { HALAMAN } from "../dock";
+import { Ikon, type NamaIkon } from "../ikon";
 import { Logo } from "../logo";
 import { PilButton } from "../ui/liquid-glass-button";
 
+const KETERANGAN: Record<string, string> = {
+  "/peta": "Zona, sempadan, lereng, KDB per titik",
+  "/pra-cek": "Syarat, tahapan, retribusi resmi",
+  "/simulator": "Debit hujan vs kapasitas saluran",
+  "/izin-janggal": "PBG yang bertentangan dengan aturan",
+  "/lacak": "Pantau laporan dengan kode",
+  "/integritas": "Verifikasi rantai hash di browser",
+  "/data": "Unduh CSV dan GeoJSON",
+};
+
+/** Menu beranda: dua jangkar ke bagian beranda + satu panel berisi semua halaman */
 const TAUTAN = [
-  { href: "/peta", label: "Peta audit" },
-  { href: "/pra-cek", label: "Pra-cek PBG" },
-  { href: "/lapor", label: "Lapor" },
-  { href: "/integritas", label: "Integritas log" },
+  { href: "#alur", label: "Cara kerja" },
+  { href: "#coba", label: "Coba demo" },
+];
+
+/** Isi panel "Fitur" = halaman di dock (urutan dan warna sama) + Lapor dan Kinerja instansi */
+const FITUR: { href: string; label: string; ikon: NamaIkon; warna: string; ket: string }[] = [
+  ...HALAMAN.map((h) => ({ ...h, ket: KETERANGAN[h.href] ?? "" })),
+  { href: "/lapor", label: "Lapor", ikon: "camera", warna: "from-[#f0a35e] to-[#b5621a]", ket: "Tanpa login, dapat kode lacak" },
+  { href: "/instansi", label: "Kinerja instansi", ikon: "chart", warna: "from-[#8fd3c2] to-[#2f7f6f]", ket: "Ketepatan SLA per instansi" },
 ];
 
 const PEGAS = { type: "spring", stiffness: 420, damping: 30, mass: 0.6 } as const;
@@ -50,37 +67,11 @@ export function HeaderLanding() {
         </Link>
         <nav aria-label="Utama" className="hidden lg:block" onPointerLeave={() => setSorot(null)}>
           <ul className="flex items-center gap-1 text-label-m">
-            {TAUTAN.map((t) => {
-              const aktif = sorot === t.href;
-              return (
-                <li key={t.href} className="relative">
-                  {aktif && (
-                    <motion.span
-                      layoutId="sorot-menu"
-                      aria-hidden
-                      transition={diam ? { duration: 0 } : PEGAS}
-                      className="absolute inset-0 rounded-full border border-white/[0.12] bg-white/[0.08] shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_8px_24px_-10px_rgb(108_203_207/0.45)]"
-                    />
-                  )}
-                  <Link
-                    href={t.href}
-                    onPointerEnter={() => setSorot(t.href)}
-                    onFocus={() => setSorot(t.href)}
-                    onBlur={() => setSorot(null)}
-                    className="relative block rounded-full px-4 py-2 outline-none focus-visible:ring-2 focus-visible:ring-[#6ccbcf]"
-                  >
-                    <motion.span
-                      className={cn("block transition-colors duration-200", aktif ? "text-white" : "text-white/65")}
-                      animate={{ scale: aktif && !diam ? 1.08 : 1, y: aktif && !diam ? -1 : 0 }}
-                      whileTap={diam ? undefined : { scale: 0.96 }}
-                      transition={PEGAS}
-                    >
-                      {t.label}
-                    </motion.span>
-                  </Link>
-                </li>
-              );
-            })}
+            <ItemMenu t={TAUTAN[0]!} sorot={sorot} setSorot={setSorot} diam={!!diam} />
+            <li className="relative">
+              <MenuFitur sorot={sorot} setSorot={setSorot} diam={!!diam} />
+            </li>
+            <ItemMenu t={TAUTAN[1]!} sorot={sorot} setSorot={setSorot} diam={!!diam} />
           </ul>
         </nav>
         {/* layar sempit: cukup ikon, sama seperti tombol Lapor di header aplikasi */}
@@ -92,5 +83,140 @@ export function HeaderLanding() {
         </PilButton>
       </div>
     </header>
+  );
+}
+
+/** Kapsul kaca yang meluncur mengikuti tautan yang disorot */
+function KapsulSorot({ diam }: { diam: boolean }) {
+  return (
+    <motion.span
+      layoutId="sorot-menu"
+      aria-hidden
+      transition={diam ? { duration: 0 } : PEGAS}
+      className="absolute inset-0 rounded-full border border-white/[0.12] bg-white/[0.08] shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_8px_24px_-10px_rgb(108_203_207/0.45)]"
+    />
+  );
+}
+
+type PropSorot = { sorot: string | null; setSorot: (s: string | null) => void; diam: boolean };
+
+function ItemMenu({ t, sorot, setSorot, diam }: PropSorot & { t: { href: string; label: string } }) {
+  const aktif = sorot === t.href;
+  return (
+    <li className="relative">
+      {aktif && <KapsulSorot diam={diam} />}
+      <a
+        href={t.href}
+        onPointerEnter={() => setSorot(t.href)}
+        onFocus={() => setSorot(t.href)}
+        onBlur={() => setSorot(null)}
+        className="relative block rounded-full px-4 py-2 outline-none focus-visible:ring-2 focus-visible:ring-[#6ccbcf]"
+      >
+        <motion.span
+          className={cn("block transition-colors duration-200", aktif ? "text-white" : "text-white/65")}
+          animate={{ scale: aktif && !diam ? 1.08 : 1, y: aktif && !diam ? -1 : 0 }}
+          whileTap={diam ? undefined : { scale: 0.96 }}
+          transition={PEGAS}
+        >
+          {t.label}
+        </motion.span>
+      </a>
+    </li>
+  );
+}
+
+/** Tombol "Fitur" + panel berisi semua halaman aplikasi (sama dengan dock) */
+function MenuFitur({ sorot, setSorot, diam }: PropSorot) {
+  const [buka, setBuka] = useState(false);
+  const idPanel = useId();
+  const akar = useRef<HTMLDivElement>(null);
+  const tombol = useRef<HTMLButtonElement>(null);
+  const aktif = sorot === "fitur" || buka;
+
+  useEffect(() => {
+    if (!buka) return;
+    const luar = (e: PointerEvent) => {
+      if (!akar.current?.contains(e.target as Node)) setBuka(false);
+    };
+    const esc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setBuka(false);
+        tombol.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", luar);
+    document.addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("pointerdown", luar);
+      document.removeEventListener("keydown", esc);
+    };
+  }, [buka]);
+
+  return (
+    <div ref={akar} className="relative">
+      {sorot === "fitur" && <KapsulSorot diam={diam} />}
+      <button
+        ref={tombol}
+        type="button"
+        aria-expanded={buka}
+        aria-controls={idPanel}
+        onClick={() => setBuka((b) => !b)}
+        onPointerEnter={() => setSorot("fitur")}
+        onFocus={() => setSorot("fitur")}
+        onBlur={() => setSorot(null)}
+        className="relative flex items-center gap-1 rounded-full px-4 py-2 outline-none focus-visible:ring-2 focus-visible:ring-[#6ccbcf]"
+      >
+        <motion.span
+          className={cn("flex items-center gap-1 transition-colors duration-200", aktif ? "text-white" : "text-white/65")}
+          animate={{ scale: sorot === "fitur" && !diam ? 1.08 : 1, y: sorot === "fitur" && !diam ? -1 : 0 }}
+          transition={PEGAS}
+        >
+          Fitur
+          <Ikon nama="chevron-down" ukuran={14} className={cn("transition-transform duration-300", buka && "rotate-180")} />
+        </motion.span>
+      </button>
+      <AnimatePresence>
+        {buka && (
+          <motion.div
+            id={idPanel}
+            initial={diam ? false : { opacity: 0, y: -8, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={diam ? undefined : { opacity: 0, y: -6, scale: 0.98 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute top-[calc(100%+14px)] left-1/2 w-[620px] origin-top -translate-x-1/2 rounded-[24px] border border-white/[0.1] bg-[#0f1b1e] p-2.5 shadow-[inset_0_1px_0_rgb(255_255_255/0.07),0_30px_70px_-20px_rgb(0_0_0/0.85)]"
+          >
+            <ul className="grid grid-cols-2 gap-1">
+              {FITUR.map((f, i) => (
+                <motion.li
+                  key={f.href}
+                  initial={diam ? false : { opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.25, delay: diam ? 0 : 0.03 * i }}
+                >
+                  <Link
+                    href={f.href}
+                    onClick={() => setBuka(false)}
+                    className="group flex items-center gap-3 rounded-[16px] p-2.5 transition-colors duration-200 hover:bg-white/[0.06] focus-visible:bg-white/[0.06] focus-visible:outline-none"
+                  >
+                    <span
+                      className={cn(
+                        "flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-white/[0.06] text-white/75 transition-[scale,color] duration-300 group-hover:scale-110 group-hover:bg-gradient-to-b group-hover:text-white",
+                        f.warna,
+                      )}
+                    >
+                      <Ikon nama={f.ikon} ukuran={18} />
+                    </span>
+                    <span className="flex min-w-0 flex-col">
+                      <span className="text-[14px] text-white">{f.label}</span>
+                      <span className="truncate text-[12px] text-white/45">{f.ket}</span>
+                    </span>
+                  </Link>
+                </motion.li>
+              ))}
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }

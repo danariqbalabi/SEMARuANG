@@ -1,17 +1,19 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { PratinjauPeta } from "./pratinjau-peta";
+import { LAYAR } from "./layar";
 
-// Adegan scroll: laptop terbuka menampilkan peta audit, lalu HP masuk menampilkan alur lapor.
+// Adegan scroll: laptop terbuka, lalu HP masuk. Keduanya menampilkan halaman yang sama
+// (Proyek A di peta audit): satu aplikasi yang menyesuaikan layar, bukan dua produk.
 // Three.js baru diunduh saat bagian ini mendekati layar (dynamic import, tanpa SSR).
 
 function KartuCadangan() {
   return (
-    <div className="absolute inset-x-4 top-1/2 mx-auto h-[min(70%,560px)] max-w-5xl -translate-y-1/2 overflow-hidden rounded-[22px] border border-white/10 bg-canvas shadow-[0_40px_80px_-30px_rgb(0_0_0/0.8)]">
-      <PratinjauPeta />
+    <div className="absolute inset-x-4 top-1/2 mx-auto max-w-5xl -translate-y-1/2 overflow-hidden rounded-[22px] border border-white/10 bg-canvas shadow-[0_40px_80px_-30px_rgb(0_0_0/0.8)]">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={LAYAR.laptop} alt="Peta audit SEMARuANG menampilkan Proyek A" className="block w-full" />
     </div>
   );
 }
@@ -36,6 +38,12 @@ export function BagianPerangkat({ judul }: { judul: React.ReactNode }) {
   const ketLaptop = useTransform(scrollYProgress, [0.5, 0.6], [0, 1]);
   const ketHp = useTransform(scrollYProgress, [0.78, 0.88], [0, 1]);
 
+  // unduh tangkapan layar lebih dulu supaya layar perangkat tidak kosong saat tutup laptop terbuka
+  useEffect(() => {
+    if (!dekat) return;
+    for (const src of Object.values(LAYAR)) new Image().src = src;
+  }, [dekat]);
+
   return (
     <section ref={ref} className="relative h-[260vh]" aria-label="Pratinjau aplikasi di laptop dan HP">
       <div className="sticky top-0 flex h-svh flex-col overflow-hidden pt-28">
@@ -47,17 +55,17 @@ export function BagianPerangkat({ judul }: { judul: React.ReactNode }) {
           {/* keterangan: teks pendek, isi lengkapnya ada di layar perangkat */}
           <motion.p
             style={{ opacity: kurangiGerak ? 1 : ketLaptop }}
-            className="absolute bottom-[14%] left-5 max-w-[150px] border-l border-white/20 pl-3 text-[13px] leading-snug text-white/60 sm:max-w-[220px] sm:pl-4 sm:text-body-s lg:bottom-[9%] lg:left-[8%]"
+            className="absolute bottom-[14%] left-5 hidden max-w-[150px] border-l border-white/20 pl-3 text-[13px] leading-snug text-white/60 sm:block sm:max-w-[220px] sm:pl-4 sm:text-body-s lg:bottom-[9%] lg:left-[8%]"
           >
-            <span className="block text-label-m text-white">Di laptop</span>
-            Peta, zona, dan koridor sempadan per proyek.
+            <span className="block text-label-m text-white">Proyek A di laptop</span>
+            Peta, skor risiko, dan cara menghitungnya berdampingan.
           </motion.p>
           <motion.p
             style={{ opacity: kurangiGerak ? 1 : ketHp }}
-            className="absolute right-5 bottom-[14%] max-w-[150px] border-l border-white/20 pl-3 text-[13px] leading-snug text-white/60 sm:max-w-[220px] sm:pl-4 sm:text-body-s lg:right-[6%] lg:bottom-[9%]"
+            className="absolute right-5 bottom-[14%] hidden max-w-[150px] border-l border-white/20 pl-3 text-[13px] leading-snug text-white/60 sm:block sm:max-w-[220px] sm:pl-4 sm:text-body-s lg:right-[6%] lg:bottom-[9%]"
           >
-            <span className="block text-label-m text-white">Di HP</span>
-            Foto, kirim, dapat kode lacak. Tanpa akun.
+            <span className="block text-label-m text-white">Kasus yang sama di HP</span>
+            Panel jadi lembar geser. Lapor dan lacak dari lapangan.
           </motion.p>
         </div>
       </div>

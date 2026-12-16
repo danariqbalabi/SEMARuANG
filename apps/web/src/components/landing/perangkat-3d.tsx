@@ -5,13 +5,12 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { ContactShadows, Environment, Html, Lightformer, RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
 import type { MotionValue } from "framer-motion";
-import { Logo } from "../logo";
-import { LayarHp } from "./layar-hp";
-import { PratinjauPeta } from "./pratinjau-peta";
+import { LAYAR } from "./layar";
 
 // Laptop + HP dibangun dari geometri Three.js (tanpa file model luar, jadi nggak ada urusan lisensi/merek).
 // Satuan dunia ≈ 1 = 10 cm. Gerak dikendalikan progres scroll (0–1) dari BagianPerangkat.
-// Isi layar = komponen React asli lewat <Html transform>, bukan gambar.
+// Isi layar = tangkapan layar asli aplikasi (halaman /peta?proyek=a di laptop dan HP),
+// ditempel lewat <Html transform>. Kasusnya sama di kedua perangkat: satu aplikasi yang menyesuaikan layar.
 
 const ALUMINIUM = "#3b464a";
 const BEZEL = "#05080a";
@@ -141,21 +140,11 @@ function Laptop({ kemajuan, kurangiGerak }: { kemajuan: MotionValue<number>; kur
             <div
               ref={isi}
               aria-hidden
-              className="flex flex-col overflow-hidden bg-canvas"
+              className="overflow-hidden bg-canvas"
               style={{ width: LAPTOP.px, height: (LAPTOP.px * LAPTOP.tinggi) / LAPTOP.lebar, opacity: 0 }}
             >
-              <div className="flex h-12 shrink-0 items-center gap-6 border-b border-line bg-surface/80 px-5 text-label-m text-ink-2">
-                <Logo tinggi={32} />
-                <span className="text-ink">Peta audit</span>
-                <span>Pra-cek PBG</span>
-                <span>Lapor</span>
-                <span className="ml-auto rounded-full bg-[var(--color-status-verifikasi-bg)] px-3 py-1 text-label-s text-[var(--color-status-verifikasi-fg)]">
-                  Dataset simulasi
-                </span>
-              </div>
-              <div className="min-h-0 flex-1">
-                <PratinjauPeta />
-              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={LAYAR.laptop} alt="" draggable={false} className="size-full object-cover object-top" />
             </div>
           </Html>
         )}
@@ -206,8 +195,13 @@ function Hp({ kemajuan, kurangiGerak }: { kemajuan: MotionValue<number>; kurangi
           zIndexRange={[20, 11]}
           style={{ pointerEvents: "none" }}
         >
-          <div aria-hidden style={{ backfaceVisibility: "hidden" }}>
-            <LayarHp />
+          <div
+            aria-hidden
+            className="overflow-hidden rounded-[34px] bg-canvas"
+            style={{ width: HP.px, height: (HP.px * HP.tinggi) / HP.lebar, backfaceVisibility: "hidden" }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={LAYAR.hp} alt="" draggable={false} className="size-full object-cover object-top" />
           </div>
         </Html>
       )}

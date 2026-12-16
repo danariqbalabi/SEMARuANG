@@ -1,183 +1,14 @@
-"use client";
-
-import Link from "next/link";
-import { useRef } from "react";
 import { cn } from "@/lib/utils";
 import { Ikon } from "../ikon";
-import { SaatTerlihat } from "./saat-terlihat";
 
-// Alur demo di landing: bento enam kartu, satu per modul inti, urut sesuai cerita.
-// Tiap kartu punya ilustrasi kecil yang bergerak (CSS murni, keyframe alur-* di globals.css),
-// miring halus + cahaya mengikuti kursor. Semua gerak berhenti saat reduced motion.
-// Angka di ilustrasi diambil dari seed (Kasus A skor 67,5; Kasus C KDB izin 50% vs terukur 71,8%).
-
-type NamaIkon = "map-pin" | "file-alert" | "calc" | "waves" | "pena" | "shield-check";
-
-const ALUR: { href: string; judul: string; isi: string; ikon: NamaIkon; tema: string; lebar: string; Visual: () => React.ReactNode }[] = [
-  {
-    href: "/peta?proyek=a",
-    judul: "Cek satu proyek",
-    isi: "Kasus A: zona resapan dan sempadan Sungai Babon, lengkap dengan skor risiko dan pasal tiap aturan.",
-    ikon: "map-pin",
-    tema: "Transparansi",
-    lebar: "sm:col-span-2 lg:col-span-4",
-    Visual: VisualPeta,
-  },
-  {
-    href: "/izin-janggal",
-    judul: "Temukan izin janggal",
-    isi: "PBG aktif yang bertentangan dengan aturan atau kondisi lapangan ditandai untuk diverifikasi.",
-    ikon: "file-alert",
-    tema: "Antikorupsi",
-    lebar: "lg:col-span-2",
-    Visual: VisualIzin,
-  },
-  {
-    href: "/pra-cek",
-    judul: "Pra-cek sebelum mengajukan",
-    isi: "Syarat, tahapan, dan retribusi resmi beserta dasar hukumnya, siap dicetak.",
-    ikon: "calc",
-    tema: "Efisiensi layanan",
-    lebar: "lg:col-span-2",
-    Visual: VisualPraCek,
-  },
-  {
-    href: "/simulator",
-    judul: "Lihat dampaknya",
-    isi: "Geser KDB dan lihat debit hujan melampaui kapasitas saluran hilir.",
-    ikon: "waves",
-    tema: "Bukti dampak",
-    lebar: "sm:col-span-2 lg:col-span-4",
-    Visual: VisualSimulator,
-  },
-  {
-    href: "/lapor",
-    judul: "Lapor dan kawal",
-    isi: "Lapor tanpa login, lalu ganti peran demo ke Dinas atau Pengembang untuk verifikasi dan hak jawab.",
-    ikon: "pena",
-    tema: "Akuntabilitas",
-    lebar: "lg:col-span-3",
-    Visual: VisualLapor,
-  },
-  {
-    href: "/integritas",
-    judul: "Uji log audit",
-    isi: "Verifikasi rantai hash di browser, lalu coba palsukan satu entri dan lihat langsung terdeteksi.",
-    ikon: "shield-check",
-    tema: "Akuntabilitas",
-    lebar: "lg:col-span-3",
-    Visual: VisualLog,
-  },
-];
-
-export function AlurDemo() {
-  return (
-    <section aria-labelledby="judul-alur" className="px-5 pt-24 pb-8">
-      <SaatTerlihat className="mx-auto flex max-w-[1180px] flex-col gap-12">
-        <div className="flex flex-col items-center text-center" style={{ animation: "naik 700ms var(--ease-out) both" }}>
-          <h2 id="judul-alur" className="text-[40px] leading-[1.04] font-medium tracking-[-0.03em] text-balance md:text-[56px]">
-            Coba alurnya dalam <span className="teks-aurora">tiga menit</span>
-          </h2>
-          <p className="mt-4 max-w-[520px] text-[17px] leading-relaxed text-white/55">
-            Dari mengecek satu proyek sampai menguji log audit. Tanpa akun; semua data adalah simulasi.
-          </p>
-        </div>
-        <ol className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 lg:grid-cols-6">
-          {ALUR.map((a, i) => (
-            <li
-              key={a.href}
-              className={cn("flex", a.lebar)}
-              style={{ animation: `masuk-kabur 800ms var(--ease-out) ${150 + i * 90}ms both` }}
-            >
-              <Kartu {...a} nomor={i + 1} />
-            </li>
-          ))}
-        </ol>
-      </SaatTerlihat>
-    </section>
-  );
-}
-
-function Kartu({ href, judul, isi, ikon, tema, Visual, nomor }: (typeof ALUR)[number] & { nomor: number }) {
-  const ref = useRef<HTMLAnchorElement>(null);
-
-  function gerak(e: React.PointerEvent) {
-    const el = ref.current;
-    if (!el || e.pointerType !== "mouse") return;
-    const r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width;
-    const y = (e.clientY - r.top) / r.height;
-    el.style.setProperty("--sx", `${e.clientX - r.left}px`);
-    el.style.setProperty("--sy", `${e.clientY - r.top}px`);
-    el.style.setProperty("--rx", `${(0.5 - y) * 5}deg`);
-    el.style.setProperty("--ry", `${(x - 0.5) * 6}deg`);
-  }
-
-  function lepas() {
-    ref.current?.style.setProperty("--rx", "0deg");
-    ref.current?.style.setProperty("--ry", "0deg");
-  }
-
-  return (
-    <Link
-      ref={ref}
-      href={href}
-      onPointerMove={gerak}
-      onPointerLeave={lepas}
-      className="alur-kartu group relative flex w-full rounded-[24px] bg-white/[0.07] p-px focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6ccbcf]"
-    >
-      {/* garis tepi yang menyala mengikuti kursor */}
-      <span
-        aria-hidden
-        className="alur-cahaya pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-        style={{ background: "radial-gradient(260px circle at var(--sx, 50%) var(--sy, 50%), rgb(108 203 207 / 0.75), transparent 70%)" }}
-      />
-      <span className="relative flex w-full flex-col gap-5 overflow-hidden rounded-[23px] bg-[#0b1517] p-3 pb-6">
-        {/* cahaya lembut di dalam kartu */}
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-          style={{ background: "radial-gradient(380px circle at var(--sx, 50%) var(--sy, 50%), rgb(223 243 226 / 0.07), transparent 60%)" }}
-        />
-        <span
-          aria-hidden
-          className="relative block h-[184px] overflow-hidden rounded-[16px] border border-white/[0.05] bg-[#081012] bg-[linear-gradient(rgb(255_255_255/0.025)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.025)_1px,transparent_1px)] bg-[size:22px_22px] transition-[border-color] duration-500 group-hover:border-white/[0.1]"
-        >
-          <Visual />
-          <span className="absolute top-3 left-3.5 tabular-nums text-[12px] tracking-[0.08em] text-white/30 transition-colors duration-300 group-hover:text-white/70">
-            {String(nomor).padStart(2, "0")}
-          </span>
-        </span>
-        <span className="relative flex flex-col gap-2 px-3">
-          <span className="flex items-center justify-between gap-3">
-            <span className="flex size-9 items-center justify-center rounded-[11px] bg-white/[0.06] text-white/75 transition-[background-color,color,scale] duration-300 ease-out group-hover:scale-110 group-hover:bg-[#6ccbcf]/15 group-hover:text-[#9fe0e2]">
-              <Ikon nama={ikon} ukuran={18} />
-            </span>
-            <span className="rounded-full border border-white/[0.07] px-2.5 py-1 text-[11px] text-white/50">{tema}</span>
-          </span>
-          <span className="mt-1 flex items-center gap-1.5 text-[19px] leading-tight font-medium tracking-[-0.01em] text-white">
-            {judul}
-            <Ikon
-              nama="arrow-right"
-              ukuran={16}
-              className="-translate-x-1 text-white/0 transition-[translate,color] duration-300 ease-out group-hover:translate-x-0 group-hover:text-white/80"
-            />
-          </span>
-          <span className="max-w-[480px] text-[14px] leading-relaxed text-white/50">{isi}</span>
-        </span>
-      </span>
-    </Link>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* Ilustrasi kecil per langkah                                          */
-/* ------------------------------------------------------------------ */
+// Ilustrasi kecil per langkah roadmap di landing. CSS murni (keyframe alur-* di globals.css);
+// gaya dasar = keadaan akhir, jadi saat reduced motion ilustrasi tetap terbaca.
+// Angka diambil dari seed: Kasus A skor 67,5 di zona RB-1; Kasus C KDB izin 50% vs terukur 71,8%.
 
 const pusat: React.CSSProperties = { transformBox: "fill-box", transformOrigin: "center" };
 
-/** 01 — peta: zona, sungai mengalir dengan koridor sempadan, pin A berdenyut, kartu hasil melayang */
-function VisualPeta() {
+/** peta: zona, sungai mengalir dengan koridor sempadan, pin A berdenyut, kartu hasil melayang */
+export function VisualPeta() {
   const sungai = "M-10 150 C 70 118, 130 176, 210 132 S 340 58, 430 84";
   const pin: [number, number, string][] = [
     [96, 64, "var(--color-status-maladmin-fg)"],
@@ -191,7 +22,8 @@ function VisualPeta() {
         {[30, 52, 74].map((r) => (
           <ellipse key={r} cx="330" cy="150" rx={r * 1.8} ry={r} fill="none" stroke="rgb(255 255 255 / 0.05)" />
         ))}
-        <path d="M40 20 L170 8 L190 80 L120 104 L30 86 Z" fill="#7fb685" fillOpacity="0.12" stroke="#7fb685" strokeOpacity="0.45" />
+        <path d="M40 20 L170 8 L190 80 L120 104 L30 86 Z" fill="#7fb685" fillOpacity="0.1" stroke="#7fb685" strokeOpacity="0.35" />
+        <path d="M120 112 C 170 88, 250 84, 300 60 L 430 40 L 430 150 C 330 150, 260 190, 120 184 Z" fill="#ebc064" fillOpacity="0.1" stroke="#ebc064" strokeOpacity="0.45" />
         <path d="M200 10 L330 18 L318 70 L236 92 Z" fill="#9daaae" fillOpacity="0.08" stroke="#9daaae" strokeOpacity="0.3" />
         <path d={sungai} fill="none" stroke="#6ccbcf" strokeOpacity="0.13" strokeWidth="30" strokeLinecap="round" />
         <path d={sungai} fill="none" stroke="#6ccbcf" strokeOpacity="0.4" strokeWidth="1" strokeDasharray="3 5" transform="translate(0 -16)" />
@@ -218,8 +50,8 @@ function VisualPeta() {
   );
 }
 
-/** 02 — izin janggal: KDB di izin vs terukur tumbuh, lalu tanda ≠ meletup */
-function VisualIzin() {
+/** izin janggal: KDB di izin vs terukur tumbuh, lalu tanda ≠ meletup */
+export function VisualIzin() {
   const baris = [
     { label: "KDB di izin", nilai: 50, warna: "#9daaae" },
     { label: "KDB terukur", nilai: 71.8, warna: "var(--color-status-ketidaksesuaian-fg)" },
@@ -251,8 +83,8 @@ function VisualIzin() {
   );
 }
 
-/** 03 — pra-cek: dokumen tercentang satu per satu */
-function VisualPraCek() {
+/** pra-cek: dokumen tercentang satu per satu */
+export function VisualPraCek() {
   const dok = ["Gambar arsitektur", "Rencana teknis struktur", "Dokumen lingkungan"];
   return (
     <span className="absolute inset-0 flex flex-col justify-end gap-2.5 px-5 pt-10 pb-3.5">
@@ -275,8 +107,8 @@ function VisualPraCek() {
   );
 }
 
-/** 04 — simulator: KDB digeser, batang debit naik melewati garis kapasitas 100% */
-function VisualSimulator() {
+/** simulator: KDB digeser, batang debit naik melewati garis kapasitas 100% */
+export function VisualSimulator() {
   const tinggi = [22, 30, 42, 58, 76, 94, 104, 98, 84, 66, 50, 38, 28, 22, 18];
   const TINGGI_GRAFIK = 116;
   const GARIS = 80; // px dari bawah = kapasitas 100%
@@ -317,9 +149,15 @@ function VisualSimulator() {
   );
 }
 
-/** 05 — lapor: kode lacak, titik berjalan melewati status sampai selesai */
-function VisualLapor() {
-  const tahap = ["Terpantau", "Sinyal anomali", "Verifikasi Dinas", "Selesai"];
+/** lapor: kode lacak, titik berjalan melewati status sampai selesai */
+export function VisualLapor() {
+  // label pendek dipakai di layar sempit supaya tidak saling tumpuk
+  const tahap = [
+    ["Terpantau", "Terpantau"],
+    ["Sinyal anomali", "Anomali"],
+    ["Verifikasi Dinas", "Verifikasi"],
+    ["Selesai", "Selesai"],
+  ];
   return (
     <span className="absolute inset-0 flex flex-col justify-center gap-7 px-6 pt-4">
       <span className="flex items-center gap-2 self-start rounded-[10px] border border-white/[0.08] bg-white/[0.03] px-3 py-2 tabular-nums text-[15px] tracking-[0.06em] text-white">
@@ -332,11 +170,12 @@ function VisualLapor() {
           className="absolute inset-y-0 left-0 w-full origin-left rounded-full bg-[linear-gradient(90deg,#a3d0a8,#6ccbcf,#9db0f5)]"
           style={{ animation: "alur-isi-jalur 6s ease-in-out infinite" }}
         />
-        {tahap.map((t, i) => (
+        {tahap.map(([t, pendek], i) => (
           <span key={t} className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2" style={{ left: `${(i / (tahap.length - 1)) * 100}%` }}>
             <span className="block size-2.5 rounded-full border-2 border-[#081012] bg-white/40" />
             <span className={cn("absolute top-4 text-[10px] whitespace-nowrap text-white/45", i === 0 ? "left-0" : i === tahap.length - 1 ? "right-0" : "left-1/2 -translate-x-1/2")}>
-              {t}
+              <span className="sm:hidden">{pendek}</span>
+              <span className="hidden sm:inline">{t}</span>
             </span>
           </span>
         ))}
@@ -349,8 +188,8 @@ function VisualLapor() {
   );
 }
 
-/** 06 — log audit: pemindai menyusuri rantai; satu entri dipalsukan, rantai putus, lalu pulih */
-function VisualLog() {
+/** log audit: pemindai menyusuri rantai; satu entri dipalsukan, rantai putus, lalu pulih */
+export function VisualLog() {
   const blok = [19, 20, 21, 22, 23];
   return (
     <span className="absolute inset-0 flex flex-col justify-center gap-5 px-5 pt-4">

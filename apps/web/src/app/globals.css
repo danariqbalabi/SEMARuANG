@@ -403,25 +403,10 @@
 }
 
 /* ------------------------------------------------------------------
-   Alur demo di landing (alur-demo.tsx). Kartu miring halus mengikuti kursor;
-   ilustrasi berulang. Gaya dasar = keadaan akhir, jadi saat reduced motion
-   (semua animasi mati) ilustrasi tetap terbaca.
+   Ilustrasi kecil tiap stasiun roadmap (ilustrasi-alur.tsx), berulang.
+   Gaya dasar = keadaan akhir, jadi saat reduced motion (semua animasi mati)
+   ilustrasi tetap terbaca.
 ------------------------------------------------------------------ */
-.alur-kartu {
-  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px));
-  transition: transform 450ms var(--ease-out);
-  will-change: transform;
-}
-.alur-kartu:hover {
-  --ty: -4px;
-}
-/* layar sentuh: garis tepi menyala pelan berkeliling sendiri */
-@media (hover: none) and (prefers-reduced-motion: no-preference) {
-  .alur-cahaya {
-    opacity: 0.6;
-    animation: sorot-hanyut 9s ease-in-out infinite alternate;
-  }
-}
 @keyframes alur-ambang {
   50% {
     translate: 0 -6px;
@@ -601,6 +586,56 @@
   82% {
     opacity: 0;
   }
+}
+
+/* ------------------------------------------------------------------
+   Roadmap sungai di landing (roadmap-sungai.tsx)
+------------------------------------------------------------------ */
+html:has(#beranda) {
+  scroll-behavior: smooth;
+}
+@keyframes arus {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+.sungai-arus {
+  animation: arus 1.1s linear infinite;
+}
+@keyframes riak {
+  from {
+    scale: 0.6;
+    opacity: 0.9;
+  }
+  to {
+    scale: 2.2;
+    opacity: 0;
+  }
+}
+.sungai-riak {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: riak 1.6s var(--ease-out) infinite;
+}
+.simpul-denyut {
+  opacity: 0;
+}
+@keyframes simpul-denyut {
+  from {
+    scale: 1;
+    opacity: 0.9;
+  }
+  to {
+    scale: 2.1;
+    opacity: 0;
+  }
+}
+.stasiun[data-aktif="true"] .simpul-denyut {
+  animation: simpul-denyut 1.4s var(--ease-out) 1;
+}
+/* ilustrasi baru bergerak setelah air sampai di stasiunnya */
+.stasiun[data-aktif="false"] .ilustrasi * {
+  animation-play-state: paused !important;
 }
 
 @layer base {
@@ -792,7 +827,8 @@
   }
 }
 
-/* sorot di layar sentuh: tanpa kursor, cahayanya hanyut pelan di atas bingkai demo */
+/* sorot di layar sentuh: tanpa kursor, garis tepi kartu roadmap yang sudah dialiri air
+   menyala dan cahayanya hanyut pelan sendiri */
 @property --sx {
   syntax: "<length-percentage>";
   inherits: true;
@@ -818,8 +854,8 @@
   }
 }
 @media (hover: none) and (prefers-reduced-motion: no-preference) {
-  .sorot-cahaya {
-    opacity: 1;
+  .stasiun[data-aktif="true"] .sorot-cahaya {
+    opacity: 0.55;
     animation: sorot-hanyut 9s ease-in-out infinite alternate;
   }
 }

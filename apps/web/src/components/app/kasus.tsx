@@ -1,5 +1,6 @@
 "use client";
 
+import { SLA_HARI_KERJA } from "@semaruang/engine";
 import { LABEL_STATUS_KASUS, LABEL_STATUS_KEPATUHAN, type StatusKasus } from "@semaruang/engine/types";
 import { useEffect, useState } from "react";
 import { durasi, pendekHash, waktu } from "@/lib/format";
@@ -50,6 +51,7 @@ export function HitungMundurSLA({ tenggat, className }: { tenggat: string; class
   const lewat = sisa < 0;
   return (
     <span
+      title={lewat ? `Tenggat ${SLA_HARI_KERJA} hari kerja terlewati. Keterlambatan ini tercatat di kinerja instansi.` : `Sisa waktu verifikasi Dinas (${SLA_HARI_KERJA} hari kerja).`}
       className={cn(
         "inline-flex items-center gap-1.5 tabular-nums text-data-s",
         lewat ? "text-[var(--color-status-pelanggaran-fg)]" : "text-[var(--color-status-ketidaksesuaian-fg)]",
@@ -57,7 +59,7 @@ export function HitungMundurSLA({ tenggat, className }: { tenggat: string; class
       )}
     >
       <Ikon nama="clock" ukuran={14} />
-      SLA {lewat ? durasi(sisa) : `sisa ${durasi(sisa)}`}
+      {lewat ? `Lewat tenggat ${durasi(-sisa)} · tercatat terlambat` : `SLA sisa ${durasi(sisa)}`}
     </span>
   );
 }

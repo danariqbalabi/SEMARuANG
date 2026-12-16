@@ -5,9 +5,11 @@ import { createContext, useCallback, useContext, useSyncExternalStore } from "re
 
 // Role switcher demo (tanpa login). Disimpan di localStorage biar tetap waktu pindah halaman.
 
+// Warga dan pemohon PBG digabung jadi satu peran "Warga": semua fitur publik (cek lokasi, pra-cek,
+// lapor, lacak) terbuka untuk siapa saja, jadi peran terpisah hanya membingungkan.
+// Nilai "pemohon" lama di localStorage otomatis jatuh ke "warga".
 export const DAFTAR_PERAN: { nilai: Peran; label: string }[] = [
   { nilai: "warga", label: "Warga" },
-  { nilai: "pemohon", label: "Pemohon" },
   { nilai: "dinas", label: "Dinas" },
   { nilai: "pengembang", label: "Pengembang" },
 ];

@@ -12,6 +12,8 @@ Techcomfest 2027, Web Application Competition. **Subtema 1: Smart Governance & P
 
 ## Coba dalam 3 menit (untuk juri)
 
+Beranda sudah memandu urutannya: bagian **Cara kerja** berisi enam langkah di bawah ini, dan bagian **Coba dari sisi mana saja** langsung membuka aplikasi sebagai Warga, Dinas, atau Pengembang (tanpa login). Calon pemohon PBG memakai peran Warga.
+
 1. **Peta audit** (`/peta`): klik **Coba kasus sampel**, lalu buka tiap baris hasil untuk melihat "Cara menghitung" dan pasal rujukannya. Klik titik mana pun di Semarang untuk cek bebas, atau gambar tapak bangunan di citra satelit.
 2. **Pra-cek PBG** (`/pra-cek`): pilih lokasi, isi rencana bangunan, lalu cetak ringkasan berisi checklist, tahapan, dan retribusi resmi beserta dasar hukumnya.
 3. **Izin janggal** (`/izin-janggal`): PBG aktif yang bertentangan dengan aturan keras, bisa difilter dan diekspor CSV.
