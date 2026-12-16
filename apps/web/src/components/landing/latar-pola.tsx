@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // Pola halus di bawah hero: grid koordinat + garis kontur samar, seperti lembar peta topografi.
 // Konturnya digambar SEKALI ke satu ubin canvas yang bisa diulang tanpa sambungan (noise periodik),
 // lalu dipakai sebagai background-image. Nggak ada animasi, jadi ringan di HP.
+// Dengan mouse: lapisan kedua (kontur + grid lebih terang) hanya terlihat di lingkaran sekitar kursor,
+// seperti menyenter lembar peta. Posisinya dihaluskan, dan loop rAF berhenti sendiri saat kursor diam.
 
 const UBIN = 960; // px CSS
 const PERIODE = 4; // sel lattice per ubin (harus pembagi supaya mulus di tepi)
@@ -112,8 +114,61 @@ function gambarUbin(): string | null {
 const MASKER =
   "linear-gradient(to bottom, transparent 0, transparent 560px, #000 1100px, #000 100%)";
 
+const GRID = "linear-gradient(rgb(238 240 234 / 0.035) 1px, transparent 1px), linear-gradient(90deg, rgb(238 240 234 / 0.035) 1px, transparent 1px)";
+const GRID_TERANG = "linear-gradient(rgb(201 240 228 / 0.12) 1px, transparent 1px), linear-gradient(90deg, rgb(201 240 228 / 0.12) 1px, transparent 1px)";
+
 export function LatarPola() {
   const [ubin, setUbin] = useState<string | null>(null);
+  const wadah = useRef<HTMLDivElement>(null);
+  const senter = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const w = wadah.current;
+    const el = senter.current;
+    if (!w || !el || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const pos = { x: 0, y: 0, tx: 0, ty: 0, siap: false };
+    let raf = 0;
+    const langkah = () => {
+      pos.x += (pos.tx - pos.x) * 0.16;
+      pos.y += (pos.ty - pos.y) * 0.16;
+      el.style.setProperty("--mx", `${pos.x}px`);
+      el.style.setProperty("--my", `${pos.y}px`);
+      raf = Math.abs(pos.tx - pos.x) + Math.abs(pos.ty - pos.y) > 0.5 ? requestAnimationFrame(langkah) : 0;
+    };
+    const gerak = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      const r = w.getBoundingClientRect();
+      pos.tx = e.clientX - r.left;
+      pos.ty = e.clientY - r.top;
+      if (!pos.siap) {
+        pos.x = pos.tx;
+        pos.y = pos.ty;
+        pos.siap = true;
+      }
+      el.style.opacity = "0.7";
+      if (!raf) raf = requestAnimationFrame(langkah);
+    };
+    // posisi relatif wadah berubah saat scroll walau mouse diam: geser target sebesar perubahan scroll
+    let scrollLalu = window.scrollY;
+    const gulir = () => {
+      const d = window.scrollY - scrollLalu;
+      scrollLalu = window.scrollY;
+      if (!pos.siap) return;
+      pos.ty += d;
+      pos.y += d;
+      el.style.setProperty("--my", `${pos.y}px`);
+    };
+    const keluar = () => (el.style.opacity = "0");
+    window.addEventListener("pointermove", gerak, { passive: true });
+    window.addEventListener("scroll", gulir, { passive: true });
+    document.documentElement.addEventListener("pointerleave", keluar);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("pointermove", gerak);
+      window.removeEventListener("scroll", gulir);
+      document.documentElement.removeEventListener("pointerleave", keluar);
+    };
+  }, []);
   useEffect(() => {
     // digambar setelah halaman siap supaya nggak menunda tampilan pertama;
     // timeout karena animasi hero yang jalan terus bisa bikin browser nggak pernah "nganggur"
@@ -123,6 +178,7 @@ export function LatarPola() {
 
   return (
     <div
+      ref={wadah}
       aria-hidden
       className="pointer-events-none absolute inset-0 -z-20"
       style={{ maskImage: MASKER, WebkitMaskImage: MASKER }}
@@ -131,8 +187,7 @@ export function LatarPola() {
       <div
         className="absolute inset-0"
         style={{
-          backgroundImage:
-            "linear-gradient(rgb(238 240 234 / 0.035) 1px, transparent 1px), linear-gradient(90deg, rgb(238 240 234 / 0.035) 1px, transparent 1px)",
+          backgroundImage: GRID,
           backgroundSize: "72px 72px",
           backgroundPosition: "center top",
         }}
@@ -145,6 +200,18 @@ export function LatarPola() {
           backgroundSize: `${UBIN}px ${UBIN}px`,
           backgroundPosition: "center 0",
           opacity: ubin ? 0.24 : 0,
+        }}
+      />
+      {/* senter kursor: kontur + grid yang sama, lebih terang, hanya di sekitar kursor */}
+      <div
+        ref={senter}
+        className="absolute inset-0 opacity-0 transition-opacity duration-500"
+        style={{
+          backgroundImage: ubin ? `url(${ubin}), ${GRID_TERANG}` : GRID_TERANG,
+          backgroundSize: `${UBIN}px ${UBIN}px, 72px 72px, 72px 72px`,
+          backgroundPosition: "center 0, center top, center top",
+          maskImage: "radial-gradient(300px circle at var(--mx, -999px) var(--my, -999px), #000 0%, rgb(0 0 0 / 0.5) 45%, transparent 100%)",
+          WebkitMaskImage: "radial-gradient(300px circle at var(--mx, -999px) var(--my, -999px), #000 0%, rgb(0 0 0 / 0.5) 45%, transparent 100%)",
         }}
       />
     </div>
