@@ -113,7 +113,7 @@ function bangunJalur(simpul: Titik[], amp: number): string {
 }
 
 /** ukuran kapal dan jarak titik sandarnya di atas pusat pelabuhan (setengah simpul + setengah kapal + celah) */
-const ukuranKapal = (lebar: number) => (lebar >= 1024 ? { skala: 1.4, sandar: 60 } : { skala: 1, sandar: 48 });
+const ukuranKapal = (lebar: number) => (lebar >= 1024 ? { skala: 1.5, sandar: 66 } : { skala: 0.85, sandar: 50 });
 /** radius tarikan pelabuhan: di dalamnya gerak kapal diperlambat (kurva kubik, kontinu di tepi) */
 const RADIUS_SANDAR = 80;
 
@@ -502,31 +502,68 @@ function Chip({ children, redup = false }: { children: React.ReactNode; redup?: 
   );
 }
 
-/** kapal tampak atas, haluan ke arah +x; diputar mengikuti alur oleh pemanggil */
+/**
+ * Perahu kayu tradisional (jukung bercadik) tampak atas, haluan ke arah +x; diputar mengikuti alur
+ * oleh pemanggil. Lambung papan kayu dengan gading melintang, dua batang cadik bambu dengan pelampung
+ * di kiri-kanan, layar kain yang mengembang pelan, dan pelita di haluan.
+ */
 function Kapal({ skala }: { skala: number }) {
   return (
     <g transform={`scale(${skala})`}>
-      {/* buih di buritan */}
-      <g stroke="#f2fbf6" strokeWidth={1.3} strokeLinecap="round" fill="none">
-        <path d="M-13,-5 L-34,-13" strokeOpacity={0.45}>
-          <animate attributeName="stroke-opacity" values="0.15;0.5;0.15" dur="1.4s" repeatCount="indefinite" />
+      {/* buih di buritan dan di ujung pelampung */}
+      <g stroke="#f2fbf6" strokeWidth={1.2} strokeLinecap="round" fill="none">
+        <path d="M-20,-3 L-38,-10" strokeOpacity={0.4}>
+          <animate attributeName="stroke-opacity" values="0.12;0.45;0.12" dur="1.5s" repeatCount="indefinite" />
         </path>
-        <path d="M-13,5 L-34,13" strokeOpacity={0.45}>
-          <animate attributeName="stroke-opacity" values="0.5;0.15;0.5" dur="1.4s" repeatCount="indefinite" />
+        <path d="M-20,3 L-38,10" strokeOpacity={0.4}>
+          <animate attributeName="stroke-opacity" values="0.45;0.12;0.45" dur="1.5s" repeatCount="indefinite" />
         </path>
-        <path d="M-15,0 L-28,0" strokeOpacity={0.25} strokeDasharray="2 4" />
+        <path d="M-13,-16 L-24,-19 M-13,16 L-24,19" strokeOpacity={0.22} />
       </g>
-      {/* badan kapal bergoyang pelan */}
       <g>
-        <animateTransform attributeName="transform" type="rotate" values="-4;4;-4" dur="3.2s" repeatCount="indefinite" />
-        <ellipse cx={0} cy={0} rx={22} ry={13} fill="#6ccbcf" fillOpacity={0.16} />
-        <path d="M19,0 C13,-8.5 -6,-9 -14,-7 Q-17,0 -14,7 C-6,9 13,8.5 19,0Z" fill="#f2fbf6" stroke="#0a1215" strokeWidth={1.2} />
-        <path d="M14,0 C10,-5.5 -4,-6 -10,-4.5 Q-12,0 -10,4.5 C-4,6 10,5.5 14,0Z" fill="#d9ece6" />
-        <rect x={-8} y={-4} width={11} height={8} rx={2} fill="#14363b" />
-        <rect x={-0.5} y={-2.5} width={2} height={5} rx={0.8} fill="#9ee6e8" />
-        <circle cx={14.5} cy={0} r={1.7} fill="#ebc064">
-          <animate attributeName="fill-opacity" values="1;0.4;1" dur="1.8s" repeatCount="indefinite" />
+        {/* goyang pelan di atas air */}
+        <animateTransform attributeName="transform" type="rotate" values="-3;3;-3" dur="3.4s" repeatCount="indefinite" />
+        {/* bayangan di air */}
+        <ellipse cx={0} cy={1.5} rx={24} ry={19} fill="#0a1215" fillOpacity={0.35} />
+        {/* pelampung cadik (bambu) */}
+        <g fill="#d8bf86" stroke="#7a5a30" strokeWidth={0.6}>
+          <path d="M-14,-16 C-8,-17.6 10,-17.6 16,-16 C10,-14.4 -8,-14.4 -14,-16Z" />
+          <path d="M-14,16 C-8,14.4 10,14.4 16,16 C10,17.6 -8,17.6 -14,16Z" />
+        </g>
+        {/* batang cadik melengkung */}
+        <g stroke="#c9a86a" strokeWidth={1.3} strokeLinecap="round" fill="none">
+          <path d="M-6,-16 Q-4,0 -6,16" />
+          <path d="M9,-16 Q11,0 9,16" />
+        </g>
+        {/* lambung kayu */}
+        <path d="M22,0 C15,-6.6 -12,-6.8 -21,0 C-12,6.8 15,6.6 22,0Z" fill="#8a5a32" stroke="#3f2714" strokeWidth={1.1} />
+        <path d="M17.5,0 C12,-4.4 -10,-4.6 -16.5,0 C-10,4.6 12,4.4 17.5,0Z" fill="#6b4224" />
+        {/* papan */}
+        <g stroke="#b07a48" strokeWidth={0.6} fill="none" strokeOpacity={0.8}>
+          <path d="M17,-1.8 C9,-3.6 -9,-3.6 -16,-1.8" />
+          <path d="M17,1.8 C9,3.6 -9,3.6 -16,1.8" />
+        </g>
+        {/* gading melintang */}
+        <g stroke="#3f2714" strokeWidth={1} strokeLinecap="round">
+          <path d="M-9,-3.6 L-9,3.6" />
+          <path d="M11,-3.4 L11,3.4" />
+        </g>
+        {/* layar kain + tiang */}
+        <path d="M3,0 Q-4,-9.5 -14,-10.5 Q-7,-4 3,0Z" fill="#efe3c4" stroke="#b9a77c" strokeWidth={0.6}>
+          <animate
+            attributeName="d"
+            values="M3,0 Q-4,-9.5 -14,-10.5 Q-7,-4 3,0Z;M3,0 Q-5,-12 -14,-11.5 Q-6,-5 3,0Z;M3,0 Q-4,-9.5 -14,-10.5 Q-7,-4 3,0Z"
+            dur="2.6s"
+            repeatCount="indefinite"
+          />
+        </path>
+        <path d="M3,0 L-13,-10.6" stroke="#5a3a1c" strokeWidth={0.8} strokeLinecap="round" />
+        <circle cx={3} cy={0} r={1.5} fill="#3f2714" />
+        {/* pelita di haluan */}
+        <circle cx={17.5} cy={0} r={4} fill="#ebc064" fillOpacity={0.18}>
+          <animate attributeName="fill-opacity" values="0.22;0.06;0.22" dur="1.8s" repeatCount="indefinite" />
         </circle>
+        <circle cx={17.5} cy={0} r={1.5} fill="#ebc064" />
       </g>
     </g>
   );
