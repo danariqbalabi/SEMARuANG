@@ -7,10 +7,11 @@ import { Ikon, type NamaIkon } from "../ikon";
 import { VisualIzin, VisualLapor, VisualLog, VisualPeta, VisualPraCek, VisualSimulator } from "./ilustrasi-alur";
 
 // Roadmap demo berbentuk aliran sungai (mengingatkan Kali Babon di Kasus A).
-// Jalur sungai dihitung dari posisi tiap stasiun (ResizeObserver), lalu "air" mengisi alur
-// mengikuti scroll: ujung air selalu sejajar ~60% tinggi layar. Stasiun yang sudah dilewati air
-// menyala dan ilustrasinya bergerak; yang belum, redup dan diam.
-// Reduced motion: sungai langsung penuh dan semua stasiun menyala.
+// Jalur sungai dihitung dari posisi tiap pelabuhan/stasiun (ResizeObserver), lalu "air" mengisi alur
+// mengikuti scroll, dengan kapal di ujung air. Ujung air sejajar ~60% tinggi layar, tetapi "ditarik"
+// ke tiap titik sandar sehingga kapal melambat dan berlabuh sejenak di setiap pelabuhan.
+// Pelabuhan yang sudah disinggahi menyala dan ilustrasinya bergerak; yang belum, redup dan diam.
+// Reduced motion: sungai langsung penuh, kapal bersandar di muara, semua pelabuhan menyala.
 
 type DataStasiun = {
   href: string;
@@ -111,6 +112,19 @@ function bangunJalur(simpul: Titik[], amp: number): string {
   return d;
 }
 
+/** ukuran kapal dan jarak titik sandarnya di atas pusat pelabuhan (setengah simpul + setengah kapal + celah) */
+const ukuranKapal = (lebar: number) => (lebar >= 1024 ? { skala: 1.4, sandar: 60 } : { skala: 1, sandar: 48 });
+/** radius tarikan pelabuhan: di dalamnya gerak kapal diperlambat (kurva kubik, kontinu di tepi) */
+const RADIUS_SANDAR = 80;
+
+function tarikKePelabuhan(y: number, sandar: number[]): number {
+  for (const t of sandar) {
+    const d = y - t;
+    if (Math.abs(d) < RADIUS_SANDAR) return t + Math.sign(d) * RADIUS_SANDAR * Math.abs(d / RADIUS_SANDAR) ** 3;
+  }
+  return y;
+}
+
 const kurangiGerak = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function RoadmapSungai() {
@@ -121,6 +135,7 @@ export function RoadmapSungai() {
   const cahaya = useRef<SVGPathElement>(null);
   const topeng = useRef<SVGPathElement>(null);
   const ujung = useRef<SVGGElement>(null);
+  const kapal = useRef<SVGGElement>(null);
   const panjang = useRef(0);
   const simpulY = useRef<number[]>([]);
   const aktifRef = useRef(0);
@@ -173,8 +188,11 @@ export function RoadmapSungai() {
     if (!w || !p || !geo || !panjang.current) return;
     const total = panjang.current;
     const r = w.getBoundingClientRect();
-    const dasar = geo.simpul.at(-1)!.y;
-    const ujungY = kurangiGerak() ? dasar : Math.min(dasar, Math.max(0, window.innerHeight * 0.6 - r.top));
+    const jarak = ukuranKapal(geo.lebar).sandar;
+    const sandar = geo.simpul.map((s) => s.y - jarak);
+    const dasar = sandar.at(-1)!;
+    const mentah = window.innerHeight * 0.6 - r.top;
+    const ujungY = kurangiGerak() ? dasar : Math.min(dasar, Math.max(0, tarikKePelabuhan(mentah, sandar)));
 
     let lo = 0;
     let hi = total;
@@ -185,12 +203,20 @@ export function RoadmapSungai() {
     }
     const sisa = String(total - lo);
     for (const el of [air.current, cahaya.current, topeng.current]) if (el) el.style.strokeDashoffset = sisa;
+    const t = p.getPointAtLength(lo);
     if (ujung.current) {
-      const t = p.getPointAtLength(lo);
       ujung.current.style.transform = `translate(${t.x}px, ${t.y}px)`;
-      ujung.current.style.opacity = lo > 4 && lo < total - 4 ? "1" : "0";
+      ujung.current.style.opacity = lo > 4 ? "1" : "0";
     }
-    const n = simpulY.current.filter((y) => y <= ujungY + 2).length;
+    if (kapal.current) {
+      // haluan mengikuti arah alur: arah dari titik sedikit di belakang ke titik sekarang
+      const b = p.getPointAtLength(Math.max(0, lo - 10));
+      const sudut = lo > 10 ? (Math.atan2(t.y - b.y, t.x - b.x) * 180) / Math.PI : 90;
+      kapal.current.style.transform = `translate(${t.x}px, ${t.y}px) rotate(${sudut}deg)`;
+      kapal.current.style.opacity = lo > 4 ? "1" : "0";
+    }
+    // pelabuhan menyala saat kapal sudah bersandar di depannya
+    const n = simpulY.current.filter((y) => y - jarak <= ujungY + 2).length;
     if (n !== aktifRef.current) {
       aktifRef.current = n;
       setAktif(n);
@@ -294,9 +320,9 @@ export function RoadmapSungai() {
               className="sungai-arus"
             />
             {/* ujung air */}
+            {/* riak di ujung air */}
             <g ref={ujung} style={{ opacity: 0 }}>
-              <circle r={14} fill="#6ccbcf" fillOpacity={0.18} className="sungai-riak" />
-              <circle r={5} fill="#f2fbf6" />
+              <circle r={18} fill="#6ccbcf" fillOpacity={0.18} className="sungai-riak" />
             </g>
           </svg>
         )}
@@ -332,6 +358,21 @@ export function RoadmapSungai() {
             </p>
           </li>
         </ol>
+
+        {/* kapal: lapisan sendiri di atas pelabuhan supaya tetap terlihat saat melintas */}
+        {geo && (
+          <svg
+            aria-hidden
+            width={geo.lebar}
+            height={geo.tinggi}
+            viewBox={`0 0 ${geo.lebar} ${geo.tinggi}`}
+            className="pointer-events-none absolute inset-0 z-20 overflow-visible"
+          >
+            <g ref={kapal} style={{ opacity: 0, transition: "opacity 400ms" }}>
+              <Kapal skala={ukuranKapal(geo.lebar).skala} />
+            </g>
+          </svg>
+        )}
       </div>
     </section>
   );
@@ -373,6 +414,14 @@ function Stasiun({
       >
         <Ikon nama={s.ikon} ukuran={20} />
         <span aria-hidden className="simpul-denyut absolute inset-0 rounded-full border border-[#6ccbcf]" />
+        {/* dermaga: papan kayu dari pelabuhan ke arah kartu */}
+        <span
+          aria-hidden
+          className={cn(
+            "absolute top-1/2 -z-10 h-[9px] w-4 -translate-y-1/2 rounded-[2px] bg-[repeating-linear-gradient(90deg,rgb(255_255_255/0.16)_0_5px,transparent_5px_7px)] opacity-60 transition-opacity duration-700 group-data-[aktif=true]/stasiun:bg-[repeating-linear-gradient(90deg,rgb(235_192_100/0.75)_0_5px,transparent_5px_7px)] group-data-[aktif=true]/stasiun:opacity-100 lg:w-10",
+            kanan ? "left-full lg:right-auto lg:left-full" : "left-full lg:right-full lg:left-auto",
+          )}
+        />
       </span>
 
       {/* sisi seberang (desktop): nomor besar + tema */}
@@ -450,5 +499,35 @@ function Chip({ children, redup = false }: { children: React.ReactNode; redup?: 
     <span className={cn("rounded-full border px-2.5 py-1 text-[11px]", redup ? "border-white/[0.06] text-white/40" : "border-white/10 text-white/65")}>
       {children}
     </span>
+  );
+}
+
+/** kapal tampak atas, haluan ke arah +x; diputar mengikuti alur oleh pemanggil */
+function Kapal({ skala }: { skala: number }) {
+  return (
+    <g transform={`scale(${skala})`}>
+      {/* buih di buritan */}
+      <g stroke="#f2fbf6" strokeWidth={1.3} strokeLinecap="round" fill="none">
+        <path d="M-13,-5 L-34,-13" strokeOpacity={0.45}>
+          <animate attributeName="stroke-opacity" values="0.15;0.5;0.15" dur="1.4s" repeatCount="indefinite" />
+        </path>
+        <path d="M-13,5 L-34,13" strokeOpacity={0.45}>
+          <animate attributeName="stroke-opacity" values="0.5;0.15;0.5" dur="1.4s" repeatCount="indefinite" />
+        </path>
+        <path d="M-15,0 L-28,0" strokeOpacity={0.25} strokeDasharray="2 4" />
+      </g>
+      {/* badan kapal bergoyang pelan */}
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="-4;4;-4" dur="3.2s" repeatCount="indefinite" />
+        <ellipse cx={0} cy={0} rx={22} ry={13} fill="#6ccbcf" fillOpacity={0.16} />
+        <path d="M19,0 C13,-8.5 -6,-9 -14,-7 Q-17,0 -14,7 C-6,9 13,8.5 19,0Z" fill="#f2fbf6" stroke="#0a1215" strokeWidth={1.2} />
+        <path d="M14,0 C10,-5.5 -4,-6 -10,-4.5 Q-12,0 -10,4.5 C-4,6 10,5.5 14,0Z" fill="#d9ece6" />
+        <rect x={-8} y={-4} width={11} height={8} rx={2} fill="#14363b" />
+        <rect x={-0.5} y={-2.5} width={2} height={5} rx={0.8} fill="#9ee6e8" />
+        <circle cx={14.5} cy={0} r={1.7} fill="#ebc064">
+          <animate attributeName="fill-opacity" values="1;0.4;1" dur="1.8s" repeatCount="indefinite" />
+        </circle>
+      </g>
+    </g>
   );
 }

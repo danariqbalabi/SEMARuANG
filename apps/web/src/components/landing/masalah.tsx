@@ -1,4 +1,5 @@
 import { Ikon, type NamaIkon } from "../ikon";
+import { JudulTerungkap } from "./judul-terungkap";
 import { SaatTerlihat } from "./saat-terlihat";
 
 // "Kenapa" sebelum "bagaimana": bukti dampak (banjir Meteseh) + dua masalah tata kelola.
@@ -41,9 +42,14 @@ export function Masalah() {
       <SaatTerlihat className="mx-auto flex max-w-[1180px] flex-col gap-10">
         <div className="flex max-w-[720px] flex-col gap-4" style={{ animation: "naik 700ms var(--ease-out) both" }}>
           <p className="text-label-s tracking-[0.08em] text-[#6ccbcf] uppercase">Kenapa perlu</p>
-          <h2 id="judul-masalah" className="text-[34px] leading-[1.08] font-medium tracking-[-0.03em] text-balance md:text-[46px]">
-            Izin bangunan yang tidak bisa diperiksa, <span className="text-white/45">dampaknya ditanggung warga.</span>
-          </h2>
+          <JudulTerungkap
+            id="judul-masalah"
+            className="text-[34px] leading-[1.08] font-medium tracking-[-0.03em] text-balance md:text-[46px]"
+            bagian={[
+              { teks: "Izin bangunan yang tidak bisa diperiksa,", warna: "#ffffff" },
+              { teks: "dampaknya ditanggung warga.", warna: "var(--color-status-pelanggaran-fg)" },
+            ]}
+          />
         </div>
 
         <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
