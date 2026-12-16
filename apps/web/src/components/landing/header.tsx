@@ -4,9 +4,10 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { HALAMAN } from "../dock";
+import { HALAMAN, LAINNYA } from "../dock";
 import { Ikon, type NamaIkon } from "../ikon";
 import { Logo } from "../logo";
+import { PilihPeran } from "../navigasi";
 import { PilButton } from "../ui/liquid-glass-button";
 
 const KETERANGAN: Record<string, string> = {
@@ -16,7 +17,7 @@ const KETERANGAN: Record<string, string> = {
   "/izin-janggal": "PBG yang bertentangan dengan aturan",
   "/lacak": "Pantau laporan dengan kode",
   "/integritas": "Verifikasi rantai hash di browser",
-  "/data": "Unduh CSV dan GeoJSON",
+  "/lapor": "Tanpa login, dapat kode lacak",
 };
 
 /** Menu beranda: dua jangkar ke bagian beranda + satu panel berisi semua halaman */
@@ -25,11 +26,10 @@ const TAUTAN = [
   { href: "#coba", label: "Coba demo" },
 ];
 
-/** Isi panel "Fitur" = halaman di dock (urutan dan warna sama) + Lapor dan Kinerja instansi */
+/** Isi panel "Fitur" = alur inti di dock + halaman di panel "Lainnya" (urutan dan warna sama dengan dock) */
 const FITUR: { href: string; label: string; ikon: NamaIkon; warna: string; ket: string }[] = [
   ...HALAMAN.map((h) => ({ ...h, ket: KETERANGAN[h.href] ?? "" })),
-  { href: "/lapor", label: "Lapor", ikon: "camera", warna: "from-[#f0a35e] to-[#b5621a]", ket: "Tanpa login, dapat kode lacak" },
-  { href: "/instansi", label: "Kinerja instansi", ikon: "chart", warna: "from-[#8fd3c2] to-[#2f7f6f]", ket: "Ketepatan SLA per instansi" },
+  ...LAINNYA,
 ];
 
 const PEGAS = { type: "spring", stiffness: 420, damping: 30, mass: 0.6 } as const;
@@ -74,13 +74,22 @@ export function HeaderLanding() {
             <ItemMenu t={TAUTAN[1]!} sorot={sorot} setSorot={setSorot} diam={!!diam} />
           </ul>
         </nav>
-        {/* layar sempit: cukup ikon, sama seperti tombol Lapor di header aplikasi */}
-        <PilButton asChild className="h-10 w-10 shrink-0 px-0 sm:w-auto sm:px-5">
-          <Link href="/peta" aria-label="Buka peta">
-            <Ikon nama="map-pin" ukuran={18} className="sm:hidden" />
-            <span className="hidden sm:inline">Buka peta</span>
-          </Link>
-        </PilButton>
+        <div className="flex shrink-0 items-center gap-1.5">
+          {/* peran demo sama dengan kepala aplikasi: pilihan di sini ikut terbawa ke semua halaman */}
+          <div className="hidden md:block">
+            <PilihPeran />
+          </div>
+          <div className="md:hidden">
+            <PilihPeran ringkas />
+          </div>
+          {/* layar sempit: cukup ikon, sama seperti tombol Lapor di header aplikasi */}
+          <PilButton asChild className="h-10 w-10 shrink-0 px-0 sm:w-auto sm:px-5">
+            <Link href="/peta" aria-label="Buka peta">
+              <Ikon nama="map-pin" ukuran={18} className="sm:hidden" />
+              <span className="hidden sm:inline">Buka peta</span>
+            </Link>
+          </PilButton>
+        </div>
       </div>
     </header>
   );

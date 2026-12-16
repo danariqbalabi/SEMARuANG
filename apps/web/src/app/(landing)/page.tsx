@@ -6,6 +6,7 @@ import { LatarPola } from "@/components/landing/latar-pola";
 import { KakiSitus } from "@/components/app/kaki";
 import { CariLokasi } from "@/components/landing/cari-lokasi";
 import { KasusSampel } from "@/components/landing/sampel";
+import { StatusPin } from "@/components/status";
 import { SaatTerlihat } from "@/components/landing/saat-terlihat";
 import { BagianPerangkat } from "@/components/landing/bagian-perangkat";
 import { Masalah } from "@/components/landing/masalah";
@@ -68,13 +69,23 @@ export default function Beranda() {
           <div style={masuk(740)} className="mt-9 flex w-full justify-center">
             <CariLokasi />
           </div>
-          <div style={masuk(860)} className="mt-6 flex flex-col items-center gap-4 sm:flex-row sm:gap-6">
+          {/* satu ajakan utama (kasus contoh A, paling lengkap untuk demo) + satu sekunder */}
+          <div style={masuk(860)} className="mt-7 flex flex-col items-center gap-3 sm:flex-row sm:gap-4">
+            <PilButton asChild className="group h-12 px-6">
+              <Link href="/peta?proyek=a">
+                <StatusPin status="indikasi_pelanggaran" className="-ml-1 scale-[0.85]" />
+                Coba kasus contoh
+                <Ikon nama="arrow-right" ukuran={17} className="transition-transform duration-300 group-hover:translate-x-0.5" />
+              </Link>
+            </PilButton>
             <LiquidButton asChild>
               <a href="#alur">
                 Lihat cara kerjanya
                 <Ikon nama="chevron-down" ukuran={16} />
               </a>
             </LiquidButton>
+          </div>
+          <div style={masuk(960)} className="mt-7">
             <KasusSampel />
           </div>
         </div>

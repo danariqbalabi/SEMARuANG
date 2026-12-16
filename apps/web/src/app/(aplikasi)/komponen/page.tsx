@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Field } from "@/components/field";
 import { Ikon, type NamaIkon } from "@/components/ikon";
 import { Logo } from "@/components/logo";
@@ -25,6 +26,8 @@ function Judul({ children }: { children: string }) {
 }
 
 export default function Komponen() {
+  // hanya untuk pengembangan; di build produksi halaman ini tidak ada
+  if (process.env.NODE_ENV === "production") notFound();
   return (
     <main className="flex flex-col items-start gap-7 p-16">
       <Judul>Ikon · 24 px · stroke 1.75</Judul>

@@ -304,10 +304,13 @@ function DetailLaporan({ laporan, onBerubah }: { laporan: LaporanDinas; onBeruba
         />
       )}
 
-      <HasilAksi pesan={aksi.pesan} galat={aksi.galat} />
+      <HasilAksi pesan={aksi.pesan} galat={aksi.galat} kode={laporan.kode_lacak} />
     </section>
   );
 }
+
+const tautanLanjut =
+  "group inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/60 px-3 py-1.5 text-label-s text-ink transition-[border-color,background-color] duration-fast ease-out hover:border-line-strong hover:bg-surface";
 
 function ModerasiFoto({ laporan, aksi }: { laporan: LaporanDinas; aksi: ReturnType<typeof useAksi> }) {
   const menunggu = fotoMenunggu(laporan);
@@ -390,14 +393,31 @@ function FormKeputusan<T extends string>({
   );
 }
 
-function HasilAksi({ pesan, galat }: { pesan: string | null; galat: GalatApi | null }) {
+/** pesan hasil aksi + ke mana memeriksanya: aksi Dinas selalu berakhir di log publik */
+function HasilAksi({ pesan, galat, kode }: { pesan: string | null; galat: GalatApi | null; kode?: string }) {
   return (
     <>
       {pesan && (
-        <p role="status" className="flex items-center gap-2 text-body-s text-[var(--color-status-patuh-fg)]">
-          <Ikon nama="check-circle" ukuran={16} />
-          {pesan}
-        </p>
+        <div role="status" className="flex animate-[naik_400ms_var(--ease-out)_both] flex-col gap-3 rounded-[16px] border border-[var(--color-status-patuh-fg)]/25 bg-[var(--color-status-patuh-bg)]/40 p-4">
+          <p className="flex items-center gap-2 text-body-s text-[var(--color-status-patuh-fg)]">
+            <Ikon nama="check-circle" ukuran={16} />
+            {pesan}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {kode && (
+              <Link href={`/lacak/${kode}`} className={tautanLanjut}>
+                <Ikon nama="hash" ukuran={14} />
+                Lihat seperti yang dilihat warga
+                <Ikon nama="arrow-right" ukuran={14} className="transition-transform duration-fast group-hover:translate-x-0.5" />
+              </Link>
+            )}
+            <Link href="/integritas" className={tautanLanjut}>
+              <Ikon nama="shield-check" ukuran={14} />
+              Cek entrinya di log integritas
+              <Ikon nama="arrow-right" ukuran={14} className="transition-transform duration-fast group-hover:translate-x-0.5" />
+            </Link>
+          </div>
+        </div>
       )}
       {galat && <KotakGalat galat={galat} />}
     </>

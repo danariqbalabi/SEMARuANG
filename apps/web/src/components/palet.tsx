@@ -100,7 +100,7 @@ export function PaletPerintah({
       href: `/peta?titik=${t[0].toFixed(6)},${t[1].toFixed(6)}`,
     });
   }
-  const semuaHalaman = [...halaman, ...EKSTRA];
+  const semuaHalaman = [...halaman, ...EKSTRA.filter((e) => !halaman.some((h) => h.href === e.href))];
   const n = normal(teks);
   for (const h of semuaHalaman) {
     const kata = h.kata ?? KATA[h.href] ?? "";

@@ -44,7 +44,9 @@ const angkaDari = (s: string) => Number(s.replace(/\./g, "").replace(",", "."));
 
 export function WizardPraCek() {
   const sp = useSearchParams();
-  const [langkah, setLangkah] = useState(0);
+  // datang dari peta (?titik=) → lokasinya sudah ada, langsung ke langkah rencana
+  const [dariPeta] = useState(() => titikDariParam(sp.get("titik")) !== null);
+  const [langkah, setLangkah] = useState(() => (dariPeta ? 1 : 0));
   const [titik, setTitik] = useState<LngLat | null>(() => titikDariParam(sp.get("titik")));
 
   const [fungsi, setFungsi] = useState<FungsiBangunan>("hunian");
@@ -140,9 +142,21 @@ export function WizardPraCek() {
       {langkah === 1 && (
         <section aria-labelledby="judul-rencana" className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
           <div className="flex flex-col gap-7">
-            <h2 id="judul-rencana" className="text-h3 text-ink">
-              Seperti apa rencananya?
-            </h2>
+            <div className="flex flex-col gap-2">
+              <h2 id="judul-rencana" className="text-h3 text-ink">
+                Seperti apa rencananya?
+              </h2>
+              {titik && (
+                <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-body-s text-ink-2">
+                  <Ikon nama="map-pin" ukuran={14} className="text-ink-3" />
+                  {dariPeta ? "Lokasi dari peta" : "Lokasi"}
+                  <span className="tabular-nums text-data-s text-ink">{koordinat(titik)}</span>
+                  <button type="button" onClick={() => setLangkah(0)} className="text-label-s text-accent-ink underline-offset-2 hover:underline">
+                    Ganti lokasi
+                  </button>
+                </p>
+              )}
+            </div>
             <Segmen
               label="Fungsi bangunan"
               nilai={fungsi}

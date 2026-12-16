@@ -17,6 +17,7 @@ import { TombolEkspor } from "@/components/app/ekspor";
 import { Halaman, KepalaHalaman } from "@/components/app/halaman";
 import { ChipCek } from "@/components/app/keadaan";
 import { Ikon } from "@/components/ikon";
+import { LangkahBerikut } from "@/components/app/langkah-berikut";
 
 export const metadata: Metadata = { title: "Data terbuka · SEMARuANG" };
 
@@ -186,6 +187,12 @@ export default function DataTerbuka() {
           </p>
         </section>
       </div>
+      <LangkahBerikut
+        tujuan={[
+          { href: "/integritas", ket: "Verifikasi bahwa log yang kamu unduh sama dengan yang ditandatangani server." },
+          { href: "/peta", ket: "Lihat angka di tabel aturan ini bekerja pada satu proyek." },
+        ]}
+      />
     </Halaman>
   );
 }

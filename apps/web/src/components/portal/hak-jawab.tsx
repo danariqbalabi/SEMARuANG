@@ -167,6 +167,10 @@ export function FormHakJawab({ peran }: { peran: Extract<Peran, "dinas" | "penge
             <Link href={`/peta?proyek=${terkirim.project_id.replace(/^proyek-/, "")}`} className="underline underline-offset-2">
               Lihat di proyek
             </Link>
+            <span aria-hidden>·</span>
+            <Link href="/integritas" className="underline underline-offset-2">
+              Cek di log integritas
+            </Link>
           </p>
         )}
         <PilButton type="submit" disabled={!valid || proses} className="h-11 w-fit px-5">
