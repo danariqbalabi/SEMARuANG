@@ -1,6 +1,6 @@
 # Video Demo dan Persiapan Tanya Juri — SEMARuANG
 
-**Storyboard video (4 menit)**
+**Storyboard video (4 menit)** — naskah lengkap per adegan (VO, visual, motion) ada di `docs/NASKAH-VIDEO.md`.
 
 1. **00:00‐00:35 Celah tata kelola.** "Bagaimana sebuah bangunan bisa berdiri 6 meter dari sungai? Entah izinnya tidak ada, atau izinnya keluar padahal melanggar." Potongan berita banjir Dinar Indah sebagai bukti dampak. Sebut SDG 16.5, 16.6, 16.7.
 2. **00:35‐01:30 Transparansi.** Mode tamu → Proyek A → jarak efektif, lereng, KDB, skor, pasal.
