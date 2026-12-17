@@ -79,7 +79,9 @@ export function HeaderLanding() {
           <div className="hidden xl:block">
             <PilihPeran />
           </div>
-          <div className="xl:hidden">
+          {/* HP: header terlalu sempit untuk logo + badge Simulasi + peran; peran tetap ada di bagian
+              "Coba dari sisi mana saja" dan di kepala aplikasi */}
+          <div className="hidden sm:block xl:hidden">
             <PilihPeran ringkas />
           </div>
           {/* layar sempit: cukup ikon, sama seperti tombol Lapor di header aplikasi */}
