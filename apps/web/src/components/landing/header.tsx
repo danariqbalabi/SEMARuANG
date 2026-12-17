@@ -51,7 +51,7 @@ export function HeaderLanding() {
         className={cn(
           "mx-auto flex h-14 items-center justify-between gap-6 rounded-full border px-3 pl-5 backdrop-blur-xl backdrop-saturate-150 transition-[max-width,background-color,border-color,box-shadow] duration-500 ease-out",
           "shadow-[inset_0_1px_0_rgb(255_255_255/0.07),0_20px_50px_-24px_rgb(0_0_0/0.8)]",
-          menyusut ? "max-w-[920px] border-white/[0.1] bg-[#0d181b]/65" : "max-w-[1280px] border-white/[0.07] bg-[#0d181b]/25",
+          menyusut ? "max-w-[1120px] border-white/[0.1] bg-[#0d181b]/65" : "max-w-[1280px] border-white/[0.07] bg-[#0d181b]/25",
         )}
       >
         <Link href="/" aria-label="SEMARuANG, ke beranda" className="flex items-center gap-2 rounded sm:gap-3">
@@ -76,10 +76,10 @@ export function HeaderLanding() {
         </nav>
         <div className="flex shrink-0 items-center gap-1.5">
           {/* peran demo sama dengan kepala aplikasi: pilihan di sini ikut terbawa ke semua halaman */}
-          <div className="hidden md:block">
+          <div className="hidden xl:block">
             <PilihPeran />
           </div>
-          <div className="md:hidden">
+          <div className="xl:hidden">
             <PilihPeran ringkas />
           </div>
           {/* layar sempit: cukup ikon, sama seperti tombol Lapor di header aplikasi */}
@@ -119,7 +119,7 @@ function ItemMenu({ t, sorot, setSorot, diam }: PropSorot & { t: { href: string;
         onPointerEnter={() => setSorot(t.href)}
         onFocus={() => setSorot(t.href)}
         onBlur={() => setSorot(null)}
-        className="relative block rounded-full px-4 py-2 outline-none focus-visible:ring-2 focus-visible:ring-[#6ccbcf]"
+        className="relative block rounded-full px-4 py-2 whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-[#6ccbcf]"
       >
         <motion.span
           className={cn("block transition-colors duration-200", aktif ? "text-white" : "text-white/65")}
@@ -173,7 +173,7 @@ function MenuFitur({ sorot, setSorot, diam }: PropSorot) {
         onPointerEnter={() => setSorot("fitur")}
         onFocus={() => setSorot("fitur")}
         onBlur={() => setSorot(null)}
-        className="relative flex items-center gap-1 rounded-full px-4 py-2 outline-none focus-visible:ring-2 focus-visible:ring-[#6ccbcf]"
+        className="relative flex items-center gap-1 rounded-full px-4 py-2 whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-[#6ccbcf]"
       >
         <motion.span
           className={cn("flex items-center gap-1 transition-colors duration-200", aktif ? "text-white" : "text-white/65")}
