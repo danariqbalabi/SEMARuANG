@@ -1,213 +1,165 @@
-# Naskah Video Demo — SEMARuANG (4:00)
+# Naskah Video Demo — SEMARuANG (talking head + motion)
 
-Target juri: Techcomfest 2027, Subtema 1 Smart Governance. Durasi 3:50–4:00, 1080p, voice over (VO) bahasa Indonesia, tempo tenang tapi tegas (±125 kata/menit).
+**Format**
+- Kamu cukup rekam muka sambil menjelaskan, total **5 take**.
+- Semua tampilan UI, animasi, dan teks layar dikerjakan Claude Motion berdasarkan tanda **[LAYAR: …]** di naskah ini.
 
-**Benang merah cerita:** banjir itu *akibat*. Yang kita benerin *prosesnya*: izin yang bisa diuji publik, biaya yang jelas, laporan yang punya jejak, dan log yang nggak bisa diubah diam-diam.
+**Spesifikasi**
+- Total ±3:50.
+- 1080p, landscape 16:9.
+- Bicara ±130 kata/menit, total ±490 kata.
 
-**Aturan wajib di seluruh video**
-- Banner "Dataset simulasi" jangan pernah di-crop.
-- Selalu pakai kata **"indikasi"**. Jangan pernah bilang "pelanggaran pasti", "korupsi", atau "pelaku".
-- Momen wow (simulator) harus keluar **sebelum 2:00**.
-- Nama file di kolom Visual mengacu ke `semaruang-kit-video.zip`.
-
----
-
-## Babak 1 — Hook dan masalah (0:00–0:45)
-
-### Adegan 1 · 0:00–0:12 · Hook
-**Visual**
-- Layar hitam, suara hujan deras.
-- Teks muncul per kata: **"6 Januari 2023."**, lalu **"Tanggul Sungai Babon jebol."**, lalu **"Air setinggi 2,5 meter."**
-- Cut ke potongan berita (cantumkan sumber detik.com kecil di pojok).
-
-**VO**
-> Enam Januari dua ribu dua puluh tiga. Tanggul Sungai Babon jebol, air setinggi dua setengah meter masuk ke rumah warga Tembalang.
-
-**Motion**
-- Teks putih, lalu kata "2,5 meter" berubah merah koral.
-- Hujan → hening 0,5 detik sebelum adegan 2.
-
-### Adegan 2 · 0:12–0:30 · Pola, bukan kebetulan
-**Visual**
-- `web/layar/02-beranda-masalah.png`: angka **3×** dihitung naik.
-- Lalu `03-beranda-masalah-air-naik.png`: air di kartu naik.
-- Timeline 2023 → 2024 → 2025.
-
-**VO**
-> Lalu terulang di Meteseh, Desember dua ribu dua puluh empat. Dan lagi di Dinar Indah, Desember dua ribu dua puluh lima. Tiga kali dalam tiga tahun.
-
-**Motion**
-- Tiap tanggal disorot, air naik satu tingkat.
-- Sound "tik" tiap angka naik.
-
-### Adegan 3 · 0:30–0:45 · Akar masalahnya tata kelola
-**Visual**
-- `web/layar/02-beranda-masalah.png`, zoom ke dua kartu: "Izin sulit diuji publik" dan "Biaya kabur, laporan tanpa jejak".
-- Chip SDG 16.5, 16.6, 16.7 muncul.
-
-**VO**
-> Masalahnya bukan cuma hujan. Warga tidak bisa menguji apakah sebuah bangunan boleh berdiri di situ. Biaya izin kabur. Laporan warga hilang tanpa jejak.
-
-**Motion**
-- Kartu miring 3D ringan (meniru efek hover).
-- Chip SDG muncul satu-satu.
+**Benang merah**
+- Satu pertanyaan dibawa dari awal sampai akhir: *"Bangunan di pinggir sungai itu, izinnya ada nggak? Kalau ada, kok bisa keluar?"*
+- Tiap take menjawab satu bagian:
+  - **cek**: apakah bangunan ini boleh berdiri di sini?
+  - **dampak**: kalau dibiarkan, apa akibatnya?
+  - **izin**: izin yang janggal, dan cara membangun dengan benar
+  - **tindak lanjut**: laporan warga sampai jawaban Dinas dan pengembang
+  - **bukti**: catatan yang tidak bisa diubah diam-diam
 
 ---
 
-## Babak 2 — Solusi: SEMARuANG (0:45–1:55)
+## Ringkasan take
 
-### Adegan 4 · 0:45–0:58 · Perkenalan
-**Visual**
-- `mockup/combo-01-beranda-hero.png` masuk dari bawah.
-- Logo SEMARuANG.
-- Lalu cuplikan roadmap kapal `04`→`09` dipercepat (kapal sandar di 6 pelabuhan).
+| Take | Durasi | Isi | Posisi muka di video |
+| --- | --- | --- | --- |
+| 1 | 0:00–0:50 | Hook banjir → pertanyaan → perkenalan | Full layar, lalu mengecil ke pojok |
+| 2 | 0:50–1:55 | Cek Proyek A → simulator (momen wow) | Bulatan kecil di pojok, UI dominan |
+| 3 | 1:55–2:40 | Izin janggal → pra-cek PBG | Bulatan pojok |
+| 4 | 2:40–3:35 | Lapor → Dinas → hak jawab → integritas log | Bulatan pojok, full layar di kalimat terakhir |
+| 5 | 3:35–3:55 | Penutup + ajakan coba | Full layar |
 
-**VO**
-> Kenalin SEMARuANG: platform transparansi izin bangunan dan tata ruang Kota Semarang. Tanpa login, siapa pun bisa mengecek, melapor, dan memantau.
-
-**Motion**
-- Roadmap dibuat sebagai montase 6 frame × 0,6 detik, seolah kapal berlayar.
-
-### Adegan 5 · 0:58–1:30 · Transparansi: cek satu proyek
-**Visual**
-- `web/layar/13-peta.png`, lalu klik pin A → `14-peta-proyek-a.png`.
-- Zoom bergantian ke:
-  - skor **67,5/100**
-  - sempadan **6 m (wajib ≥ 15 m)**
-  - KDB **77,8% (maks 40%)**
-- Terakhir, buka baris "cara menghitung".
-
-**VO**
-> Ini Proyek A, klaster hunian fiktif di hulu Babon. Sistem mengukur jaraknya ke sungai: enam meter, padahal wajibnya lima belas. Lahan yang tertutup bangunan hampir delapan puluh persen, batasnya empat puluh. Setiap angka bisa dibuka rumus dan dasar hukumnya. Hasilnya: indikasi pelanggaran yang perlu diverifikasi Dinas.
-
-**Motion**
-- Highlight kotak koral di tiap baris yang disebut VO.
-- Garis sempadan di peta berkedip.
-- Label "aturan keras" di-pop.
-
-### Adegan 6 · 1:30–1:55 · ⭐ MOMEN WOW: simulator banjir
-**Visual**
-- `web/layar/19-simulator.png`: slider KDB di 25%, debit **71%**, "Masih di bawah kapasitas".
-- Animasikan slider bergeser ke ~78%: angka naik melewati **100%**, garis grafik melewati garis putus-putus "Kapasitas 100%".
-- **Lebih bagus kalau direkam langsung dari web** (geser slider sungguhan).
-
-**VO**
-> Lalu apa dampaknya? Di dua puluh lima persen, saluran di hilir masih aman. Geser ke kondisi Proyek A sekarang... debit air melewati kapasitas saluran. Inilah kenapa izin harus bisa diuji sebelum bangunan berdiri.
-
-**Motion**
-- Angka 71 → 100+ di-count-up, warna berubah teal → koral saat lewat 100.
-- Layar sedikit bergetar + efek air naik dari bawah frame saat menembus garis kapasitas.
-- Badge kecil **"Simulasi edukatif"** tetap kelihatan.
+Kolom "posisi muka" itu saran untuk Motion. Kamu sendiri cukup rekam full frame, nanti di-crop/di-overlay.
 
 ---
 
-## Babak 3 — Antikorupsi dan efisiensi layanan (1:55–2:40)
+## TAKE 1 — Hook (±50 detik, ±105 kata)
 
-### Adegan 7 · 1:55–2:20 · Izin janggal
-**Visual**
-- `web/layar/15-peta-proyek-b.png` → `20-izin-janggal.png`.
-- Sorot label ungu **"Indikasi Maladministrasi Perizinan"**.
+**Gaya**
+- Langsung bicara di detik pertama, **tanpa salam dan tanpa "halo juri"**.
+- Tatap kamera, tempo pelan, jeda di tanda "/".
 
-**VO**
-> Lebih janggal lagi: Proyek B punya izin aktif, padahal lerengnya enam puluh dua persen dan berada di zona lindung. SEMARuANG menjalankan aturan yang sama ke setiap izin, dan menandai yang bertentangan sebagai indikasi maladministrasi, untuk diverifikasi instansi.
-
-**Motion**
-- Dua kolom berdampingan: "Izin: AKTIF ✓" vs "Aturan: zona lindung ✕", lalu keduanya bertabrakan dan muncul label ungu.
-
-### Adegan 8 · 2:20–2:40 · Pra-cek PBG
-**Visual**
-- `mockup/hp-08-pra-cek-rencana.png` → `hp-09-pra-cek-hasil.png` (versi HP, tunjukkan responsif).
-- Zoom ke estimasi retribusi resmi dan kalimat "Biaya resmi hanya retribusi yang tercantum".
-
-**VO**
-> Untuk warga yang mau membangun dengan benar: pra-cek tiga langkah. Langsung tahu kelayakan awal, dokumen yang dibutuhkan, dan estimasi retribusi resmi beserta rumusnya. Di luar angka itu, bisa dilaporkan.
-
-**Motion**
-- HP masuk dari kanan, step indicator 1→2→3 animasi.
-- Angka retribusi di-highlight.
-
----
-
-## Babak 4 — Akuntabilitas (2:40–3:40)
-
-### Adegan 9 · 2:40–3:00 · Warga melapor
-**Visual**
-- `mockup/hp-12-lapor.png` (foto + titik di peta).
-- Lalu kode lacak muncul.
-- `web/layar/23-lacak-detail.png` (SR-W8RF-XFLW, riwayat status).
-
-**VO**
-> Warga melihat sesuatu? Lapor dari HP, tanpa akun. Foto, titik lokasi, lalu dapat kode lacak. Statusnya bisa dipantau siapa saja, lengkap dengan tenggat layanan Dinas.
-
-**Motion**
-- Kode lacak diketik per karakter.
-- Timeline status menyala berurutan.
-
-### Adegan 10 · 3:00–3:20 · Dinas dan hak jawab
-**Visual**
-- `web/layar/11-beranda-coba-peran.png` → ganti peran ke Dinas → `30-portal-dinas-detail.png` → ganti ke Pengembang → `31-portal-pengembang.png`.
-- Sorot "Lewat tenggat · tercatat terlambat" di `14-peta-proyek-a.png`.
-
-**VO**
-> Dinas wajib menindaklanjuti dalam lima hari kerja. Kalau terlambat, keterlambatannya tercatat publik. Pengembang juga punya hak jawab: unggah izin sah atau kajian drainase. Adil untuk semua pihak.
-
-**Motion**
-- Transisi peran Warga → Dinas → Pengembang seperti kartu dibalik.
-- Teks "tercatat terlambat" berkedip koral sekali.
-
-### Adegan 11 · 3:20–3:40 · Integritas: coba palsukan
-**Visual**
-- `web/layar/25-integritas-utuh.png` (hijau) → potong ke `26-integritas-dipalsukan.png` ("Rantai rusak di entri #15", merah).
-
-**VO**
-> Tapi bagaimana kalau ada yang mengubah catatan diam-diam? Setiap perubahan dirantai hash dan ditandatangani ke GitHub publik. Coba ubah satu entri saja... rantainya langsung putus, terdeteksi di browser siapa pun.
-
-**Motion**
-- Rantai blok hijau.
-- Satu blok #15 diedit, retak, lalu domino merah ke kanan.
-- SFX "krak".
+> Enam Januari dua ribu dua puluh tiga. / Tanggul Sungai Babon di Tembalang jebol. Air setinggi dua setengah meter masuk ke rumah warga, / dua orang meninggal.
+>
+> **[LAYAR: teks per kata di latar gelap "6 Jan 2023 · Tanggul Babon jebol · ±2,5 m", sumber detik.com kecil]**
+>
+> Desember dua ribu dua puluh empat, Meteseh banjir lagi. Desember dua ribu dua puluh lima, Dinar Indah. / Tiga kali, dalam tiga tahun.
+>
+> **[LAYAR: `web/layar/02-beranda-masalah.png`, angka 3× dihitung naik, air di kartu naik tiap tanggal disebut]**
+>
+> Setiap kali banjir, pertanyaannya selalu sama: / bangunan-bangunan di pinggir sungai itu, izinnya ada nggak? Kalau ada, kok bisa keluar?
+>
+> Masalahnya, warga tidak punya cara untuk mengecek. Izin sulit diuji publik, biayanya kabur, dan laporan warga sering hilang tanpa jejak.
+>
+> **[LAYAR: dua kartu masalah + chip SDG 16.5, 16.6, 16.7]**
+>
+> Karena itu kami membuat **SEMARuANG**.
+>
+> **[LAYAR: logo muncul; `mockup/combo-01-beranda-hero.png`; muka mengecil ke pojok]**
 
 ---
 
-## Babak 5 — Penutup (3:40–4:00)
+## TAKE 2 — Cek satu proyek + dampak (±65 detik, ±145 kata)
 
-### Adegan 12 · 3:40–4:00
-**Visual**
-- `mockup/combo-14-integritas-utuh.png` atau `combo-06-peta-proyek-a.png`.
-- Tiga prinsip muncul:
-  - **Status 100% dari aturan, bukan AI**
-  - **Setiap angka bisa ditelusuri**
-  - **Indikasi, keputusan tetap di instansi**
-- Lalu logo + `semaruang.vercel.app` + logo Techcomfest.
+**Gaya:** seperti mendemokan ke teman, ada sedikit energi. Bagian simulator dibuat naik (suspense).
 
-**VO**
-> Status ditentukan aturan, bukan AI. Setiap angka bisa ditelusuri. Dan keputusan tetap di tangan instansi. SEMARuANG: izin yang bisa diuji, layanan yang bisa dimintai tanggung jawab. Coba sendiri di semaruang dot vercel dot app.
-
-**Motion**
-- Musik naik lalu berhenti tepat di logo.
-- Teks kecil di bawah: "Dataset simulasi. Nama dan lokasi proyek rekaan."
+> SEMARuANG bisa dibuka siapa saja, tanpa login. Saya ambil satu contoh: Proyek A, klaster hunian di hulu Babon. Datanya simulasi, namanya rekaan.
+>
+> **[LAYAR: `web/layar/13-peta.png` → zoom ke pin A → `14-peta-proyek-a.png`]**
+>
+> Sistem langsung mengukur. Jaraknya ke sungai enam meter, / padahal wajibnya minimal lima belas. Lahan yang ditutup bangunan hampir delapan puluh persen, / batasnya empat puluh.
+>
+> **[LAYAR: sorot baris "Sempadan 6 m · wajib ≥ 15 m" dan "KDB 77,8% · maks 40%", garis sempadan di peta berkedip]**
+>
+> Dan ini penting: setiap angka bisa dibuka, rumusnya apa dan dasar hukumnya apa. Statusnya **indikasi pelanggaran**, / bukan vonis. Keputusannya tetap di Dinas.
+>
+> **[LAYAR: baris "cara menghitung" terbuka, badge "Indikasi Pelanggaran", skor 67,5]**
+>
+> Tapi angka saja kurang terasa. Jadi kami buat simulator. Kalau lahannya cuma dua puluh lima persen tertutup, saluran di hilir masih aman. / Sekarang geser ke kondisi Proyek A... / debit airnya **melewati kapasitas saluran**.
+>
+> **[LAYAR: `web/layar/19-simulator.png`, rekaman layar slider 25% → ±78%, angka 71% naik lewat 100%, warna teal → koral, efek air naik. ⭐ MOMEN WOW]**
+>
+> Jadi banjir bukan sekadar takdir. / Ada keputusan izin di baliknya.
 
 ---
 
-## Musik dan suara
+## TAKE 3 — Izin janggal + pra-cek (±45 detik, ±95 kata)
 
-| Bagian | Nuansa |
-| --- | --- |
-| 0:00–0:45 | Hujan + piano/pad gelap, minim beat |
-| 0:45–1:55 | Beat masuk, ambient-electronic optimis |
-| 1:30 (wow) | Build-up singkat, drop saat debit lewat 100% |
-| 2:40–3:40 | Tempo stabil, sedikit tegang di integritas |
-| 3:40–4:00 | Resolusi, fade out di logo |
+**Gaya:** nada sedikit lebih serius di awal, lalu solutif di bagian pra-cek.
 
-Pakai musik bebas royalti (YouTube Audio Library, Pixabay) dan cantumkan sumbernya di deskripsi.
+> Lalu bagaimana kalau bangunannya justru **punya izin**?
+>
+> Proyek B ini izinnya aktif, padahal lerengnya enam puluh dua persen dan berada di zona lindung. SEMARuANG menjalankan aturan yang sama ke setiap izin, dan yang bertentangan ditandai sebagai **indikasi maladministrasi**, untuk diverifikasi instansi.
+>
+> **[LAYAR: `15-peta-proyek-b.png` → `20-izin-janggal.png`, animasi "Izin: AKTIF ✓" bertabrakan dengan "Aturan: zona lindung ✕" → label ungu]**
+>
+> Dari sisi pemohon, kami ingin izin yang benar justru jadi lebih mudah. Lewat pra-cek tiga langkah, pemohon langsung tahu kelayakan lokasinya, dokumen yang dibutuhkan, dan retribusi resminya beserta rumus. / Di luar angka itu, bisa dilaporkan.
+>
+> **[LAYAR: `mockup/hp-08-pra-cek-rencana.png` → `hp-09-pra-cek-hasil.png`, step 1→2→3, sorot retribusi resmi]**
 
-## Catatan rekaman
+---
 
-- Adegan 6 (simulator) dan 11 (integritas) **direkam langsung** dari web supaya interaksinya terasa nyata. Sisanya boleh pakai still dari kit + animasi.
-- Rekam di 1440×900 zoom 100%, kursor besar, gerakan pelan.
-- Sebelum rekam: buka web sekali supaya cache panas (peta cepat muncul).
-- Total VO ±470 kata. Kalau kelebihan waktu, potong kalimat terakhir adegan 7 dan 10 dulu.
+## TAKE 4 — Tindak lanjut + bukti (±55 detik, ±125 kata)
 
-## Prompt singkat untuk Claude Motion
+**Gaya:** alurnya diceritakan berurutan, tiap kalimat satu langkah. Kalimat terakhir pelan dan mantap.
 
-> Buat video demo 4 menit, 1080p, gaya UI product launch: gelap (#0a1215), teks #eef0ea, aksen teal #6ccbcf, koral untuk indikasi pelanggaran, ungu untuk maladministrasi. Ikuti naskah di NASKAH-VIDEO.md adegan per adegan dan pakai file dari folder kit sesuai kolom Visual. Gerakan halus (ease-out, zoom pelan, parallax ringan), hindari transisi norak. Banner "Dataset simulasi" jangan di-crop. Jangan tambahkan kata "pelanggaran pasti" atau "korupsi".
+> Sekarang, kalau warga melihat sesuatu yang janggal. / Cukup lapor dari HP, tanpa akun: foto, titik lokasi, lalu dapat kode lacak. Statusnya bisa dipantau siapa saja.
+>
+> **[LAYAR: `mockup/hp-12-lapor.png` → kode lacak diketik → `web/layar/23-lacak-detail.png`, timeline status menyala]**
+>
+> Laporan masuk ke Dinas, dengan tenggat lima hari kerja. Kalau terlambat, keterlambatannya **tercatat publik**. Pengembang juga punya hak jawab, misalnya mengunggah izin sah atau kajian drainase. Jadi adil untuk semua pihak.
+>
+> **[LAYAR: switch peran Warga → Dinas → Pengembang (`30-portal-dinas-detail.png`, `31-portal-pengembang.png`), sorot "Lewat tenggat · tercatat terlambat"]**
+>
+> Tapi bagaimana kalau ada yang mengubah catatan diam-diam? Setiap perubahan kami rantai dengan hash, dan ditandatangani ke GitHub publik. / Coba ubah satu entri saja... / rantainya langsung putus. Siapa pun bisa mengeceknya dari browser.
+>
+> **[LAYAR: rekaman `25-integritas-utuh.png` (hijau) → `26-integritas-dipalsukan.png` "Rantai rusak di entri #15" (merah), efek domino]**
+
+---
+
+## TAKE 5 — Penutup (±20 detik, ±50 kata)
+
+**Gaya:** full frame, senyum di akhir. Ucapkan alamat web pelan-pelan.
+
+> Status di SEMARuANG ditentukan aturan, **bukan AI**. Setiap angka bisa ditelusuri. Dan keputusan tetap di tangan instansi.
+>
+> Izin yang bisa diuji, / layanan yang bisa dimintai tanggung jawab.
+>
+> Coba sendiri di **semaruang dot vercel dot app**.
+>
+> **[LAYAR: tiga prinsip muncul satu-satu → logo + semaruang.vercel.app + logo Techcomfest; teks kecil "Dataset simulasi. Nama dan lokasi proyek rekaan."]**
+
+---
+
+## Cara rekam
+
+- **Setup**
+  - Kamera sejajar mata, cahaya dari depan (jendela atau lampu di belakang kamera).
+  - Latar polos atau rak rapi.
+  - Pakai mic clip-on/earphone kalau ada.
+- **Framing:** dari dada ke atas, sisakan ruang di atas kepala. Motion akan meng-crop jadi bulatan pojok.
+- **Per take**
+  - Rekam **2 kali**, pilih yang terbaik. Total sesi ±20 menit.
+  - Kalau salah di tengah, jangan stop: diam 2 detik, ulang dari awal kalimat itu. Nanti tinggal dipotong.
+- **Teleprompter:** baca dari HP/laptop di dekat lensa (misal pakai web teleprompter). Hafalkan kalimat pertama tiap take supaya pembukaannya natural.
+- **Rekaman layar asli** (simulator dan integritas): rekam terpisah di 1440×900, kursor besar, gerakan pelan, supaya Motion punya footage interaksi nyata.
+- **Setelah rekam:** kirim ke Motion
+  - 5 file video take terbaik
+  - dua rekaman layar
+  - folder kit
+  - file naskah ini
+
+## Aturan untuk Motion
+
+- Banner "Dataset simulasi" jangan di-crop.
+- Selalu pakai kata "indikasi". Jangan tambahkan teks "pelanggaran pasti" atau "korupsi".
+- Gaya visual:
+  - latar gelap #0a1215, teks #eef0ea, aksen teal #6ccbcf
+  - koral untuk indikasi pelanggaran, ungu untuk maladministrasi
+  - gerakan halus (ease-out, zoom pelan)
+- Momen wow (simulator) harus tampil sebelum menit 2:00.
+- Musik bebas royalti:
+  - hujan + pad gelap di Take 1
+  - beat masuk di Take 2, drop saat debit lewat 100%
+  - resolusi di Take 5
