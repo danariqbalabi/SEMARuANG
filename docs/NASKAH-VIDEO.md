@@ -24,13 +24,13 @@
 
 | Take | Durasi | Isi | Posisi muka di video |
 | --- | --- | --- | --- |
-| 1 | 0:00–0:50 | Hook banjir → pertanyaan → perkenalan | Full layar, lalu mengecil ke pojok |
-| 2 | 0:50–1:55 | Cek Proyek A → simulator (momen wow) | Bulatan kecil di pojok, UI dominan |
-| 3 | 1:55–2:40 | Izin janggal → pra-cek PBG | Bulatan pojok |
-| 4 | 2:40–3:35 | Lapor → Dinas → hak jawab → integritas log | Bulatan pojok, full layar di kalimat terakhir |
-| 5 | 3:35–3:55 | Penutup + ajakan coba | Full layar |
+| 1 | 0:00–0:50 | Hook banjir → pertanyaan → perkenalan | Full → hilang (3×) → full → mengecil ke pojok |
+| 2 | 0:50–1:55 | Cek Proyek A → simulator (momen wow) | Bulatan pojok; hilang di sorotan Proyek A & simulator |
+| 3 | 1:55–2:40 | Izin janggal → pra-cek PBG | Bulatan pojok; hilang di tabrakan izin janggal |
+| 4 | 2:40–3:35 | Lapor → Dinas → hak jawab → integritas log | Bulatan pojok; hilang di lapor→lacak & rantai log |
+| 5 | 3:35–3:55 | Penutup + ajakan coba | Full, hilang saat tiga prinsip & logo |
 
-Kolom "posisi muka" itu saran untuk Motion. Kamu sendiri cukup rekam full frame, nanti di-crop/di-overlay.
+Kolom "posisi muka" itu saran untuk Motion. Muka **tidak harus selalu ada**: di momen penting muka dihilangkan, layar penuh untuk motion, suaramu tetap jalan sebagai voice over (detail di `PROMPT-MOTION.md`). Kamu sendiri cukup rekam full frame, nanti di-crop/di-overlay.
 
 ---
 

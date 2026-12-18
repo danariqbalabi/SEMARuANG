@@ -41,10 +41,36 @@ Kamu editor dan motion designer untuk video demo lomba **Techcomfest 2027 (Web A
 
 ## Tata letak presenter
 
-- **Take 1 dan 5:** presenter full frame. Di Take 1, saat kalimat "kami membuat SEMARuANG", presenter mengecil mulus menjadi bulatan di pojok kanan bawah (diameter ±220 px, border tipis teal, bayangan lembut).
-- **Take 2–4:** UI mendominasi layar dan presenter tetap di bulatan pojok. Pindahkan bulatan ke pojok lain kalau menutupi bagian UI yang sedang disorot.
-- **Kalimat terakhir Take 4** ("rantainya langsung putus…"): presenter boleh membesar sebentar, lalu kembali mengecil.
-- Jangan pernah menutupi banner **"Dataset simulasi"** di bagian atas layar UI.
+Wajah presenter **tidak harus selalu ada**. Suaranya selalu jalan, tapi gambarnya dipakai hanya saat membantu.
+
+**Tiga mode**
+
+| Mode | Tampilan | Kapan dipakai |
+| --- | --- | --- |
+| **Full** | Presenter memenuhi layar | Pembuka hook, kalimat retoris/pertanyaan, penutup |
+| **Bulatan** | Presenter di bulatan pojok kanan bawah (diameter ±220 px, border tipis teal, bayangan lembut). UI mendominasi layar. | Penjelasan alur biasa |
+| **Hilang** | Bulatan mengecil lalu fade out. Layar 100% untuk motion/UI, suara presenter tetap jalan sebagai voice over. | Momen penting |
+
+**Wajib mode Hilang** di momen-momen ini:
+- angka "3×" dan air naik di hook
+- sorotan sempadan 6 m dan KDB Proyek A
+- seluruh momen simulator, mulai slider digeser sampai lewat 100%
+- tabrakan izin janggal → label ungu
+- urutan lapor → kode lacak → timeline status
+- rantai log retak dan domino merah
+
+Setelah momen selesai, bulatan muncul lagi dengan scale-in lembut.
+
+**Urutan per take**
+- **Take 1:** Full → Hilang (teks banjir, 3×) → Full ("izinnya ada nggak?") → mengecil ke Bulatan saat "kami membuat SEMARuANG".
+- **Take 2–4:** dominan Bulatan, diselingi Hilang di setiap momen penting di atas. Kalau bulatan menutupi bagian UI yang disorot, pindahkan ke pojok lain atau ganti ke mode Hilang.
+- **Take 5:** Full, lalu Hilang saat tiga prinsip dan logo muncul.
+
+**Aturan pergantian mode**
+- Jangan ganti mode lebih cepat dari setiap ±3 detik supaya tidak terasa melompat-lompat.
+- Pergantian mode memakai transisi scale/fade 300–400 ms.
+
+Jangan pernah menutupi banner **"Dataset simulasi"** di bagian atas layar UI.
 
 ## Gaya visual
 
