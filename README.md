@@ -1,25 +1,42 @@
+<div align="center">
+
 # SEMARuANG
 
-**Cek izin bangunan dan tata ruang Kota Semarang secara terbuka.** SEMARuANG memeriksa apakah sebuah lokasi atau bangunan sesuai aturan zona, sempadan sungai, kemiringan lereng, dan KDB. Pemeriksaannya memakai mesin aturan deterministik yang rumus dan pasalnya bisa dilihat siapa saja. Laporan warga dan jawaban instansi tercatat di log audit yang tidak bisa diubah diam-diam.
+**Cek izin bangunan dan tata ruang Kota Semarang secara terbuka.**
+
+[Aplikasi](https://semaruang.vercel.app) · [Video demo](https://youtu.be/aZFbXuXZCAk) · [PRD](docs/PRD.md) · [API](docs/API.md) · [Sumber aturan](docs/SUMBER-ATURAN.md)
+
+[![Video demo SEMARuANG](https://img.youtube.com/vi/aZFbXuXZCAk/maxresdefault.jpg)](https://youtu.be/aZFbXuXZCAk)
+
+*Klik gambar untuk menonton video demo (±4 menit).*
+
+</div>
+
+SEMARuANG memeriksa apakah sebuah lokasi atau bangunan sesuai aturan zona, sempadan sungai, kemiringan lereng, dan KDB. Pemeriksaannya memakai mesin aturan deterministik yang rumus dan pasalnya bisa dilihat siapa saja. Laporan warga dan jawaban instansi tercatat di log audit yang tidak bisa diubah diam-diam.
 
 Techcomfest 2027, Web Application Competition. **Subtema 1: Smart Governance & Public Service.** Target SDG 16.5 (mengurangi korupsi dan suap), 16.6 (lembaga efektif, akuntabel, transparan), dan 16.7 (keputusan inklusif dan partisipatif).
 
-**Aplikasi:** <https://semaruang.vercel.app> · **Video demo:** _(tautan Google Drive menyusul)_ · **Kode:** repo ini
-
+> [!IMPORTANT]
 > **Dataset simulasi.** Nama dan lokasi proyek adalah rekaan, dan koordinatnya digeser. Status di aplikasi adalah *indikasi yang perlu diverifikasi instansi*, bukan putusan hukum.
+
+## Daftar isi
+
+[Coba dalam 3 menit](#coba-dalam-3-menit-untuk-juri) · [Masalah](#masalah) · [Yang dijawab](#yang-dijawab-semaruang) · [Prinsip](#prinsip) · [Arsitektur](#arsitektur) · [Aturan dan sumber](#aturan-dan-sumber) · [Batasan](#batasan-yang-dinyatakan-terbuka) · [Verifikasi log](#verifikasi-log-audit) · [Jalankan lokal](#menjalankan-secara-lokal) · [Pengungkapan AI](#pengungkapan-penggunaan-ai) · [Tim](#tim)
 
 ---
 
 ## Coba dalam 3 menit (untuk juri)
 
-Beranda sudah memandu urutannya: bagian **Cara kerja** berisi enam langkah di bawah ini, dan bagian **Coba dari sisi mana saja** langsung membuka aplikasi sebagai Warga, Dinas, atau Pengembang (tanpa login). Calon pemohon PBG memakai peran Warga.
+Tanpa login. Di beranda, klik **Coba kasus contoh** untuk langsung membuka Proyek A di peta. Bagian **Cara kerja** di beranda memandu enam langkah di bawah. Setelah masuk aplikasi, semua alur bisa dibuka dari dock di bawah layar (**Peta · Pra-cek · Simulator · Lapor · Lacak**, sisanya di **Lainnya**) atau dengan `Ctrl K`. Peran demo (**Warga**, **Dinas**, **Pengembang**) diganti lewat tombol **Peran demo** di header.
 
-1. **Peta audit** (`/peta`): klik **Coba kasus sampel**, lalu buka tiap baris hasil untuk melihat "Cara menghitung" dan pasal rujukannya. Klik titik mana pun di Semarang untuk cek bebas, atau gambar tapak bangunan di citra satelit.
-2. **Pra-cek PBG** (`/pra-cek`): pilih lokasi, isi rencana bangunan, lalu cetak ringkasan berisi checklist, tahapan, dan retribusi resmi beserta dasar hukumnya.
-3. **Izin janggal** (`/izin-janggal`): PBG aktif yang bertentangan dengan aturan keras, bisa difilter dan diekspor CSV.
-4. **Simulator banjir** (`/simulator`): geser KDB dan lihat rasio debit terhadap kapasitas saluran; nyalakan mode kumulatif.
-5. **Lapor → Dinas → hak jawab**: kirim laporan di `/lapor`, simpan kode lacaknya. Di `/portal`, ganti peran ke **Dinas** lewat role switcher (tanpa login), ambil laporan, moderasi foto, putuskan kasus. Ganti ke **Pengembang** untuk mengunggah hak jawab. Pantau semuanya di `/lacak/<kode>`.
-6. **Integritas** (`/integritas`): klik **Verifikasi integritas** (hijau), lalu **Coba palsukan satu entri** untuk melihat entri itu merah dan rantainya putus. Simulasi ini hanya mengubah salinan di browser.
+| # | Alur | Yang dicoba |
+| --- | --- | --- |
+| 1 | **Cek satu proyek** · [`/peta`](https://semaruang.vercel.app/peta?proyek=a) | Buka tiap baris hasil untuk melihat "Cara menghitung" dan pasal rujukannya. Klik titik mana pun di Semarang untuk cek bebas, atau gambar tapak bangunan di citra satelit. |
+| 2 | **Izin janggal** · [`/izin-janggal`](https://semaruang.vercel.app/izin-janggal) | PBG aktif yang bertentangan dengan aturan keras. Bisa difilter dan diekspor CSV. |
+| 3 | **Pra-cek PBG** · [`/pra-cek`](https://semaruang.vercel.app/pra-cek) | Pilih lokasi, isi rencana bangunan, lalu **Cetak ringkasan**: checklist dokumen, tahapan, dan retribusi resmi beserta dasar hukumnya. |
+| 4 | **Simulator banjir** · [`/simulator`](https://semaruang.vercel.app/simulator) | Geser KDB dan lihat rasio debit terhadap kapasitas saluran. Coba juga mode **Kumulatif**. |
+| 5 | **Lapor → Dinas → hak jawab** · [`/lapor`](https://semaruang.vercel.app/lapor) | Kirim laporan dan simpan kode lacaknya. Ganti peran ke **Dinas** untuk mengambil laporan, memoderasi foto, dan memutuskan kasus. Ganti ke **Pengembang** untuk mengunggah hak jawab. Pantau semuanya di `/lacak/<kode>`. |
+| 6 | **Integritas log** · [`/integritas`](https://semaruang.vercel.app/integritas) | Klik **Verifikasi integritas** (hijau), lalu **Coba palsukan satu entri** dan lihat rantainya putus (merah). Simulasi ini hanya mengubah salinan di browser. |
 
 ## Masalah
 
@@ -89,7 +106,7 @@ Browser (Next.js)                     Server (route /api di Next.js)       Luar
 | `public/data` | GeoJSON dan tile lereng yang dimuat browser |
 | `docs` | PRD, WBS, keputusan, sumber aturan, API |
 
-Endpoint lengkap ada di [docs/API.md](docs/API.md).
+Endpoint lengkap ada di [docs/API.md](docs/API.md). Naskah video dan persiapan tanya juri ada di [docs/NASKAH-VIDEO.md](docs/NASKAH-VIDEO.md) dan [docs/VIDEO-DAN-QNA.md](docs/VIDEO-DAN-QNA.md).
 
 ## Aturan dan sumber
 
